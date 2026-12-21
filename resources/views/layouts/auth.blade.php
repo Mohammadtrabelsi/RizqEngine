@@ -20,6 +20,7 @@
     <link rel="alternate icon" href="{{ asset('images/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     @vite('resources/css/app.css')
+    @include('includes.theme-vars')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
 </head>
 <body class="bg-canvas font-body text-ink">

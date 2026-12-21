@@ -38,13 +38,13 @@
     --color-canvas: #f7f7fb;
     --color-canvas-2: #f2f2f8;
 
-    --color-ink: #26263a;
+    --color-ink: #18181b;
     --color-ink-2: #35354d;
     --color-ink-3: #4a4a63;
 
     --color-body: #6b6b85;
-    --color-muted: #82829b;
-    --color-hairline: #e7e7ee;
+    --color-muted: #52525b;
+    --color-hairline: #e4e4e7;
 
     --color-accent: #4f39e0;
     --color-accent-hover: #4229c9;
@@ -65,7 +65,7 @@
     --font-body: 'Manrope', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --radius-card: 16px;
+    --radius-card: 14px;
     --radius-panel: 22px;
     --radius-field: 2px;
     --radius-ctl: 3px;
@@ -134,6 +134,116 @@
     /* Corner radii align with the 16px card in the reference design. */
     --radius-xl: 16px;
     --radius-2xl: 20px;
+}
+
+/* -------------------------------------------------------------------------
+ * Semantic token layer (UI redesign, phase a).
+ * Brand colours derive ONLY from --site-primary / --site-secondary, injected
+ * by includes/theme-vars.blade.php (App\Support\ThemeConfig). Never hard-code
+ * a brand hex. Dark values live under `.dark, .c-dark-theme` below.
+ * The secondary ramp is --color-sec-* because --color-accent-100..900 is the
+ * legacy indigo ramp still referenced across this stylesheet.
+ * ---------------------------------------------------------------------- */
+@theme {
+    --color-brand-50:  color-mix(in oklch, var(--site-primary, #4f39e0) 8%,  white);
+    --color-brand-100: color-mix(in oklch, var(--site-primary, #4f39e0) 15%, white);
+    --color-brand-200: color-mix(in oklch, var(--site-primary, #4f39e0) 30%, white);
+    --color-brand-300: color-mix(in oklch, var(--site-primary, #4f39e0) 48%, white);
+    --color-brand-400: color-mix(in oklch, var(--site-primary, #4f39e0) 72%, white);
+    --color-brand-500: var(--site-primary, #4f39e0);
+    --color-brand-600: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-brand-700: color-mix(in oklch, var(--site-primary, #4f39e0) 72%, black);
+    --color-brand-800: color-mix(in oklch, var(--site-primary, #4f39e0) 56%, black);
+    --color-brand-900: color-mix(in oklch, var(--site-primary, #4f39e0) 42%, black);
+    --color-brand-950: color-mix(in oklch, var(--site-primary, #4f39e0) 28%, black);
+
+    --color-sec-50:  color-mix(in oklch, var(--site-secondary, #f5b800) 8%,  white);
+    --color-sec-100: color-mix(in oklch, var(--site-secondary, #f5b800) 15%, white);
+    --color-sec-200: color-mix(in oklch, var(--site-secondary, #f5b800) 30%, white);
+    --color-sec-300: color-mix(in oklch, var(--site-secondary, #f5b800) 48%, white);
+    --color-sec-400: color-mix(in oklch, var(--site-secondary, #f5b800) 72%, white);
+    --color-sec-500: var(--site-secondary, #f5b800);
+    --color-sec-600: color-mix(in oklch, var(--site-secondary, #f5b800) 86%, black);
+    --color-sec-700: color-mix(in oklch, var(--site-secondary, #f5b800) 72%, black);
+    --color-sec-800: color-mix(in oklch, var(--site-secondary, #f5b800) 56%, black);
+    --color-sec-900: color-mix(in oklch, var(--site-secondary, #f5b800) 42%, black);
+    --color-sec-950: color-mix(in oklch, var(--site-secondary, #f5b800) 28%, black);
+
+    --color-page: #f7f7f8;
+    --color-surface-2: #f4f4f5;
+    --color-line: #e4e4e7;
+    --color-line-2: #d4d4d8;
+    --color-brand-text: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-brand-soft: color-mix(in oklch, var(--site-primary, #4f39e0) 9%, #ffffff);
+    --color-highlight-soft: color-mix(in oklch, var(--site-secondary, #f5b800) 20%, #ffffff);
+    --color-highlight-text: color-mix(in oklch, var(--site-secondary, #f5b800) 40%, black);
+    --color-focus: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-on-brand: #ffffff;
+    --color-on-accent: #1c1917;
+
+    /* Status tones (soft = tone 11% on surface; 14% in dark) */
+    --color-tone-success: #15803d;
+    --color-tone-warning: #9a5806;
+    --color-tone-danger: #b42318;
+    --color-tone-info: #1d4ed8;
+    --color-tone-success-soft: color-mix(in srgb, var(--color-tone-success) 11%, #ffffff);
+    --color-tone-warning-soft: color-mix(in srgb, var(--color-tone-warning) 11%, #ffffff);
+    --color-tone-danger-soft:  color-mix(in srgb, var(--color-tone-danger) 11%, #ffffff);
+    --color-tone-info-soft:    color-mix(in srgb, var(--color-tone-info) 11%, #ffffff);
+
+    /* Charts: colourblind-safe (Okabe-Ito after the brand series) */
+    --color-chart-1: var(--site-primary, #4f39e0);
+    --color-chart-2: #e69f00;
+    --color-chart-3: #56b4e9;
+    --color-chart-4: #009e73;
+    --color-chart-5: #cc79a7;
+    --color-chart-6: #d55e00;
+
+    /* Type */
+    --text-body-lg: 16px;
+    --text-lead: 18px;
+
+    /* Radius */
+    --radius-control: 10px;
+    --radius-hero: 20px;
+
+    /* Shadow */
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 1px 3px rgba(24, 24, 27, 0.06);
+    --shadow-overlay: 0 12px 32px -8px rgba(24, 24, 27, 0.22), 0 4px 10px rgba(24, 24, 27, 0.08);
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-slow: 250ms;
+    --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark values. The legacy body class `c-dark-theme` is honoured too, although
+ * app.js currently forces the light theme. */
+.dark, .c-dark-theme {
+    color-scheme: dark;
+    --color-page: #0c0c0e;
+    --color-surface: #151518;
+    --color-surface-2: #1d1d21;
+    --color-line: #2a2a2f;
+    --color-line-2: #3f3f46;
+    --color-hairline: #2a2a2f;
+    --color-ink: #f4f4f5;
+    --color-muted: #b4b4bc;
+    --color-brand-text: color-mix(in oklch, var(--site-primary, #4f39e0) 55%, white);
+    --color-brand-soft: color-mix(in oklch, var(--site-primary, #4f39e0) 16%, #151518);
+    --color-highlight-soft: color-mix(in oklch, var(--site-secondary, #f5b800) 18%, #151518);
+    --color-highlight-text: color-mix(in oklch, var(--site-secondary, #f5b800) 60%, white);
+    --color-focus: color-mix(in oklch, var(--site-primary, #4f39e0) 50%, white);
+    --color-chart-1: color-mix(in oklch, var(--site-primary, #4f39e0) 70%, white);
+    --color-tone-success: #5fd38a;
+    --color-tone-warning: #f5c04f;
+    --color-tone-danger: #ff8a80;
+    --color-tone-info: #7fb0ff;
+    --color-tone-success-soft: color-mix(in srgb, var(--color-tone-success) 14%, #151518);
+    --color-tone-warning-soft: color-mix(in srgb, var(--color-tone-warning) 14%, #151518);
+    --color-tone-danger-soft:  color-mix(in srgb, var(--color-tone-danger) 14%, #151518);
+    --color-tone-info-soft:    color-mix(in srgb, var(--color-tone-info) 14%, #151518);
 }
 
 :root {
@@ -2947,3 +3057,22 @@ body.app-with-sidebar > div > header .bg-ink {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .dash-hero__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.55); color: #2c2953; }
+
+/* -------------------------------------------------------------------------
+ * Global accessibility defaults (UI redesign, phase a)
+ * ---------------------------------------------------------------------- */
+:lang(ar) { line-height: 1.7; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
