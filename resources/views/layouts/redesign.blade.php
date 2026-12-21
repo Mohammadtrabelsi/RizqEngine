@@ -13,6 +13,7 @@
         <x-structured-data :data="$structuredData" />
     @endisset
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('includes.theme-vars')
     @livewireStyles
 </head>
 <body class="min-h-screen bg-canvas font-body text-ink">
