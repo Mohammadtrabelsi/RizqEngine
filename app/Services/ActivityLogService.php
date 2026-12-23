@@ -6,7 +6,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Spatie\Activitylog\Models\Activity;
 
 /**
- * Read and maintenance access to the activity log.
+ * Read-only access to the activity log.
  */
 class ActivityLogService
 {
@@ -57,20 +57,5 @@ class ActivityLogService
             'old' => $old,
             'new' => $new,
         ];
-    }
-
-    public function delete(int $id): void
-    {
-        Activity::findOrFail($id)->delete();
-    }
-
-    public function deleteModel(Activity $activity): void
-    {
-        $activity->delete();
-    }
-
-    public function clear(): void
-    {
-        Activity::query()->delete();
     }
 }
