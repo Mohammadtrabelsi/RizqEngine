@@ -69,12 +69,20 @@ class CustomerIndex extends Component
 
     public function render(CustomerService $customers)
     {
+        $page = $customers->paginate($this->search, 12, [
+            'city' => $this->city,
+            'country' => $this->country,
+            'hasTaxId' => $this->hasTaxId,
+        ]);
+
+        // Mini profile on each card (sums are raw cents).
+        $page->getCollection()
+            ->loadCount('sales')
+            ->loadSum('sales as sales_total_cents', 'total_amount')
+            ->loadSum('sales as sales_due_cents', 'due_amount');
+
         return view('livewire.customers.customer-index', [
-            'customers' => $customers->paginate($this->search, 12, [
-                'city' => $this->city,
-                'country' => $this->country,
-                'hasTaxId' => $this->hasTaxId,
-            ]),
+            'customers' => $page,
             'cities' => $customers->cities(),
             'countries' => $customers->countries(),
         ])->layout('components.layouts.admin', ['title' => __('customer.customers')]);

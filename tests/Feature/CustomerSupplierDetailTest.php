@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Customers\CustomerIndex;
 use App\Livewire\Customers\CustomerShow;
 use App\Livewire\Suppliers\SupplierShow;
 use App\Models\Customer;
@@ -11,6 +12,8 @@ use App\Models\Sale;
 use App\Models\SalePayment;
 use App\Models\Supplier;
 use App\Models\User;
+use Database\Seeders\CurrencyDatabaseSeeder;
+use Database\Seeders\SettingDatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
@@ -19,6 +22,13 @@ use Tests\TestCase;
 class CustomerSupplierDetailTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed([CurrencyDatabaseSeeder::class, SettingDatabaseSeeder::class]);
+    }
 
     private function actingWith(string ...$permissions): User
     {
@@ -68,12 +78,50 @@ class CustomerSupplierDetailTest extends TestCase
             'payment_method' => 'Cash',
         ]);
 
+        $sale->saleDetails()->create([
+            'product_name' => 'Test Widget',
+            'product_code' => 'TW-1',
+            'quantity' => 3,
+            'price' => 100_00,
+            'unit_price' => 100_00,
+            'sub_total' => 100_00,
+            'product_discount_amount' => 0,
+            'product_tax_amount' => 0,
+        ]);
+
         Livewire::test(CustomerShow::class, ['customer' => $customer])
             ->assertOk()
-            ->assertSee('SL-TEST-1')
+            ->assertSee('Test Widget')
+            ->assertSee(__('customer.products_bought'))
+            ->assertSee(__('customer.payment_not_completed'))
+            ->assertSee($sale->reference)
             ->assertSee('PAY-TEST-1')
             ->assertSee(__('customer.credit_details'))
             ->assertSee(__('customer.allowed'));
+    }
+
+    public function test_customer_list_shows_a_profile_summary(): void
+    {
+        $this->actingWith('access_customers', 'show_customers');
+
+        $customer = Customer::factory()->create();
+
+        Sale::create([
+            'date' => now()->toDateString(),
+            'customer_id' => $customer->id,
+            'customer_name' => $customer->customer_name,
+            'paid_amount' => 0,
+            'total_amount' => 123_00,
+            'due_amount' => 123_00,
+            'status' => 'Completed',
+            'payment_status' => 'Unpaid',
+            'payment_method' => 'Cash',
+        ]);
+
+        Livewire::test(CustomerIndex::class)
+            ->assertOk()
+            ->assertSee(__('customer.total_due'))
+            ->assertSee('123');
     }
 
     public function test_supplier_detail_lists_orders_payments_and_payable(): void
@@ -110,7 +158,7 @@ class CustomerSupplierDetailTest extends TestCase
 
         Livewire::test(SupplierShow::class, ['supplier' => $supplier])
             ->assertOk()
-            ->assertSee('PR-TEST-1')
+            ->assertSee($purchase->reference)
             ->assertSee('PPAY-TEST-1')
             ->assertSee(__('supplier.amount_owed'));
     }
