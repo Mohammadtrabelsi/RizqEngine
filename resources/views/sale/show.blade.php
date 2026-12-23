@@ -2,14 +2,6 @@
 
 @section('title', __('sales.details'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('sales.index') }}">{{ __('sales.title') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('sales.details') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         @if($sale->bonLivraison)

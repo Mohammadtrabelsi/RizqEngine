@@ -2,14 +2,6 @@
 
 @section('title', __('product.add_product'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('products.index') }}">{{ __('product.products') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('product.add_product') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         <form id="product-form" action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">

@@ -2,15 +2,6 @@
 
 @section('title', __('stockexit.entry_details'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('stock-exits.index') }}">{{ __('stockexit.stock_exits') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('stock-exits.show', $stockEntry->stock_exit_id) }}">{{ $stockEntry->stockExit->reference }}</a></li>
-        <li class="breadcrumb-item active">{{ $stockEntry->reference }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         <div class="card">

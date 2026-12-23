@@ -2,14 +2,6 @@
 
 @section('title', $section['title'])
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('documentation.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('documentation.index') }}">{{ __('documentation.documentation') }}</a></li>
-        <li class="breadcrumb-item active">{{ $section['title'] }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid py-4">
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">

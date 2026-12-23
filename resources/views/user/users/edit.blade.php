@@ -8,14 +8,6 @@
           rel="stylesheet">
 @endsection
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('users.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('users.index') }}">{{ __('users.users') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('users.edit') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data">

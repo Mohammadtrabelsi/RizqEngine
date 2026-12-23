@@ -30,6 +30,7 @@
         @include('layouts.header', ['title' => trim($__env->yieldContent('title')) ?: null, 'subtitle' => null])
 
         <main class="flex-1">
+            @include('layouts.breadcrumb')
             <div class="container-fluid pt-3">
                 @include('utils.flash')
             </div>

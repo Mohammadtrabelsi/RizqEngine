@@ -2,15 +2,6 @@
 
 @section('title', __('stockexit.declare_return'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('stock-exits.index') }}">{{ __('stockexit.stock_exits') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('stock-exits.show', $stockExit->id) }}">{{ $stockExit->reference }}</a></li>
-        <li class="breadcrumb-item active">{{ __('stockexit.declare_return') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         @include('utils.alerts')

@@ -2,14 +2,6 @@
 
 @section('title', __('purchase.add_purchase'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('purchases.index') }}">{{ __('purchase.purchases') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('purchase.add_purchase') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <div class="row">
