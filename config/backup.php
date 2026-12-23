@@ -254,10 +254,12 @@ return [
 
         'mail' => [
             // Mail is only sent when BACKUP_NOTIFICATION_EMAIL is set (see $notifyChannels).
-            'to' => env('BACKUP_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
+            // `?:` (not env() defaults) so `null`/empty .env values still fall back —
+            // spatie/laravel-backup validates these addresses on every boot.
+            'to' => env('BACKUP_NOTIFICATION_EMAIL') ?: (env('MAIL_FROM_ADDRESS') ?: 'hello@example.com'),
 
             'from' => [
-                'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+                'address' => env('MAIL_FROM_ADDRESS') ?: 'hello@example.com',
                 'name' => env('MAIL_FROM_NAME', 'Example'),
             ],
         ],
