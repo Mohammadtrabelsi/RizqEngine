@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'reset' => 'Reset',
+    'add-note' => 'Add note',
+    'change-due' => 'Change',
+    'empty-cart' => 'Search or pick products to start a sale.',
+    'remove' => 'Remove',
     'action' => 'Action',
     'bank-transfer' => 'Bank transfer',
     'cash' => 'Cash',

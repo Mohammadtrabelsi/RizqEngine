@@ -4,7 +4,7 @@
         <x-kpi-card :label="__('report.out-of-stock')" :value="$outOfStockCount" />
     </div>
 
-    <label class="m-0 flex w-fit items-center gap-2 rounded-full bg-canvas-2 px-3.5 py-2 text-xs font-semibold text-ink-3">
+    <label class="m-0 flex w-fit items-center gap-2 rounded-ctl bg-canvas-2 px-3.5 py-2 text-xs font-semibold text-ink-3">
         <input wire:model.live="only_out_of_stock" type="checkbox" id="only_out_of_stock">
         {{ __('report.show-only-out-of-stock-products') }}
     </label>

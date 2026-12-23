@@ -65,10 +65,10 @@
     --font-body: 'Manrope', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --radius-card: 14px;
-    --radius-panel: 22px;
-    --radius-field: 2px;
-    --radius-ctl: 3px;
+    --radius-card: 6px;
+    --radius-panel: 8px;
+    --radius-field: 4px;
+    --radius-ctl: 4px;
 
     --shadow-mock: 0 30px 70px -30px rgba(48, 40, 90, 0.35);
     --shadow-cta: 0 10px 26px -8px rgba(79, 57, 224, 0.6);
@@ -132,8 +132,8 @@
     --color-indigo-900: #2f1d8a;
 
     /* Corner radii align with the 16px card in the reference design. */
-    --radius-xl: 16px;
-    --radius-2xl: 20px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
 }
 
 /* -------------------------------------------------------------------------
@@ -204,8 +204,8 @@
     --text-lead: 18px;
 
     /* Radius */
-    --radius-control: 10px;
-    --radius-hero: 20px;
+    --radius-control: 4px;
+    --radius-hero: 8px;
 
     /* Shadow */
     --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 1px 3px rgba(24, 24, 27, 0.06);
@@ -344,8 +344,8 @@
     --space-8: 2rem;
 
     --radius-sm: 2px;
-    --radius-md: 3px;
-    --radius-lg: 5px;
+    --radius-md: 4px;
+    --radius-lg: 4px;
 
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
     --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -412,7 +412,7 @@ h4, .h4 { font-size: 19px; }
     .btn-danger         { @apply border-danger bg-danger text-white shadow-sm hover:brightness-95 hover:shadow-md; }
     .btn-outline-danger { @apply border-danger bg-transparent text-danger hover:bg-danger hover:text-white; }
 
-    .btn-sm    { @apply gap-1 rounded-lg px-3 py-1.5 text-xs; }
+    .btn-sm    { @apply gap-1 px-3 py-1.5 text-xs; }
     .btn-lg    { @apply px-5 py-2.5 text-base; }
     .btn-icon  { @apply aspect-square p-2; }
     .btn-group { @apply inline-flex flex-wrap items-center gap-1.5; }
@@ -434,7 +434,7 @@ h4, .h4 { font-size: 19px; }
                disabled:opacity-45;
     }
     .form-select { @apply pr-9; }
-    .form-control-sm { @apply px-2.5 py-1.5 text-xs rounded-lg; }
+    .form-control-sm { @apply px-2.5 py-1.5 text-xs; }
     .form-control-color { @apply h-10 w-14 cursor-pointer p-1; }
 }
 
@@ -686,7 +686,7 @@ h4, .h4 { font-size: 19px; }
     .border-bottom { border-bottom: 1px solid var(--border) !important; }
     .rounded { border-radius: var(--radius-md) !important; }
     .rounded-circle { border-radius: 50% !important; }
-    .rounded-pill { border-radius: 999px !important; }
+    .rounded-pill { border-radius: var(--radius-ctl) !important; }
     .shadow-sm { box-shadow: var(--shadow-sm) !important; }
     .shadow { box-shadow: var(--shadow-sm) !important; }
 
@@ -1279,7 +1279,7 @@ h4, .h4 { font-size: 19px; }
     align-items: center;
     gap: 0.55rem;
     padding: 0.5rem 0.95rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     font-weight: 500;
     font-size: 0.85rem;
     line-height: 1;
@@ -1441,7 +1441,7 @@ h4, .h4 { font-size: 19px; }
     align-items: center;
     gap: 0.5rem;
     padding: 0.42rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     font-weight: 500;
     font-size: 0.8rem;
     line-height: 1;
@@ -1897,7 +1897,7 @@ div.dataTables_wrapper div.dataTables_length select { width: 65px; display: inli
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     text-decoration: none;
     color: inherit;
     transition: background-color 0.15s ease;
@@ -2314,7 +2314,7 @@ hr { display: none; }
 .app-sidebar-shift {
     margin: 0 0.75rem 0.9rem;
     padding: 0.85rem 0.9rem;
-    border-radius: 8px;
+    border-radius: var(--radius-ctl);
     background: var(--color-ink-2);
     flex: 0 0 auto;
 }
@@ -2429,7 +2429,7 @@ hr { display: none; }
     color: #ffffff;
     background: var(--gradient-cool);
     padding: 0.2rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
 }
 .app-footer-meta {
     display: flex;
@@ -2456,7 +2456,7 @@ hr { display: none; }
     color: var(--color-emerald);
     background: var(--tint-emerald);
     padding: 0.3rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
 }
 .app-footer-version i { color: var(--color-emerald); }
 
@@ -2606,6 +2606,13 @@ hr { display: none; }
 .auth-footnote { font-size: 13px; text-align: center; }
 .auth-alert-accent { border-color: var(--color-accent); color: var(--color-accent); background: rgba(145, 132, 217, 0.1); }
 .auth-aside { background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%); border-right: 1px solid #e2e8f0; }
+
+/* POS checkout: compact stacked fields (overrides the inline-label rows). */
+.pos-checkout .pos-field { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; }
+.pos-checkout .pos-field > label { flex: none; margin: 0; font-size: 12px; }
+.pos-checkout .pos-field > .form-control { flex: none; width: 100%; }
+.pos-checkout .pos-qty { width: 4.5rem; flex: none; }
+[x-cloak] { display: none !important; }
 
 /* POS product grid */
 .pos-thumb { height: 200px; }
@@ -2851,13 +2858,6 @@ body.app-with-sidebar > div > header {
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--color-hairline);
 }
-/* Turn the header POS button into the signature gradient CTA. */
-body.app-with-sidebar > div > header a.bg-accent {
-    background: var(--aurora-grad);
-    box-shadow: var(--aurora-glow);
-    border-radius: 2px;
-}
-body.app-with-sidebar > div > header a.bg-accent:hover { filter: brightness(1.05); }
 /* Give the user avatar chip the gradient identity. */
 body.app-with-sidebar > div > header .bg-ink {
     background: var(--aurora-grad);
@@ -2964,7 +2964,7 @@ body.app-with-sidebar > div > header .bg-ink {
     max-width: 460px;
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 24px !important;
+    border-radius: var(--radius-panel) !important;
     box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7) !important;
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -2994,17 +2994,6 @@ body.app-with-sidebar > div > header .bg-ink {
 .login-form-card .custom-control-label,
 .login-form-card label[for="remember"] { color: rgba(255, 255, 255, 0.65) !important; }
 .login-form-card a { color: #b6a6ff !important; }
-.login-form-card .btn-primary {
-    background: var(--aurora-grad) !important;
-    border: 0 !important;
-    box-shadow: var(--aurora-glow) !important;
-    border-radius: 2px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    transition: filter 0.2s ease, transform 0.15s ease;
-}
-.login-form-card .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
 @media (max-width: 850px) {
     .login-grid { grid-template-columns: 1fr; }
     .login-brand { min-height: 40vh; }
@@ -3020,7 +3009,7 @@ body.app-with-sidebar > div > header .bg-ink {
     justify-content: space-between;
     gap: 1.25rem;
     padding: 1.9rem 2rem;
-    border-radius: 22px;
+    border-radius: var(--radius-ctl);
     color: #fff;
     background:
         radial-gradient(70% 140% at 100% 0%, rgba(217, 70, 239, 0.4) 0%, transparent 55%),

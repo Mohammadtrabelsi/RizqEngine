@@ -37,7 +37,7 @@
         </nav>
     @endforeach
 
-    <div class="mt-auto rounded-[14px] bg-ink-2 p-3.5">
+    <div class="mt-auto rounded-card bg-ink-2 p-3.5">
         <p class="font-mono text-[10.5px] font-semibold tracking-micro text-white/50">{{ __('dash.shift_open') }}</p>
         <p class="mt-1.5 font-mono text-[15px] font-semibold">{{ $shiftStart ?? '08:12' }} — {{ __('dash.now') }}</p>
         <p class="mt-1 text-[12.5px] text-white/60">{{ __('dash.register_role', ['register' => '01', 'role' => auth()->user()->role_label]) }}</p>

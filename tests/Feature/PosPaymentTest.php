@@ -85,4 +85,36 @@ class PosPaymentTest extends TestCase
 
         $this->assertSame(0, Sale::count());
     }
+
+    public function test_discount_and_shipping_are_off_by_default(): void
+    {
+        $customer = Customer::factory()->create();
+
+        $payment = $this->paymentWithProduct()
+            ->assertDontSeeHtml('id="discount_percentage"')
+            ->assertDontSeeHtml('id="shipping_amount"')
+            ->set('global_discount', 50)
+            ->set('shipping', 25)
+            ->dispatch('posCustomerSelected', customerId: $customer->id)
+            ->call('submit')
+            ->assertHasNoErrors();
+
+        $sale = Sale::sole();
+        $this->assertSame(0, (int) $sale->discount_percentage);
+        $this->assertEquals(0, $sale->shipping_amount);
+    }
+
+    public function test_discount_and_shipping_show_when_enabled(): void
+    {
+        $this->patch(route('settings.pos.update'), [
+            'pos_discount_enabled' => '1',
+            'pos_shipping_enabled' => '1',
+        ])->assertRedirect(route('settings.pos'));
+
+        $this->paymentWithProduct()
+            ->assertSeeHtml('id="discount_percentage"')
+            ->assertSeeHtml('id="shipping_amount"');
+
+        $this->get(route('settings.pos'))->assertOk();
+    }
 }
