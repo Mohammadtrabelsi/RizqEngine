@@ -5,6 +5,7 @@ return [
     'bank-transfer' => 'Bank transfer',
     'cash' => 'Cash',
     'checkout' => 'Checkout',
+    'back-to-pos' => 'Back to POS',
     'cheque' => 'Cheque',
     'credit-card' => 'Credit card',
     'customer' => 'Customer',

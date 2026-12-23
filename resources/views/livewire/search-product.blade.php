@@ -1,8 +1,8 @@
 <div class="position-relative">
     <div class="mb-4 mb-2">
         <div class="position-relative">
-            <i class="bi bi-search text-primary position-absolute top-50 translate-middle-y" style="left: 0.75rem;"></i>
-            <input wire:keydown.escape="resetQuery" wire:model.live.debounce.500ms="query" type="text" class="form-control" style="padding-left: 2.25rem;" placeholder="{{ __('general.search-product') }}">
+            <i class="bi bi-search text-primary position-absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none"></i>
+            <input wire:keydown.escape="resetQuery" wire:model.live.debounce.500ms="query" type="text" class="form-control ps-9" placeholder="{{ __('general.search-product') }}">
         </div>
     </div>
 
