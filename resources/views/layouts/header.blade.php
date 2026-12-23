@@ -15,7 +15,7 @@
             <svg class="h-4 w-4 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="min-w-0">
-            <h1 class="truncate font-display text-[22px] font-bold tracking-[-0.02em]">{{ $title ?? (trim($__env->yieldContent('title')) ?: config('app.name')) }}</h1>
+            <h1 class="truncate font-display text-[22px] font-bold tracking-[-0.02em]">{{ $title ?? (html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES) ?: config('app.name')) }}</h1>
             <p class="mt-0.5 text-[13px] text-body">{{ $subtitle ?? (now()->isoFormat('dddd, D MMMM YYYY') . ' · ' . __('dash.all_registers')) }}</p>
         </div>
     </div>

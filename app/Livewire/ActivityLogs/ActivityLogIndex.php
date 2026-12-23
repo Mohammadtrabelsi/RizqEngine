@@ -57,26 +57,6 @@ class ActivityLogIndex extends Component
         $this->resetPage();
     }
 
-    public function delete(int $id, ActivityLogService $activities): void
-    {
-        abort_if(Gate::denies('delete_activity_logs'), 403);
-
-        $activities->delete($id);
-
-        session()->flash('warning', trans('activitylog.activity-log-deleted'));
-    }
-
-    public function clear(ActivityLogService $activities): void
-    {
-        abort_if(Gate::denies('delete_activity_logs'), 403);
-
-        $activities->clear();
-
-        session()->flash('warning', trans('activitylog.activity-logs-cleared'));
-
-        $this->resetPage();
-    }
-
     /**
      * Bootstrap badge class for an activity event name.
      */
