@@ -2,7 +2,7 @@
 @php($trail = \App\Support\Breadcrumbs::forRoute(request()->route()))
 
 @if ($trail)
-    <nav class="container-fluid pt-3 print:hidden" aria-label="{{ __('breadcrumbs.label') }}">
+    <nav class="container-fluid breadcrumb-nav pt-3 print:hidden" aria-label="{{ __('breadcrumbs.label') }}">
         <ol class="breadcrumb m-0">
             @foreach ($trail as $crumb)
                 <li @class(['breadcrumb-item', 'active' => $loop->last]) @if ($loop->last) aria-current="page" @endif>
