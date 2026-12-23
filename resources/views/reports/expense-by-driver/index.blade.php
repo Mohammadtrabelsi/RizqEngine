@@ -3,7 +3,5 @@
 @section('title', __('reports.expense_by_driver'))
 
 @section('content')
-    <div class="container-fluid">
-        <livewire:reports.expense-by-driver-report/>
-    </div>
+    <livewire:reports.expense-by-driver-report/>
 @endsection

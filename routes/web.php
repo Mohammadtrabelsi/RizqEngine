@@ -437,7 +437,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::delete('/activity-logs/{activity}', 'ActivityController@destroy')->name('activity-logs.destroy');
 });
 
-Route::group(['middleware' => 'auth'], function () {
+Route::group(['middleware' => 'auth', 'prefix' => 'reports'], function () {
     // Periodic Summary Report (bilan par jour / semaine / mois)
     Route::get('/periodic-summary-report', 'ReportsController@periodicSummaryReport')
         ->name('periodic-summary-report.index');

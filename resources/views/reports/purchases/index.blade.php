@@ -3,7 +3,5 @@
 @section('title', __('reports.purchases'))
 
 @section('content')
-    <div class="container-fluid">
-        <livewire:reports.purchases-report :suppliers="\App\Models\Supplier::all()"/>
-    </div>
+    <livewire:reports.purchases-report :suppliers="\App\Models\Supplier::all()"/>
 @endsection

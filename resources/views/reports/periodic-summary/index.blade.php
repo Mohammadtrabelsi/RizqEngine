@@ -3,7 +3,5 @@
 @section('title', __('menu.periodic-summary-report'))
 
 @section('content')
-    <div class="container-fluid">
-        <livewire:reports.periodic-summary-report/>
-    </div>
+    <livewire:reports.periodic-summary-report/>
 @endsection

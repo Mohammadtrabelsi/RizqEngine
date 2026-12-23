@@ -70,7 +70,7 @@ return [
     'select-supplier' => 'Select supplier',
     'shipped' => 'Shipped',
     'show-only-out-of-stock-products' => 'Show only out of stock products',
-    'show-top' => 'Show-top',
+    'show-top' => 'Show top',
     'slow-moving' => 'Slow moving',
     'slow-moving-products' => 'Slow moving products',
     'start-date' => 'Start date',

@@ -3,7 +3,5 @@
 @section('title', __('reports.vat_return'))
 
 @section('content')
-    <div class="container-fluid">
-        <livewire:reports.vat-return-report/>
-    </div>
+    <livewire:reports.vat-return-report/>
 @endsection
