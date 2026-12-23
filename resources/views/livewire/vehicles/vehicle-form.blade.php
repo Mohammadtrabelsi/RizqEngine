@@ -4,7 +4,7 @@
         <form wire:submit="save">
             <div class="row">
                 <div class="col-12">
-                    <x-form-card :title="$vehicleId ? __('vehicles.update_vehicle') : __('vehicles.create_vehicle')" icon="bi-truck-front">
+                    <x-form-card :title="__('app.general_information')" icon="bi-truck-front">
                             <div class="form-row">
                                 <div class="col-12 col-lg-6">
                                     <div class="mb-4">

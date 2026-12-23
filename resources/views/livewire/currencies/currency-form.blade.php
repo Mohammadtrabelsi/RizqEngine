@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$currencyId ? __('currency.update_currency') : __('currency.create_currency')" icon="bi-currency-exchange">
+            <x-form-card :title="__('app.general_information')" icon="bi-currency-exchange">
                 <div class="form-row">
                     <div class="col-12 col-lg-6">
                         <div class="mb-4">

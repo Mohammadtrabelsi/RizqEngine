@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$unitId ? __('units.update_unit') : __('units.create_unit')" icon="bi-rulers">
+            <x-form-card :title="__('app.general_information')" icon="bi-rulers">
                 <div class="form-row">
                     <div class="col-lg-4">
                         <div class="mb-4">
