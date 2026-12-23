@@ -8,66 +8,61 @@
             <div class="col-lg-12">
                 @include('utils.alerts')
                 @include('setting._tabs')
-                <div class="card">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-primary text-white">
-                        <h5 class="mb-0">{{ __('settings.default_product_image') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <form action="{{ route('settings.images.update') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
-                            @method('patch')
-                            <div class="form-row">
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="default_product_image">{{ __('settings.default_product_image') }}</label>
-                                        <input type="file" class="block w-full" name="default_product_image" id="default_product_image" accept="image/*">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
-                                        <div class="mt-2">
-                                            <img src="{{ default_product_image() }}" alt="{{ __('settings.default_product_image') }}" class="img-thumbnail" width="80">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="default_category_image">{{ __('settings.default_category_image') }}</label>
-                                        <input type="file" class="block w-full" name="default_category_image" id="default_category_image" accept="image/*">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
-                                        <div class="mt-2">
-                                            <img src="{{ default_category_image() }}" alt="{{ __('settings.default_category_image') }}" class="img-thumbnail" width="80">
-                                        </div>
+                <form action="{{ route('settings.images.update') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('patch')
+                    <x-form-card :title="__('settings.default_product_image')" icon="bi-image">
+                        <div class="form-row">
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="default_product_image">{{ __('settings.default_product_image') }}</label>
+                                    <input type="file" class="block w-full" name="default_product_image" id="default_product_image" accept="image/*">
+                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <div class="mt-2">
+                                        <img src="{{ default_product_image() }}" alt="{{ __('settings.default_product_image') }}" class="img-thumbnail" width="80">
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="default_category_image">{{ __('settings.default_category_image') }}</label>
+                                    <input type="file" class="block w-full" name="default_category_image" id="default_category_image" accept="image/*">
+                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <div class="mt-2">
+                                        <img src="{{ default_category_image() }}" alt="{{ __('settings.default_category_image') }}" class="img-thumbnail" width="80">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                            <div class="form-row">
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="default_supplier_image">{{ __('settings.default_supplier_image') }}</label>
-                                        <input type="file" class="block w-full" name="default_supplier_image" id="default_supplier_image" accept="image/*">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
-                                        <div class="mt-2">
-                                            <img src="{{ default_supplier_image() }}" alt="{{ __('settings.default_supplier_image') }}" class="img-thumbnail" width="80">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="default_customer_image">{{ __('settings.default_customer_image') }}</label>
-                                        <input type="file" class="block w-full" name="default_customer_image" id="default_customer_image" accept="image/*">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
-                                        <div class="mt-2">
-                                            <img src="{{ default_customer_image() }}" alt="{{ __('settings.default_customer_image') }}" class="img-thumbnail" width="80">
-                                        </div>
+                        <div class="form-row">
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="default_supplier_image">{{ __('settings.default_supplier_image') }}</label>
+                                    <input type="file" class="block w-full" name="default_supplier_image" id="default_supplier_image" accept="image/*">
+                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <div class="mt-2">
+                                        <img src="{{ default_supplier_image() }}" alt="{{ __('settings.default_supplier_image') }}" class="img-thumbnail" width="80">
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="default_customer_image">{{ __('settings.default_customer_image') }}</label>
+                                    <input type="file" class="block w-full" name="default_customer_image" id="default_customer_image" accept="image/*">
+                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <div class="mt-2">
+                                        <img src="{{ default_customer_image() }}" alt="{{ __('settings.default_customer_image') }}" class="img-thumbnail" width="80">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                            <div class="mb-4 mb-0">
-                                <button type="submit" class="btn btn-primary"><i class="bi bi-check"></i> Save Changes</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                        <x-slot:footer>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-check"></i> {{ __('settings.save_changes') }}</button>
+                        </x-slot:footer>
+                    </x-form-card>
+                </form>
             </div>
         </div>
     </div>
