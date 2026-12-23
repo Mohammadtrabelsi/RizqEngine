@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreImageSettingsRequest;
+use App\Http\Requests\StoreNotificationSettingsRequest;
 use App\Http\Requests\StoreSettingsRequest;
 use App\Http\Requests\StoreSmtpSettingsRequest;
 use App\Http\Requests\StoreTaxSettingsRequest;
@@ -103,6 +104,26 @@ class SettingController extends Controller
         session()->flash('info', trans('setting.settings-updated'));
 
         return redirect()->route('settings.tax');
+    }
+
+    public function notifications()
+    {
+        abort_if(Gate::denies('access_settings'), 403);
+
+        $settings = $this->settings->current();
+
+        return view('setting.notifications', compact('settings'));
+    }
+
+    public function updateNotifications(StoreNotificationSettingsRequest $request)
+    {
+        $this->settings->update([
+            'notification_types' => array_values($request->validated('notification_types') ?? []),
+        ]);
+
+        session()->flash('info', trans('setting.settings-updated'));
+
+        return redirect()->route('settings.notifications');
     }
 
     public function mail()

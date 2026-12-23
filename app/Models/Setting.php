@@ -14,6 +14,10 @@ class Setting extends Model
 
     protected $with = ['currency'];
 
+    protected $casts = [
+        'notification_types' => 'array',
+    ];
+
     public function currency()
     {
         return $this->belongsTo(Currency::class, 'default_currency_id', 'id');
