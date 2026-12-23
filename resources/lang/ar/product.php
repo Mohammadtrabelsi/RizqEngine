@@ -130,4 +130,6 @@ return [
     'update_category' => 'تحديث الفئة',
     'update_product' => 'تحديث المنتج',
     'uploading_image' => '[TODO] Uploading image...',
+    'pricing_and_stock' => 'السعر والمخزون',
+    'additional_details' => 'تفاصيل إضافية',
 ];

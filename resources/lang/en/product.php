@@ -139,4 +139,6 @@ return [
     'upc_e' => 'UPC E',
     'update_category' => 'Update category',
     'update_product' => 'Update Product',
+    'pricing_and_stock' => 'Pricing & stock',
+    'additional_details' => 'Additional details',
 ];

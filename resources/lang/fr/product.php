@@ -139,4 +139,6 @@ return [
     'upc_e' => 'UPC E',
     'update_category' => 'Mettre à jour la catégorie',
     'update_product' => 'Mettre à jour le produit',
+    'pricing_and_stock' => 'Prix et stock',
+    'additional_details' => 'Informations complémentaires',
 ];

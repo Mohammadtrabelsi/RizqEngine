@@ -439,65 +439,47 @@ h4, .h4 { font-size: 19px; }
 }
 
 /* =========================================================================
- * Inline form labels — app-wide.
- * A label immediately followed by its control sits on the same row, and
- * every form label is bold. Uses :has() so no Blade markup needs editing.
- * Collapses back to a stacked layout on narrow (phone) screens.
+ * Forms — app-wide, matching the dashboard / report screens: the label sits
+ * above its control as an uppercase mono micro-label. No markup needed.
  * ====================================================================== */
 @layer components {
-    /* Bold every label that introduces a form control. */
     .form-label,
-    :where(.card, form, .modal, .app-content) label:has(+ .form-control),
-    :where(.card, form, .modal, .app-content) label:has(+ .form-select),
-    :where(.card, form, .modal, .app-content) label:has(+ .input-group),
-    :where(.card, form, .modal, .app-content) label:has(+ textarea) {
-        font-weight: 700;
+    :where(.card, form, .modal) label:not(.form-check-label, .custom-control-label, :has(input)) {
+        display: block;
+        margin-bottom: 7px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: var(--tracking-micro);
+        text-transform: uppercase;
+        color: var(--color-body);
     }
 
-    /* Lay the wrapper (label + control) out as a single inline row. */
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control),
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select),
-    :where(.card, form, .modal, .app-content) div:has(> label + .input-group),
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem 0.75rem;
+    :where(.card, form, .modal) :is(input.form-control, select.form-control, .form-select):not(.form-control-sm) {
+        min-height: 42px;
+        padding-inline: 14px;
     }
+    :where(.card, form, .modal) textarea.form-control { padding: 10px 14px; }
 
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > label,
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > label,
-    :where(.card, form, .modal, .app-content) div:has(> label + .input-group) > label,
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) > label {
-        flex: 0 0 clamp(120px, 28%, 190px);
-        margin-bottom: 0;
+    :where(form) .form-check { display: flex; align-items: center; gap: 0.5rem; }
+    :where(form) .form-check-input { accent-color: var(--color-accent); }
+
+    /* Two or three exclusive choices shown as adjoining square tiles. */
+    .choice-group { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+    .choice-group > label { position: relative; margin: 0; cursor: pointer; }
+    .choice-group input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice-group span {
+        display: block;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-field);
+        background: #fff;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--color-ink-3);
     }
-
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > .form-control,
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > .form-select,
-    :where(.card, form, .modal, .app-content) div:has(> label + .input-group) > .input-group,
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) > textarea {
-        flex: 1 1 200px;
-        width: auto;
-    }
-
-    /* Phones: stack the label above its control again for readability. */
-    @media (max-width: 575.98px) {
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-control),
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-select),
-        :where(.card, form, .modal, .app-content) div:has(> label + .input-group),
-        :where(.card, form, .modal, .app-content) div:has(> label + textarea) {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > label,
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > label,
-        :where(.card, form, .modal, .app-content) div:has(> label + .input-group) > label,
-        :where(.card, form, .modal, .app-content) div:has(> label + textarea) > label {
-            flex-basis: auto;
-        }
-    }
+    .choice-group input:checked + span { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent); }
+    .choice-group input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 }
 
 /* =========================================================================
@@ -578,10 +560,14 @@ h4, .h4 { font-size: 19px; }
     @media (min-width: 576px) {
         .col-sm-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
         .col-sm-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+        .col-sm-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+        .col-sm-12 { flex: 0 0 100%; max-width: 100%; }
         .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
     }
     @media (min-width: 768px) {
+        .col-md-3 { flex: 0 0 25%; max-width: 25%; }
         .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+        .col-md-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
         .col-md-6 { flex: 0 0 50%; max-width: 50%; }
         .col-md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
         .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
@@ -594,6 +580,8 @@ h4, .h4 { font-size: 19px; }
         .col-lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
         .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
         .col-lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+        .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        .col-lg-9 { flex: 0 0 75%; max-width: 75%; }
         .col-lg-12 { flex: 0 0 100%; max-width: 100%; }
     }
     @media (min-width: 1200px) {
@@ -1049,35 +1037,31 @@ h4, .h4 { font-size: 19px; }
     }
     .close:hover { opacity: 0.75; }
 
-    /* --- Breadcrumbs --- */
+    /* --- Breadcrumbs: square-cornered, separate tiles --- */
     .breadcrumb {
-        display: inline-flex;
+        display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 0.1rem;
-        padding: 0.4rem 0.95rem;
+        align-items: stretch;
+        gap: 0.375rem;
         margin-bottom: 0;
+        padding: 0;
         list-style: none;
-        background: var(--color-surface);
-        border: 1px solid var(--color-divider);
-        border-radius: 999px;
-        box-shadow: var(--shadow-sm);
         font-size: 0.83rem;
     }
-    .breadcrumb-item { display: inline-flex; align-items: center; color: var(--color-neutral-600); font-weight: 500; }
-    .breadcrumb-item + .breadcrumb-item { padding-inline-start: 0.4rem; }
-    .breadcrumb-item + .breadcrumb-item::before {
-        content: '\203A';
-        padding-inline-end: 0.4rem;
-        color: var(--color-neutral-400);
-        font-weight: 400;
-        font-size: 0.95rem;
-        line-height: 1;
+    .breadcrumb-item {
+        display: inline-flex;
+        align-items: center;
+        background: var(--color-surface);
+        border: 1px solid var(--color-hairline);
+        border-radius: 0;
+        color: var(--color-body);
+        font-weight: 500;
     }
-    .breadcrumb-item.active { color: var(--color-neutral-900) !important; font-weight: 600; }
-    .breadcrumb-item a { color: var(--color-accent-700) !important; font-weight: 500; text-decoration: none; transition: color 0.15s ease; }
-    .breadcrumb-item a:hover { color: var(--color-accent-800) !important; text-decoration: none; }
-    [dir="rtl"] .breadcrumb-item + .breadcrumb-item::before { content: '\2039'; }
+    .breadcrumb-item:not(:has(a)),
+    .breadcrumb-item a { padding: 0.4rem 0.8rem; }
+    .breadcrumb-item.active { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent) !important; font-weight: 600; }
+    .breadcrumb-item a { color: var(--color-ink-3) !important; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease; }
+    .breadcrumb-item a:hover { background: var(--color-canvas-2); color: var(--color-accent) !important; text-decoration: none; }
 
     /* --- Tables --- */
     .table { width: 100%; margin-bottom: 1rem; color: var(--color-ink); border-collapse: collapse; }
@@ -3100,4 +3084,22 @@ body.app-with-sidebar > div > header .bg-ink {
 @media (max-width: 639px) {
     .ui-rl-row { grid-template-columns: 1fr; padding: 0.875rem 1rem; }
     .ui-rl-label { display: block; font-size: 12px; color: var(--color-muted); }
+}
+
+/* -------------------------------------------------------------------------
+ * Form pages — same gutters and flat cards as the dashboard / report pages.
+ * ---------------------------------------------------------------------- */
+/* Cards holding a form stay still: no hover lift while typing. */
+form .card, form .card:hover,
+.card:has(form), .card:has(form):hover { transform: none; box-shadow: none; }
+
+@layer utilities {
+    main .container-fluid:has(form) { padding: 0.25rem 1.25rem 1.5rem; }
+    main .container-fluid.breadcrumb-nav { padding-inline: 1.25rem; }
+    @media (min-width: 1024px) {
+        main .container-fluid:has(form),
+        main .container-fluid.breadcrumb-nav { padding-inline: 2rem; }
+    }
+    main .card:has(form) > .flex-auto.p-2,
+    main form .card > .flex-auto.p-2 { padding: 18px !important; }
 }
