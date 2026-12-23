@@ -1,7 +1,7 @@
 <div>
     <div class="card border-0 shadow-sm">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-            <h5 class="mb-0"><i class="bi bi-cart-check text-primary"></i> {{ __('sale.checkout') }}</h5>
+            <h5 class="mb-0"><i class="bi bi-credit-card text-primary"></i> {{ __('sale.checkout') }}</h5>
         </div>
         <div class="flex-auto p-2">
             <div>
@@ -17,33 +17,10 @@
                 @endif
 
                 @if (session()->has('error'))
-                    <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-red-50 text-red-700 border-red-200 pr-12 fade show" role="alert">
-                        <div class="inline">
-                            <span class="text-danger">{{ session('error') }}</span>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">×</span>
-                            </button>
-                        </div>
+                    <div class="relative px-5 py-3 mb-4 rounded-md border bg-red-50 text-red-700 border-red-200" role="alert">
+                        {{ session('error') }}
                     </div>
                 @endif
-
-                <div class="mb-4">
-                    <label for="customer_id">{{ __('sale.customer') }} <span class="text-danger">*</span></label>
-                    <div class="input-group">
-                        <a href="{{ route('customers.create') }}" class="btn btn-primary">
-                            <i class="bi bi-person-plus"></i>
-                        </a>
-                        <select wire:model.live="customer_id" id="customer_id" class="form-control @if (session()->has('error')) !border-red-500 @endif">
-                            <option value="" selected>{{ __('sale.select-customer') }}</option>
-                            @foreach($customers as $customer)
-                                <option value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    @if (session()->has('error'))
-                        <small class="text-danger d-block mt-1">{{ session('error') }}</small>
-                    @endif
-                </div>
 
                 <div class="card mb-3">
                     <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
@@ -95,20 +72,19 @@
                     <div class="block w-full overflow-x-auto">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item d-flex justify-content-between">
-                                <span class="fw-bold">Order Tax ({{ $global_tax }}%)</span><span>(+) {{ format_currency(Cart::instance($cart_instance)->tax()) }}</span>
+                                <span class="fw-bold">{{ __('sale.order-tax') }} ({{ $global_tax }}%)</span><span>(+) {{ format_currency(Cart::instance($cart_instance)->tax()) }}</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
-                                <span class="fw-bold">Discount ({{ $global_discount }}%)</span><span>(-) {{ format_currency(Cart::instance($cart_instance)->discount()) }}</span>
+                                <span class="fw-bold">{{ __('sale.discount') }} ({{ $global_discount }}%)</span><span>(-) {{ format_currency(Cart::instance($cart_instance)->discount()) }}</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
-                                <span class="fw-bold">Shipping</span>
+                                <span class="fw-bold">{{ __('sale.shipping') }}</span>
                                 <span>
-                                    <input type="hidden" value="{{ $shipping }}" name="shipping_amount">
                                     (+) {{ format_currency($shipping) }}
                                 </span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between text-primary">
-                                <span class="fw-bold">Grand Total</span><span class="fw-bold">(=) {{ format_currency($total_with_shipping) }}</span>
+                                <span class="fw-bold">{{ __('sale.grand-total') }}</span><span class="fw-bold">(=) {{ format_currency($total_with_shipping) }}</span>
                             </li>
                         </ul>
                     </div>
@@ -118,28 +94,60 @@
             <div class="form-row">
                 <div class="col-lg-4">
                     <div class="mb-4">
-                        <label for="tax_percentage">Order Tax (%)</label>
+                        <label for="tax_percentage">{{ __('sale.order-tax') }} (%)</label>
                         <input wire:model.blur="global_tax" type="number" class="form-control" min="0" max="100" value="{{ $global_tax }}" required>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="mb-4">
-                        <label for="discount_percentage">Discount (%)</label>
+                        <label for="discount_percentage">{{ __('sale.discount') }} (%)</label>
                         <input wire:model.blur="global_discount" type="number" class="form-control" min="0" max="100" value="{{ $global_discount }}" required>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="mb-4">
-                        <label for="shipping_amount">Shipping</label>
+                        <label for="shipping_amount">{{ __('sale.shipping') }}</label>
                         <input wire:model.blur="shipping" type="number" class="form-control" min="0" value="0" required step="0.01">
                     </div>
                 </div>
             </div>
 
-            <div class="mb-4 d-flex justify-content-center flex-wrap mb-0">
-                <button wire:click="resetCart" type="button" class="btn rounded-full btn-danger mr-3"><i class="bi bi-x"></i> Reset</button>
-                <button wire:loading.attr="disabled" wire:click="proceed" type="button" class="btn rounded-full btn-primary" {{  $total_amount == 0 ? 'disabled' : '' }}><i class="bi bi-check"></i> Proceed</button>
-            </div>
+            <form wire:submit="submit">
+                <div class="form-row">
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <label for="payment_method">{{ __('sale.payment-method') }} <span class="text-danger">*</span></label>
+                            <select wire:model="payment_method" id="payment_method" class="form-control" required>
+                                @foreach(\App\Livewire\Pos\Payment::PAYMENT_METHODS as $value => $label)
+                                    <option value="{{ $value }}">{{ __($label) }}</option>
+                                @endforeach
+                            </select>
+                            @error('payment_method') <small class="text-danger d-block mt-1">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <label for="paid_amount">{{ __('sale.received-amount') }} <span class="text-danger">*</span></label>
+                            <input wire:model.blur="paid_amount" id="paid_amount" type="number" class="form-control" min="0" step="0.01" required>
+                            @error('paid_amount') <small class="text-danger d-block mt-1">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="note">{{ __('sale.note') }}</label>
+                    <textarea wire:model="note" id="note" rows="2" class="form-control"></textarea>
+                    @error('note') <small class="text-danger d-block mt-1">{{ $message }}</small> @enderror
+                </div>
+
+                @foreach(['customer_id', 'global_tax', 'global_discount', 'shipping'] as $field)
+                    @error($field) <small class="text-danger d-block text-center mb-2">{{ $message }}</small> @enderror
+                @endforeach
+
+                <div class="d-flex justify-content-center flex-wrap">
+                    <button wire:click="resetCart" type="button" class="btn rounded-full btn-danger mr-3"><i class="bi bi-x"></i> Reset</button>
+                    <button type="submit" wire:loading.attr="disabled" class="btn rounded-full btn-primary" @disabled($cart_items->isEmpty())><i class="bi bi-check"></i> {{ __('product.submit') }}</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

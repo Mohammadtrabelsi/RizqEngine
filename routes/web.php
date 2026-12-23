@@ -317,8 +317,6 @@ Route::group(['middleware' => 'auth'], function () {
 Route::group(['middleware' => 'auth'], function () {
     // POS
     Route::get('/app/pos', 'PosController@index')->name('app.pos.index');
-    Route::post('/app/pos', 'PosController@store')->name('app.pos.store');
-    Route::get('/app/pos/checkout', 'PosController@checkout')->name('app.pos.checkout');
     // Generate PDF
     Route::get('/sales/pdf/{id}', 'DocumentPdfController@sale')->whereNumber('id')->name('sales.pdf');
     Route::get('/sales/pos/pdf/{id}', 'DocumentPdfController@posReceipt')->whereNumber('id')->name('sales.pos.pdf');
