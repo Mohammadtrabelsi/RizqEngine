@@ -180,6 +180,9 @@ Route::group(['middleware' => 'auth'], function () {
     // Tax Settings
     Route::get('/settings/tax', 'SettingController@tax')->name('settings.tax');
     Route::patch('/settings/tax', 'SettingController@updateTax')->name('settings.tax.update');
+    // POS Settings
+    Route::get('/settings/pos', 'SettingController@pos')->name('settings.pos');
+    Route::patch('/settings/pos', 'SettingController@updatePos')->name('settings.pos.update');
     // Mail Settings
     Route::get('/settings/mail', 'SettingController@mail')->name('settings.mail');
     Route::patch('/settings/smtp', 'SettingController@updateSmtp')->name('settings.smtp.update');

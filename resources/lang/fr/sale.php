@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'reset' => 'Réinitialiser',
+    'add-note' => 'Ajouter une note',
+    'change-due' => 'Monnaie à rendre',
+    'empty-cart' => 'Recherchez ou choisissez des produits pour commencer une vente.',
+    'remove' => 'Retirer',
     'action' => 'Action',
     'bank-transfer' => 'Virement bancaire',
     'cash' => 'Espèces',

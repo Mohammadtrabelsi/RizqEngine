@@ -3,7 +3,7 @@
     @foreach ($locales as $locale)
         <a href="{{ route('language.switch', $locale) }}"
            @class([
-               'rounded-[7px] px-2.5 py-1.5 uppercase tracking-[0.08em] transition-colors',
+               'rounded-ctl px-2.5 py-1.5 uppercase tracking-[0.08em] transition-colors',
                'bg-accent text-white' => $current === $locale,
                'text-ink-3 hover:text-accent' => $current !== $locale,
            ])>{{ $locale }}</a>

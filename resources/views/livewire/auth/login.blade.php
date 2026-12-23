@@ -64,7 +64,7 @@
                 </label>
 
                 <button type="submit" wire:loading.attr="disabled" wire:target="login"
-                        class="mt-7 w-full rounded-field bg-accent py-4 text-[15.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover disabled:opacity-70">
+                        class="btn btn-primary btn-lg mt-7 w-full">
                     <span wire:loading.remove wire:target="login">{{ __('auth.sign_in') }}</span>
                     <span wire:loading wire:target="login">{{ __('auth.signing_in') }}</span>
                 </button>

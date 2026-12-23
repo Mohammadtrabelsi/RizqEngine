@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'pos_settings' => 'POS settings',
+    'pos_discount' => 'Discounts',
+    'pos_discount_hint' => 'Show order and product discounts on the POS checkout.',
+    'pos_shipping' => 'Shipping',
+    'pos_shipping_hint' => 'Show the shipping amount on the POS checkout.',
     'company_address' => 'Company address',
     'company_email' => 'Company email',
     'company_name' => 'Company name',

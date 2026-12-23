@@ -21,7 +21,7 @@
         @error('password') <p class="mt-1.5 text-[12.5px] text-danger">{{ $message }}</p> @enderror
 
         <button type="submit"
-                class="mt-7 w-full rounded-field bg-accent py-4 text-[15.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover">
+                class="btn btn-primary btn-lg mt-7 w-full">
             {{ __('password.confirm') }}
         </button>
     </form>
