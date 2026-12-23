@@ -3,7 +3,7 @@
 @section('title', __('sales.payments'))
 
 @section('content')
-    <div class="container-fluid">
+    <x-report.page class="grid-cols-1">
         <livewire:sale-returns.sale-return-payment-index :saleReturnId="$sale_return->id"/>
-    </div>
+    </x-report.page>
 @endsection
