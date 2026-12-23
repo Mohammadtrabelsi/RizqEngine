@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\ProfitLossService;
 use Livewire\Component;
 
@@ -71,5 +72,7 @@ class ProfitLossReport extends Component
     public function generateReport()
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('profit-loss-report');
     }
 }

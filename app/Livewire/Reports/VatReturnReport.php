@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\VatReturnService;
 use Livewire\Component;
 
@@ -37,5 +38,7 @@ class VatReturnReport extends Component
     public function generateReport(): void
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('vat-return-report');
     }
 }

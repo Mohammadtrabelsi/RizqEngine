@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\PaymentsReportService;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -55,6 +56,8 @@ class PaymentsReport extends Component
     public function generateReport()
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('payments-report');
     }
 
     public function updatedPayments($value)

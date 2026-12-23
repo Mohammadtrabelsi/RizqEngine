@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\SalesReportService;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -63,5 +64,7 @@ class SalesReport extends Component
     public function generateReport()
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('sales-report');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\StockMovementService;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -35,6 +36,8 @@ class StockMovementReport extends Component
     {
         $this->validate();
         $this->resetPage();
+
+        app(AdminNotifier::class)->reportGenerated('stock-movement-report');
     }
 
     public function render(StockMovementService $service)

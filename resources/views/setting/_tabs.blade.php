@@ -4,6 +4,7 @@
         ['route' => 'settings.tax', 'label' => __('settings.tax_settings')],
         ['route' => 'settings.pos', 'label' => __('settings.pos_settings')],
         ['route' => 'settings.mail', 'label' => __('settings.mail_settings')],
+        ['route' => 'settings.notifications', 'label' => __('notifications.settings_title')],
         ['route' => 'settings.images', 'label' => __('settings.default_product_image')],
     ];
 @endphp

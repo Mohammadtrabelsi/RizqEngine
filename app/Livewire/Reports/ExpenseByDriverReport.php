@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\ExpenseByDriverReportService;
 use Livewire\Component;
 
@@ -25,6 +26,8 @@ class ExpenseByDriverReport extends Component
     public function generateReport(): void
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('expense-by-driver-report');
     }
 
     public function render(ExpenseByDriverReportService $service)

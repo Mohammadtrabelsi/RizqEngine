@@ -180,6 +180,13 @@ Route::group(['middleware' => 'auth'], function () {
     // Tax Settings
     Route::get('/settings/tax', 'SettingController@tax')->name('settings.tax');
     Route::patch('/settings/tax', 'SettingController@updateTax')->name('settings.tax.update');
+    // Notification Settings
+    Route::get('/settings/notifications', 'SettingController@notifications')->name('settings.notifications');
+    Route::patch('/settings/notifications', 'SettingController@updateNotifications')->name('settings.notifications.update');
+    // The user's own notifications
+    Route::get('/notifications', 'NotificationController@index')->name('notifications.index');
+    Route::get('/notifications/{id}', 'NotificationController@open')->name('notifications.open');
+    Route::post('/notifications/read-all', 'NotificationController@markAllRead')->name('notifications.read-all');
     // POS Settings
     Route::get('/settings/pos', 'SettingController@pos')->name('settings.pos');
     Route::patch('/settings/pos', 'SettingController@updatePos')->name('settings.pos.update');

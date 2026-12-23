@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\LowStockService;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -17,6 +18,11 @@ class LowStockReport extends Component
     public function updatingOnlyOutOfStock()
     {
         $this->resetPage();
+    }
+
+    public function mount(): void
+    {
+        app(AdminNotifier::class)->reportGenerated('low-stock-report');
     }
 
     public function render(LowStockService $service)
