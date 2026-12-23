@@ -84,6 +84,16 @@
                                 <li class="list-group-item px-0"><i class="bi bi-receipt"></i> {{ $customer->tax_identification_number }}</li>
                             @endif
                         </ul>
+                        @can('show_customers')
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-sm">
+                                <span>{{ __('customer.orders') }}: <strong>{{ $customer->sales_count }}</strong> · {{ format_currency($customer->sales_total_cents / 100) }}</span>
+                                @if ($customer->sales_due_cents > 0)
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-red-100 text-red-700">{{ __('customer.total_due') }}: {{ format_currency($customer->sales_due_cents / 100) }}</span>
+                                @elseif ($customer->sales_count > 0)
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
+                                @endif
+                            </div>
+                        @endcan
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
                         <div class="btn-group">

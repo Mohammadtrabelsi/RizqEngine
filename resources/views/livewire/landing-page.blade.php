@@ -15,7 +15,7 @@
         <div class="flex items-center gap-2.5">
             <livewire:locale-switcher />
             <a href="{{ route('redesign.login') }}"
-               class="rounded-ctl bg-accent px-[18px] py-2.5 text-[13.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover">
+               class="btn btn-primary">
                 {{ __('auth.sign_in') }}
             </a>
         </div>
@@ -36,8 +36,8 @@
             </p>
 
             <div class="mt-9 flex flex-wrap gap-3">
-                <a href="{{ route('redesign.login') }}" class="rounded-field bg-ink px-[26px] py-[15px] text-[15px] font-semibold text-white transition-colors hover:bg-ink-2">{{ __('landing.get_started') }}</a>
-                <a href="#features" class="rounded-field border border-hairline bg-white px-[26px] py-[15px] text-[15px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent">{{ __('landing.see_features') }}</a>
+                <a href="{{ route('redesign.login') }}" class="btn btn-primary btn-lg">{{ __('landing.get_started') }}</a>
+                <a href="#features" class="btn btn-secondary btn-lg">{{ __('landing.see_features') }}</a>
             </div>
 
             <dl class="mt-14 flex flex-wrap gap-10 border-t border-hairline pt-7">
@@ -52,7 +52,7 @@
 
         {{-- Till mock: static illustration --}}
         <div class="relative">
-            <div class="overflow-hidden rounded-[20px] border border-hairline bg-white shadow-mock">
+            <div class="overflow-hidden rounded-card border border-hairline bg-white shadow-mock">
                 <div class="flex items-center justify-between border-b border-hairline bg-canvas px-4 py-3">
                     <div class="flex gap-1.5">
                         <span class="h-2.5 w-2.5 rounded-full bg-hairline"></span>
@@ -121,7 +121,7 @@
                 <h2 class="font-display text-white text-[26px] font-bold tracking-[-0.03em] lg:text-[34px]">{{ __('landing.cta_title') }}</h2>
                 <p class="mt-3 text-base text-white/70">{{ __('landing.cta_lead') }}</p>
             </div>
-            <a href="{{ route('redesign.login') }}" class="rounded-field bg-accent px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:brightness-110">
+            <a href="{{ route('redesign.login') }}" class="btn btn-primary btn-lg">
                 {{ __('landing.cta_button') }}
             </a>
         </div>

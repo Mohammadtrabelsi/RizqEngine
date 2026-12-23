@@ -66,6 +66,7 @@ class Payment extends Component
         $this->discount_type = [];
         $this->item_discount = [];
         $this->total_amount = 0;
+
     }
 
     public function hydrate()
@@ -77,14 +78,18 @@ class Payment extends Component
     {
         $cart_items = Cart::instance($this->cart_instance)->content();
 
-        $total_with_shipping = (float) Cart::instance($this->cart_instance)->total() + (float) $this->shipping;
+        $discountEnabled = $this->discountEnabled();
+        $shippingEnabled = $this->shippingEnabled();
+        $this->dropDisabledAmounts();
+
+        $total_with_shipping = $this->calculateTotal();
 
         // The received amount follows the total until the cashier types one.
         if (! $this->paid_amount_edited) {
             $this->paid_amount = number_format($total_with_shipping, 2, '.', '');
         }
 
-        return view('livewire.pos.payment', compact('cart_items', 'total_with_shipping'));
+        return view('livewire.pos.payment', compact('cart_items', 'total_with_shipping', 'discountEnabled', 'shippingEnabled'));
     }
 
     #[On('posCustomerSelected')]
@@ -102,6 +107,8 @@ class Payment extends Component
     public function submit(SaleService $sales)
     {
         Gate::authorize('create_pos_sales');
+
+        $this->dropDisabledAmounts();
 
         $this->validate([
             'customer_id' => 'required|numeric',
@@ -143,6 +150,32 @@ class Payment extends Component
     public function calculateTotal()
     {
         return (float) Cart::instance($this->cart_instance)->total() + (float) $this->shipping;
+    }
+
+    private function discountEnabled(): bool
+    {
+        return (bool) settings()->pos_discount_enabled;
+    }
+
+    private function shippingEnabled(): bool
+    {
+        return (bool) settings()->pos_shipping_enabled;
+    }
+
+    /**
+     * Discount and shipping switched off in the settings never reach the sale,
+     * whatever the browser sends.
+     */
+    private function dropDisabledAmounts(): void
+    {
+        if (! $this->discountEnabled()) {
+            $this->global_discount = 0;
+            Cart::instance($this->cart_instance)->setGlobalDiscount(0);
+        }
+
+        if (! $this->shippingEnabled()) {
+            $this->shipping = 0.00;
+        }
     }
 
     public function resetCart()
@@ -241,6 +274,8 @@ class Payment extends Component
 
     public function setProductDiscount($row_id, $product_id)
     {
+        abort_unless($this->discountEnabled(), 403);
+
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);
 
         if ($this->discount_type[$product_id] == 'fixed') {

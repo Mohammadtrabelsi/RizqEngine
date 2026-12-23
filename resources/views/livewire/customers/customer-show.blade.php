@@ -23,6 +23,38 @@
         @endcan
     </div>
 
+    {{-- Short profile --}}
+    <div class="card mb-3">
+        <div class="flex flex-wrap items-center gap-4 p-3">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xl font-bold text-slate-700">
+                {{ mb_strtoupper(mb_substr($customer->customer_name, 0, 1)) }}
+            </div>
+            <div class="min-w-0 flex-1 basis-48">
+                <div class="fw-bold fs-5">{{ $customer->customer_name }}</div>
+                <div class="text-slate-500 text-sm">
+                    {{ __('customer.'.($customer->client_type ?: 'physical_person')) }}
+                    @if ($customer->city) · {{ $customer->city }} @endif
+                    @if ($profile['first_order']) · {{ __('customer.customer_since', ['date' => $profile['first_order']]) }} @endif
+                </div>
+                <div class="mt-1">
+                    @if ($sales->isEmpty())
+                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-slate-200 text-slate-700">{{ __('customer.no_orders') }}</span>
+                    @elseif ($profile['unpaid_orders'] === 0)
+                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
+                    @else
+                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-red-100 text-red-700">{{ __('customer.payment_not_completed') }}: {{ format_currency($totals['due']) }}</span>
+                    @endif
+                </div>
+            </div>
+            <dl class="mb-0 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4">
+                <div><dt class="text-slate-500 text-sm">{{ __('customer.paid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['paid_orders'] }} / {{ $sales->count() }}</dd></div>
+                <div><dt class="text-slate-500 text-sm">{{ __('customer.unpaid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['unpaid_orders'] }}</dd></div>
+                <div><dt class="text-slate-500 text-sm">{{ __('customer.last_order') }}</dt><dd class="mb-0 fw-bold">{{ $profile['last_order'] ?? '—' }}</dd></div>
+                <div><dt class="text-slate-500 text-sm">{{ __('customer.top_product') }}</dt><dd class="mb-0 fw-bold">{{ $profile['top_product'] ?? '—' }}</dd></div>
+            </dl>
+        </div>
+    </div>
+
     <div class="row">
         {{-- Profile --}}
         <div class="col-lg-4 mb-3">
@@ -123,7 +155,19 @@
                             <tbody>
                                 @forelse ($sales as $sale)
                                     <tr wire:key="cust-sale-{{ $sale->id }}">
-                                        <td class="fw-semibold">{{ $sale->reference }}</td>
+                                        <td>
+                                            <span class="fw-semibold">{{ $sale->reference }}</span>
+                                            @if ($sale->saleDetails->isNotEmpty())
+                                                <details class="text-sm text-slate-500">
+                                                    <summary>{{ __('customer.items') }} ({{ $sale->saleDetails->count() }})</summary>
+                                                    <ul class="mb-0 ps-3">
+                                                        @foreach ($sale->saleDetails as $line)
+                                                            <li>{{ $line->quantity }} × {{ $line->product_name }}</li>
+                                                        @endforeach
+                                                    </ul>
+                                                </details>
+                                            @endif
+                                        </td>
                                         <td>{{ $sale->date }}</td>
                                         <td class="text-end">{{ format_currency($sale->total_amount) }}</td>
                                         <td class="text-end text-emerald-600">{{ format_currency($sale->paid_amount) }}</td>
@@ -146,6 +190,37 @@
                                     </tr>
                                 @empty
                                     <tr><td colspan="8" class="text-center text-muted py-3">{{ __('customer.no_orders') }}</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Products bought --}}
+            <div class="card mb-3">
+                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.products_bought') }} <span class="text-slate-500">({{ $products->count() }})</span></div>
+                <div class="flex-auto p-0">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{{ __('customer.product') }}</th>
+                                    <th class="text-end">{{ __('customer.quantity') }}</th>
+                                    <th class="text-end">{{ __('sales.total') }}</th>
+                                    <th>{{ __('customer.last_bought') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($products as $product)
+                                    <tr wire:key="cust-product-{{ $loop->index }}">
+                                        <td><span class="fw-semibold">{{ $product['name'] }}</span> <span class="text-slate-500 text-sm">{{ $product['code'] }}</span></td>
+                                        <td class="text-end">{{ $product['quantity'] }}</td>
+                                        <td class="text-end">{{ format_currency($product['amount']) }}</td>
+                                        <td>{{ $product['last_date'] }}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="4" class="text-center text-muted py-3">{{ __('customer.no_products_bought') }}</td></tr>
                                 @endforelse
                             </tbody>
                         </table>

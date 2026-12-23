@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'pos_settings' => 'Paramètres du point de vente',
+    'pos_discount' => 'Remises',
+    'pos_discount_hint' => 'Afficher les remises sur la commande et les produits à la caisse.',
+    'pos_shipping' => 'Livraison',
+    'pos_shipping_hint' => 'Afficher les frais de livraison à la caisse.',
     'company_address' => 'Adresse de l\'entreprise',
     'company_email' => 'E-mail de l\'entreprise',
     'company_name' => 'Nom de l\'entreprise',

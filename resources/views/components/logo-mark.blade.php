@@ -2,7 +2,7 @@
 @props(['tone' => 'light'])
 
 <span @class([
-    'grid h-[30px] w-[30px] place-items-center rounded-[9px]',
+    'grid h-[30px] w-[30px] place-items-center rounded-ctl',
     'bg-ink' => $tone === 'light',
     'bg-ink-2' => $tone === 'dark',
 ])>

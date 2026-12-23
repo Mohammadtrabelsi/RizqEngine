@@ -122,7 +122,7 @@
         {{-- User menu --}}
         <div class="relative" x-data="{ open: false }">
             <button type="button" @click="open = !open" @click.outside="open = false"
-                    class="flex items-center gap-2.5 rounded-full border border-hairline bg-white py-[5px] pe-3 ps-[5px]">
+                    class="flex items-center gap-2.5 rounded-ctl border border-hairline bg-white py-[5px] pe-3 ps-[5px]">
                 <span class="grid h-[30px] w-[30px] place-items-center rounded-full bg-ink font-mono text-xs font-semibold text-white">
                     {{ auth()->user()->initials() }}
                 </span>

@@ -84,6 +84,7 @@ class Breadcrumbs
     private const PAGES = [
         'settings.general' => 'settings.general_settings',
         'settings.tax' => 'settings.tax_settings',
+        'settings.pos' => 'settings.pos_settings',
         'settings.mail' => 'settings.mail_settings',
         'settings.notifications' => 'notifications.settings_title',
         'settings.images' => 'settings.default_product_image',

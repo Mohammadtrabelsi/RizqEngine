@@ -2,6 +2,7 @@
     $settingsTabs = [
         ['route' => 'settings.general', 'label' => __('settings.general_settings')],
         ['route' => 'settings.tax', 'label' => __('settings.tax_settings')],
+        ['route' => 'settings.pos', 'label' => __('settings.pos_settings')],
         ['route' => 'settings.mail', 'label' => __('settings.mail_settings')],
         ['route' => 'settings.notifications', 'label' => __('notifications.settings_title')],
         ['route' => 'settings.images', 'label' => __('settings.default_product_image')],
@@ -13,7 +14,7 @@
     @foreach ($settingsTabs as $tab)
         <a href="{{ route($tab['route']) }}"
            @class([
-               'rounded-[7px] px-4 py-2 text-sm font-semibold transition-colors',
+               'rounded-ctl px-4 py-2 text-sm font-semibold transition-colors',
                'bg-accent text-white' => request()->routeIs($tab['route']),
                'text-ink-3 hover:bg-canvas hover:text-accent' => ! request()->routeIs($tab['route']),
            ])

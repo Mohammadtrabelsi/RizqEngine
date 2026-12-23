@@ -187,6 +187,9 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/notifications', 'NotificationController@index')->name('notifications.index');
     Route::get('/notifications/{id}', 'NotificationController@open')->name('notifications.open');
     Route::post('/notifications/read-all', 'NotificationController@markAllRead')->name('notifications.read-all');
+    // POS Settings
+    Route::get('/settings/pos', 'SettingController@pos')->name('settings.pos');
+    Route::patch('/settings/pos', 'SettingController@updatePos')->name('settings.pos.update');
     // Mail Settings
     Route::get('/settings/mail', 'SettingController@mail')->name('settings.mail');
     Route::patch('/settings/smtp', 'SettingController@updateSmtp')->name('settings.smtp.update');
