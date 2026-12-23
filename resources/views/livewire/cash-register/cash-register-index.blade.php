@@ -139,9 +139,9 @@
                                             <td>{{ \Illuminate\Support\Carbon::parse($operation->date)->format('Y-m-d') }}</td>
                                             <td>
                                                 @if($operation->type === 'sale')
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('cash_register.selling') }}</span>
+                                                    <x-state-badge state="Selling" :label="__('cash_register.selling')" />
                                                 @else
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-primary">{{ __('cash_register.ordering') }}</span>
+                                                    <x-state-badge state="Ordering" :label="__('cash_register.ordering')" />
                                                 @endif
                                             </td>
                                             <td>{{ $operation->reference ?: '—' }}</td>
