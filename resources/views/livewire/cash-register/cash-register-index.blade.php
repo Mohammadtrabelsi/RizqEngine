@@ -143,11 +143,11 @@
                                         @endif
                                     </div>
                                     <div class="break-words">
-                                        <span class="d-block text-xs text-muted md:hidden">{{ __('cash_register.reference') }}</span>
+                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.reference') }}</span>
                                         {{ $operation->reference ?: '—' }}
                                     </div>
                                     <div class="break-words text-end md:text-start">
-                                        <span class="d-block text-xs text-muted md:hidden">{{ __('cash_register.customer') }}</span>
+                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.customer') }}</span>
                                         {{ $operation->customer_name }}
                                     </div>
                                     <div class="col-span-2 text-end font-semibold md:col-span-1 md:font-normal">{{ number_format($operation->total_amount / 100, 2) }}</div>
