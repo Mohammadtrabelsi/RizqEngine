@@ -1,12 +1,12 @@
 <div>
-    <div class="row">
-        <div class="col-12 col-md-6 mb-3">
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="min-w-0 flex-1 basis-56 max-w-xl">
+            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             <a href="{{ route('roles.create') }}" class="btn btn-primary">
                 {{ __('roles.add_role') }} <i class="bi bi-plus"></i>
             </a>
-        </div>
-        <div class="col-12 col-md-6 mb-3">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
         </div>
     </div>
 

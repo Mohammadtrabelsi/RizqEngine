@@ -1,8 +1,11 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-12 col-md-6 mb-3">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+            <div class="min-w-0 flex-1 basis-56 max-w-xl">
+                <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
                 @can('create_drivers')
                     <a href="{{ route('drivers.create') }}" class="btn btn-primary">
                         {{ __('drivers.add_driver') }} <i class="bi bi-plus"></i>
@@ -11,9 +14,6 @@
                         {{ __('import.drivers') }} <i class="bi bi-upload"></i>
                     </a>
                 @endcan
-            </div>
-            <div class="col-12 col-md-6 mb-3">
-                <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
             </div>
         </div>
 
