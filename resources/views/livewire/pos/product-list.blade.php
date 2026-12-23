@@ -27,7 +27,7 @@
                                 </div>
                                 <!-- Stock Status Overlay -->
                                 @if($product->product_quantity <= $product->product_stock_alert)
-                                    <div class="pos-card-badge position-absolute top-50 start-50 translate-middle inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">
+                                    <div class="pos-card-badge position-absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">
                                         <i class="bi bi-exclamation-triangle"></i> Low Stock
                                     </div>
                                 @endif
