@@ -16,4 +16,6 @@ return [
     'previous' => '&laquo; السابق',
     'next' => 'التالي &raquo;',
 
+    'showing' => 'عرض :from–:to من أصل :total',
+
 ];

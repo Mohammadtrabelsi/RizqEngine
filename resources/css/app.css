@@ -1086,55 +1086,59 @@ h4, .h4 { font-size: 19px; }
     .table-hover tbody tr:hover { background-color: var(--color-canvas); }
     .table-responsive { display: block; width: 100%; overflow-x: auto; }
 
-    /* --- Pagination (Bootstrap-5 markup, redesign styling) --- */
+    /* --- Pagination (resources/views/vendor/pagination) --- */
+    .pager {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+    }
+    .pager-summary { margin: 0; font-size: 0.8rem; color: var(--color-body); }
     .pagination {
         display: inline-flex;
         flex-wrap: wrap;
-        gap: 0.3rem;
-        padding-left: 0;
+        justify-content: center;
+        align-items: center;
+        gap: 0.25rem;
         margin: 0;
+        padding: 0.3rem;
         list-style: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-panel);
+        box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
     }
     .page-item { display: inline-flex; }
-    .page-link {
+    .page-link,
+    .page-ellipsis {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 2.1rem;
-        height: 2.1rem;
+        min-width: 2.25rem;
+        height: 2.25rem;
         padding: 0 0.6rem;
         font-family: var(--font-mono);
         font-size: 0.8rem;
         font-weight: 600;
+    }
+    .page-ellipsis { min-width: 1.5rem; padding: 0; color: var(--color-body); }
+    .page-link {
         color: var(--color-ink-3);
-        background: var(--color-surface);
-        border: 1px solid var(--color-hairline);
         border-radius: var(--radius-ctl);
         text-decoration: none;
-        transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        transition: color 0.15s ease, background-color 0.15s ease;
     }
-    .page-link:hover {
-        color: var(--color-accent);
-        background: var(--color-accent-light);
-        border-color: var(--color-accent-soft);
+    a.page-link:hover { color: var(--color-accent); background: var(--color-accent-light); }
+    .page-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .page-item.active .page-link { color: #ffffff; background: var(--color-accent); }
+    .page-item.disabled .page-link { opacity: 0.35; cursor: not-allowed; }
+    [dir="rtl"] .page-link .bi { transform: scaleX(-1); }
+    /* Phones: previous, current page, next. */
+    @media (max-width: 480px) {
+        .page-item.page-number, .page-item.page-gap { display: none; }
+        .page-link { min-width: 2.75rem; height: 2.75rem; }
     }
-    .page-link:focus-visible {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 2px;
-    }
-    .page-item.active .page-link {
-        color: #ffffff;
-        background: var(--color-accent);
-        border-color: var(--color-accent);
-    }
-    .page-item.disabled .page-link {
-        color: var(--color-muted);
-        background: var(--color-canvas);
-        opacity: 0.6;
-        pointer-events: none;
-    }
-    /* Laravel's bootstrap-5 paginator also emits an SVG results summary. */
-    .pagination + p, nav[role="navigation"] p { color: var(--color-body); font-size: 0.83rem; }
 
     /* --- Spinners --- */
     .spinner-border {
