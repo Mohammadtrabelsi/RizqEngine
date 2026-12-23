@@ -15,7 +15,7 @@
     @vite('resources/css/app.css')
     @include('includes.theme-vars')
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
