@@ -1,111 +1,55 @@
-<div>
-    <div class="row mb-4">
-        <div class="col-12 col-lg-3">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2 p-3 d-flex align-items-center">
-                    <div class="bg-primary p-3 mfe-3 rounded">
-                        <i class="bi bi-box-seam font-2xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-value text-primary">{{ $totalQuantity }}</div>
-                        <div class="text-uppercase font-weight-bold small">{{ __('report.units-in-stock') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-3">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2 p-3 d-flex align-items-center">
-                    <div class="bg-info p-3 mfe-3 rounded">
-                        <i class="bi bi-cash-stack font-2xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-value text-info">{{ format_currency($totalCostValue) }}</div>
-                        <div class="text-uppercase font-weight-bold small">{{ __('report.value-at-cost') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-3">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2 p-3 d-flex align-items-center">
-                    <div class="bg-success p-3 mfe-3 rounded">
-                        <i class="bi bi-tags font-2xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-value text-success">{{ format_currency($totalRetailValue) }}</div>
-                        <div class="text-uppercase font-weight-bold small">{{ __('report.value-at-retail') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-3">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2 p-3 d-flex align-items-center">
-                    <div class="bg-warning p-3 mfe-3 rounded">
-                        <i class="bi bi-graph-up-arrow font-2xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-value text-warning">{{ format_currency($potentialProfit) }}</div>
-                        <div class="text-uppercase font-weight-bold small">{{ __('report.potential-profit') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<x-report.page>
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <x-kpi-card :label="__('report.units-in-stock')" :value="$totalQuantity" />
+        <x-kpi-card :label="__('report.value-at-cost')" :value="format_currency($totalCostValue)" />
+        <x-kpi-card :label="__('report.value-at-retail')" :value="format_currency($totalRetailValue)" />
+        <x-kpi-card :label="__('report.potential-profit')" :value="format_currency($potentialProfit)" />
     </div>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2">
-                    <div class="form-row mb-3">
-                        <div class="col-lg-4">
-                            <input wire:model.live="search" type="text" class="form-control" placeholder="{{ __('report.search-by-name-or-code') }}">
-                        </div>
-                        <div class="col-lg-4">
-                            <select wire:model.live="category_id" class="form-control">
-                                <option value="">{{ __('report.select-category') }}</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->category_name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="block w-full overflow-x-auto">
-                        <table class="report-table w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                            <thead>
-                                <tr class="text-muted small text-uppercase">
-                                    <th scope="col">{{ __('report.product') }}</th>
-                                    <th scope="col">{{ __('report.reference') }}</th>
-                                    <th scope="col">{{ __('report.category') }}</th>
-                                    <th scope="col" class="text-end">{{ __('report.quantity') }}</th>
-                                    <th scope="col" class="text-end">{{ __('report.unit-cost') }}</th>
-                                    <th scope="col" class="text-end">{{ __('report.stock-value-cost') }}</th>
-                                    <th scope="col" class="text-end">{{ __('report.stock-value-retail') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($products as $product)
-                                    <tr>
-                                        <td class="fw-bold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
-                                        <td class="text-muted" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
-                                        <td data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</td>
-                                        <td class="text-end" data-label="{{ __('report.quantity') }}">{{ $product->product_quantity }}</td>
-                                        <td class="text-end" data-label="{{ __('report.unit-cost') }}">{{ format_currency($product->product_cost) }}</td>
-                                        <td class="text-end" data-label="{{ __('report.stock-value-cost') }}">{{ format_currency($product->product_quantity * $product->product_cost) }}</td>
-                                        <td class="text-end text-success" data-label="{{ __('report.stock-value-retail') }}">{{ format_currency($product->product_quantity * $product->product_price) }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="7" class="text-center text-muted py-4">{{ __('report.no-products-found') }}</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                    <div @class(['mt-3' => $products->hasPages()])>{{ $products->links('pagination::bootstrap-5') }}</div>
-                </div>
-            </div>
-        </div>
+    <div class="flex flex-wrap items-end gap-3 rounded-card border border-hairline bg-white p-[18px]">
+        <x-report.field :label="__('report.product')" name="search" class="grow">
+            <input id="search" wire:model.live="search" type="text" class="report-input" placeholder="{{ __('report.search-by-name-or-code') }}">
+        </x-report.field>
+        <x-report.field :label="__('report.category')" name="category_id">
+            <select id="category_id" name="category_id" wire:model.live="category_id" class="report-input">
+                <option value="">{{ __('report.select-category') }}</option>
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                @endforeach
+            </select>
+        </x-report.field>
     </div>
-</div>
+
+    <x-report.panel :paginator="$products">
+        <div class="overflow-x-auto max-md:p-3">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('report.product') }}</th>
+                        <th scope="col">{{ __('report.reference') }}</th>
+                        <th scope="col">{{ __('report.category') }}</th>
+                        <th scope="col" class="text-end">{{ __('report.quantity') }}</th>
+                        <th scope="col" class="text-end">{{ __('report.unit-cost') }}</th>
+                        <th scope="col" class="text-end">{{ __('report.stock-value-cost') }}</th>
+                        <th scope="col" class="text-end">{{ __('report.stock-value-retail') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($products as $product)
+                        <tr>
+                            <td class="font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
+                            <td class="font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
+                            <td data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</td>
+                            <td class="text-end font-mono" data-label="{{ __('report.quantity') }}">{{ $product->product_quantity }}</td>
+                            <td class="text-end font-mono" data-label="{{ __('report.unit-cost') }}">{{ format_currency($product->product_cost) }}</td>
+                            <td class="text-end font-mono font-semibold" data-label="{{ __('report.stock-value-cost') }}">{{ format_currency($product->product_quantity * $product->product_cost) }}</td>
+                            <td class="text-end font-mono font-semibold text-ok" data-label="{{ __('report.stock-value-retail') }}">{{ format_currency($product->product_quantity * $product->product_price) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="7" class="report-empty">{{ __('report.no-products-found') }}</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </x-report.panel>
+</x-report.page>

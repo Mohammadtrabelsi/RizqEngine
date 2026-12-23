@@ -1,157 +1,71 @@
-<div>
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card border-0 shadow-sm">
-                <div class="flex-auto p-2">
-                    <form wire:submit="generateReport">
-                        <div class="form-row align-items-end">
-                            <div class="col-lg-3 col-md-6 mb-3">
-                                <label>{{ __('reports.start_date') }} <span class="text-danger">*</span></label>
-                                <input wire:model="start_date" type="date" class="form-control" name="start_date">
-                                @error('start_date')
-                                <span class="text-danger mt-1">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-3">
-                                <label>{{ __('reports.end_date') }} <span class="text-danger">*</span></label>
-                                <input wire:model="end_date" type="date" class="form-control" name="end_date">
-                                @error('end_date')
-                                <span class="text-danger mt-1">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-3">
-                                <label>{{ __('reports.payments') }}</label>
-                                <select wire:model.live="payments" class="form-control" name="payments">
-                                    <option value="">{{ __('reports.select_payments') }}</option>
-                                    <option value="sale">Sales</option>
-                                    <option value="sale_return">Sale Returns</option>
-                                    <option value="purchase">Purchase</option>
-                                    <option value="purchase_return">Purchase Returns</option>
-                                </select>
-                                @error('payments')
-                                <span class="text-danger mt-1">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-3">
-                                <label>{{ __('reports.payment_method') }}</label>
-                                <select wire:model="payment_method" class="form-control" name="payment_method">
-                                    <option value="">{{ __('reports.select_payment_method') }}</option>
-                                    <option value="Cash">{{ __('reports.cash') }}</option>
-                                    <option value="Credit Card">{{ __('reports.credit_card') }}</option>
-                                    <option value="Bank Transfer">{{ __('reports.bank_transfer') }}</option>
-                                    <option value="Cheque">{{ __('reports.cheque') }}</option>
-                                    <option value="Other">{{ __('reports.other') }}</option>
-                                </select>
-                            </div>
-                            <div class="col-auto mb-3">
-                                <button type="submit" class="btn btn-primary">
-                                    <span wire:target="generateReport" wire:loading class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                    <i wire:target="generateReport" wire:loading.remove class="bi bi-shuffle"></i>
-                                    {{ __('reports.filter_report') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+<x-report.page>
+    <x-report.filters :submit="__('reports.filter_report')">
+        <x-report.field :label="__('reports.start_date')" name="start_date" required>
+            <input id="start_date" name="start_date" wire:model="start_date" type="date" class="report-input">
+        </x-report.field>
+        <x-report.field :label="__('reports.end_date')" name="end_date" required>
+            <input id="end_date" name="end_date" wire:model="end_date" type="date" class="report-input">
+        </x-report.field>
+        <x-report.field :label="__('reports.payments')" name="payments">
+            <select id="payments" name="payments" wire:model.live="payments" class="report-input">
+                <option value="">{{ __('reports.select_payments') }}</option>
+                <option value="sale">Sales</option>
+                <option value="sale_return">Sale Returns</option>
+                <option value="purchase">Purchase</option>
+                <option value="purchase_return">Purchase Returns</option>
+            </select>
+        </x-report.field>
+        <x-report.field :label="__('reports.payment_method')" name="payment_method">
+            <select id="payment_method" name="payment_method" wire:model="payment_method" class="report-input">
+                <option value="">{{ __('reports.select_payment_method') }}</option>
+                <option value="Cash">{{ __('reports.cash') }}</option>
+                <option value="Credit Card">{{ __('reports.credit_card') }}</option>
+                <option value="Bank Transfer">{{ __('reports.bank_transfer') }}</option>
+                <option value="Cheque">{{ __('reports.cheque') }}</option>
+                <option value="Other">{{ __('reports.other') }}</option>
+            </select>
+        </x-report.field>
+    </x-report.filters>
 
     @if($information->isNotEmpty())
-        <div class="row mb-2">
-            <div class="col-xl-3 col-md-6 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100">
-                    <div class="flex-auto p-2 d-flex align-items-center">
-                        <div class="icon-tile-48 rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center me-3">
-                            <i class="bi bi-collection fs-4"></i>
-                        </div>
-                        <div>
-                            <div class="text-muted small text-uppercase">{{ __('reports.payments') }}</div>
-                            <div class="h4 mb-0 fw-bold">{{ number_format($summary['count']) }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100">
-                    <div class="flex-auto p-2 d-flex align-items-center">
-                        <div class="icon-tile-48 rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center me-3">
-                            <i class="bi bi-cash-stack fs-4"></i>
-                        </div>
-                        <div>
-                            <div class="text-muted small text-uppercase">{{ __('report.total') }}</div>
-                            <div class="h4 mb-0 fw-bold">{{ format_currency($summary['total_amount']) }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="grid gap-5">
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <x-kpi-card :label="__('reports.payments')" :value="number_format($summary['count'])" />
+            <x-kpi-card :label="__('report.total')" :value="format_currency($summary['total_amount'])" />
         </div>
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="flex-auto p-2">
-                        <div wire:loading.flex class="col-12 position-absolute justify-content-center align-items-center wire-loading-overlay">
-                            <div class="spinner-border text-primary" role="status">
-                                <span class="sr-only">Loading...</span>
-                            </div>
-                        </div>
-                        <div class="block w-full overflow-x-auto">
-                            <table class="report-table w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                                <thead>
-                                    <tr class="text-muted small text-uppercase">
-                                        <th scope="col">{{ __('report.reference') }}</th>
-                                        <th scope="col">{{ __('report.date') }}</th>
-                                        <th scope="col">{{ ucwords(str_replace('_', ' ', $payments)) }}</th>
-                                        <th scope="col">{{ __('reports.payment_method') }}</th>
-                                        <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($information as $data)
-                                        <tr>
-                                            <td class="fw-bold" data-label="{{ __('report.reference') }}">{{ $data->reference }}</td>
-                                            <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</td>
-                                            <td data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}">
-                                                @if($payments == 'sale')
-                                                    {{ $data->sale->reference }}
-                                                @elseif($payments == 'purchase')
-                                                    {{ $data->purchase->reference }}
-                                                @elseif($payments == 'sale_return')
-                                                    {{ $data->saleReturn->reference }}
-                                                @elseif($payments == 'purchase_return')
-                                                    {{ $data->purchaseReturn->reference }}
-                                                @endif
-                                            </td>
-                                            <td data-label="{{ __('reports.payment_method') }}">{{ $data->payment_method }}</td>
-                                            <td class="text-end" data-label="{{ __('report.total') }}">{{ format_currency($data->amount) }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="5" class="text-center text-muted py-4">{{ __('report.no-data-available') }}</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                        <div @class(['mt-3' => $information->hasPages()])>
-                            {{ $information->links('pagination::bootstrap-5') }}
-                        </div>
-                    </div>
-                </div>
+        <x-report.panel :paginator="$information">
+            <div class="overflow-x-auto max-md:p-3">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ __('report.reference') }}</th>
+                            <th scope="col">{{ __('report.date') }}</th>
+                            <th scope="col">{{ ucwords(str_replace('_', ' ', $payments)) }}</th>
+                            <th scope="col">{{ __('reports.payment_method') }}</th>
+                            <th scope="col" class="text-end">{{ __('report.total') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($information as $data)
+                            <tr>
+                                <td class="font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $data->reference }}</td>
+                                <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</td>
+                                <td class="font-semibold" data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}">@if($payments == 'sale') {{ $data->sale->reference }} @elseif($payments == 'purchase') {{ $data->purchase->reference }} @elseif($payments == 'sale_return') {{ $data->saleReturn->reference }} @elseif($payments == 'purchase_return') {{ $data->purchaseReturn->reference }} @endif</td>
+                                <td data-label="{{ __('reports.payment_method') }}">{{ $data->payment_method }}</td>
+                                <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($data->amount) }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="5" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
+        </x-report.panel>
         </div>
     @else
-        <div class="row">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="flex-auto p-2">
-                        <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-amber-50 text-amber-700 border-amber-200 mb-0">
-                            {{ __('report.no-data-available') }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <x-report.panel>
+            <p class="m-0 px-5 py-10 text-center text-[13px] text-body">{{ __('report.no-data-available') }}</p>
+        </x-report.panel>
     @endif
-</div>
+</x-report.page>

@@ -435,7 +435,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/activity-logs/{activity}', 'ActivityController@show')->name('activity-logs.show');
 });
 
-Route::group(['middleware' => 'auth'], function () {
+Route::group(['middleware' => 'auth', 'prefix' => 'reports'], function () {
     // Periodic Summary Report (bilan par jour / semaine / mois)
     Route::get('/periodic-summary-report', 'ReportsController@periodicSummaryReport')
         ->name('periodic-summary-report.index');

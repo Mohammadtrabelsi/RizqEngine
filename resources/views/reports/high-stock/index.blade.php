@@ -3,7 +3,5 @@
 @section('title', __('reports.high_stock'))
 
 @section('content')
-    <div class="container-fluid">
-        <livewire:reports.high-stock-report/>
-    </div>
+    <livewire:reports.high-stock-report/>
 @endsection

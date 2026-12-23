@@ -59,7 +59,7 @@ Two settings drive this, editable under **Settings → General**:
 ## 4. Déclaration de TVA (VAT return)
 
 A new **VAT return** report (Reports → VAT Return,
-`/vat-return-report`) computes, for a period (defaulting to the current month):
+`/reports/vat-return-report`) computes, for a period (defaulting to the current month):
 
 - **TVA collectée** — VAT on sales, net of sale returns, grouped by rate.
 - **TVA déductible** — VAT on purchases, net of purchase returns, grouped by

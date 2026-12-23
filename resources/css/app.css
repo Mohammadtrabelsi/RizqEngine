@@ -2644,6 +2644,23 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
 
 
 /* -------------------------------------------------------------------------
+ * Report screens — filter fields and data tables in the dashboard's style.
+ * ---------------------------------------------------------------------- */
+@layer components {
+    .report-input {
+        @apply w-full rounded-ctl border border-hairline bg-canvas px-3 py-2.5 font-mono text-sm text-ink
+               focus:border-accent focus:outline-none;
+    }
+    .report-table { @apply w-full border-collapse text-[13.5px] text-ink; }
+    .report-table :where(th, td) { @apply px-5 text-start; }
+    .report-table th { @apply bg-canvas py-[11px] font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-body; }
+    .report-table td { @apply border-t border-hairline py-3.5; }
+    .report-table tbody tr:hover { @apply bg-canvas; }
+    .report-table tfoot td { @apply bg-canvas font-semibold; }
+    .report-table .report-empty { @apply py-6 text-center text-[13px] text-body; }
+}
+
+/* -------------------------------------------------------------------------
  * Responsive report tables.
  * On small screens the wide report tables would overflow horizontally, so we
  * turn each row into a stacked card: the table elements become block-level
