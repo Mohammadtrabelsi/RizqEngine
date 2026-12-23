@@ -29,6 +29,7 @@
         @include('layouts.header', ['title' => $title ?? null, 'subtitle' => $subtitle ?? null])
 
         <main class="flex-1">
+            @include('layouts.breadcrumb')
             <div class="container-fluid pt-3">
                 @include('utils.flash')
             </div>

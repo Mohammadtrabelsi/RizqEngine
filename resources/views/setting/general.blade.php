@@ -2,13 +2,6 @@
 
 @section('title', __('settings.settings'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('settings.home') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('settings.general_settings') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         <div class="row">

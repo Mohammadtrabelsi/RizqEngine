@@ -2,15 +2,6 @@
 
 @section('title', __('sales.edit_payment'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('sales.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('sale-returns.index') }}">{{ __('sales.sale_returns') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('sale-returns.show', $sale_return) }}">{{ $sale_return->reference }}</a></li>
-        <li class="breadcrumb-item active">{{ __('sales.edit_payment') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         <form id="payment-form" action="{{ route('sale-return-payments.update', $saleReturnPayment) }}" method="POST">
