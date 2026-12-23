@@ -2,14 +2,6 @@
 
 @section('title', __('quotations.create'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}"> {{ __('general.home') }} </a></li>
-        <li class="breadcrumb-item"><a href="{{ route('quotations.index') }}"> {{ __('quotations.quotations') }} </a></li>
-        <li class="breadcrumb-item active"> {{ __('quotations.add') }} </li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <div class="row">

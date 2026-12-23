@@ -4,7 +4,7 @@
         <form wire:submit="save">
             <div class="row">
                 <div class="col-12">
-                    <x-form-card :title="$withholdingTaxId ? __('withholding.update_withholding') : __('withholding.create_withholding')" icon="bi-receipt">
+                    <x-form-card :title="__('app.general_information')" icon="bi-receipt">
                             <div class="form-row">
                                 <div class="col-12 col-lg-6">
                                     <div class="mb-4">

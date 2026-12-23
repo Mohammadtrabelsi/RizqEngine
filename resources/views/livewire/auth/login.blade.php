@@ -30,6 +30,7 @@
             <p class="mb-8 text-[15px] text-body">{{ __('auth.sign_in_lead') }}</p>
 
             <form wire:submit="login" novalidate>
+                <x-honeypot livewire-model="extraFields" />
                 <label for="email" class="block text-xs font-bold uppercase tracking-[0.08em] text-ink-3">{{ __('auth.email') }}</label>
                 <input id="email" type="email" autocomplete="username" wire:model.blur="email"
                        placeholder="you@store.com"
@@ -63,7 +64,7 @@
                 </label>
 
                 <button type="submit" wire:loading.attr="disabled" wire:target="login"
-                        class="mt-7 w-full rounded-field bg-accent py-4 text-[15.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover disabled:opacity-70">
+                        class="btn btn-primary btn-lg mt-7 w-full">
                     <span wire:loading.remove wire:target="login">{{ __('auth.sign_in') }}</span>
                     <span wire:loading wire:target="login">{{ __('auth.signing_in') }}</span>
                 </button>

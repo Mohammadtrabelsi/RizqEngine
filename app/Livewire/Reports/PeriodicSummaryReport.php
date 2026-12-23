@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\PeriodicSummaryService;
 use Livewire\Component;
 
@@ -43,5 +44,7 @@ class PeriodicSummaryReport extends Component
     public function generateReport()
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('periodic-summary-report');
     }
 }

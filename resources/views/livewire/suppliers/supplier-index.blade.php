@@ -1,8 +1,8 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
 <div class="container-fluid">
-    <div class="row">
-        <div class="col-12 col-md-6 mb-3">
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             <a href="{{ route('suppliers.create') }}" class="btn btn-primary">
                 {{ __('supplier.create_supplier') }} <i class="bi bi-plus"></i>
             </a>
@@ -11,9 +11,6 @@
                 {{ __('nav.import_suppliers') }} <i class="bi bi-upload"></i>
             </a>
             @endcan
-        </div>
-        <div class="col-12 col-md-6 mb-3">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
         </div>
     </div>
 
@@ -24,6 +21,10 @@
         </div>
         <div class="flex-auto p-2">
             <div class="row align-items-end">
+                <div class="col-12 mb-3">
+                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
+                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+                </div>
                 <div class="col-12 col-lg-6 mb-3">
                     <label class="form-label small text-muted mb-1">{{ __('supplier.city') }}</label>
                     <select wire:model.live="city" class="form-select">

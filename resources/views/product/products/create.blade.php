@@ -2,14 +2,6 @@
 
 @section('title', __('product.add_product'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('products.index') }}">{{ __('product.products') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('product.add_product') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid">
         <form id="product-form" action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
@@ -17,13 +9,9 @@
             <div class="row">
                 <div class="col-12">
                     @include('utils.alerts')
-                    <div class="mb-4">
-                        <button class="btn btn-primary">{{ __('product.create_product') }} <i class="bi bi-check"></i></button>
-                    </div>
                 </div>
                 <div class="col-12 col-lg-8 mb-4">
-                    <div class="card">
-                        <div class="flex-auto p-2">
+                    <x-form-card :title="__('app.general_information')" icon="bi-box-seam">
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <div class="mb-4">
@@ -85,19 +73,16 @@
                                     </div>
                                 </div>
                             </div>
-
+                    </x-form-card>
+                    <x-form-card :title="__('product.pricing_and_stock')" icon="bi-cash-stack">
                             @php($pricingMode = old('pricing_mode', 'price'))
                             <div class="form-row">
                                 <div class="col-md-12">
                                     <div class="mb-4">
                                         <label class="d-block">{{ __('product.pricing_mode') }}</label>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="pricing_mode" id="pricing_mode_price" value="price" {{ $pricingMode === 'margin' ? '' : 'checked' }}>
-                                            <label class="form-check-label" for="pricing_mode_price">{{ __('product.pricing_mode_price') }}</label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="pricing_mode" id="pricing_mode_margin" value="margin" {{ $pricingMode === 'margin' ? 'checked' : '' }}>
-                                            <label class="form-check-label" for="pricing_mode_margin">{{ __('product.pricing_mode_margin') }}</label>
+                                        <div class="choice-group" role="radiogroup" aria-label="{{ __('product.pricing_mode') }}">
+                                            <label><input type="radio" name="pricing_mode" id="pricing_mode_price" value="price" {{ $pricingMode === 'margin' ? '' : 'checked' }}><span>{{ __('product.pricing_mode_price') }}</span></label>
+                                            <label><input type="radio" name="pricing_mode" id="pricing_mode_margin" value="margin" {{ $pricingMode === 'margin' ? 'checked' : '' }}><span>{{ __('product.pricing_mode_margin') }}</span></label>
                                         </div>
                                     </div>
                                 </div>
@@ -149,7 +134,8 @@
                                     </div>
                                 </div>
                             </div>
-
+                    </x-form-card>
+                    <x-form-card :title="__('product.additional_details')" icon="bi-card-text">
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <div class="mb-4">
@@ -205,16 +191,21 @@
                             </div>
 
                             <div class="mb-4">
+                                <x-tag-input :value="old('product_tags', '')" :suggestions="$tagSuggestions" />
+                            </div>
+
+                            <div class="mb-4">
                                 <label for="product_note">{{ __('product.note') }}</label>
                                 <textarea name="product_note" id="product_note" rows="4 " class="form-control"></textarea>
                             </div>
-                        </div>
-                    </div>
+                        <x-slot:footer>
+                            <button type="submit" class="btn btn-primary">{{ __('product.create_product') }} <i class="bi bi-check"></i></button>
+                        </x-slot:footer>
+                    </x-form-card>
                 </div>
 
                 <div class="col-12 col-lg-4 mb-4">
-                    <div class="card">
-                        <div class="flex-auto p-2">
+                    <x-form-card :title="__('product.images')" icon="bi-image">
                             <div class="mb-4">
                                 <label for="image">{{ __('product.images') }} <i class="bi bi-question-circle-fill text-info" data-toggle="tooltip" data-placement="top" title="Max Files: 3, Max File Size: 1MB, Image Size: 400x400"></i></label>
                                 <div class="dropzone d-flex flex-wrap align-items-center justify-content-center" id="document-dropzone">
@@ -225,8 +216,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                    </x-form-card>
                 </div>
             </div>
         </form>

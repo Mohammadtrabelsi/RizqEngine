@@ -2,14 +2,6 @@
 
 @section('title', __('purchase-returns.create'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('purchase-returns.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('purchase-returns.index') }}">{{ __('purchase-returns.purchase_returns') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('purchase-returns.add') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <div class="row">
@@ -87,7 +79,7 @@
                                         <div class="input-group">
                                             <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero required>
                                             <div class="input-group-append">
-                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value="{{ Cart::instance('purchase_return')->total() }}">
+                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value-from="[name='total_amount']" data-money-value="{{ Cart::instance('purchase_return')->total() }}">
                                                     <i class="bi bi-check-square"></i>
                                                 </button>
                                             </div>

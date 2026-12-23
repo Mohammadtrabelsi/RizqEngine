@@ -38,13 +38,13 @@
     --color-canvas: #f7f7fb;
     --color-canvas-2: #f2f2f8;
 
-    --color-ink: #26263a;
+    --color-ink: #18181b;
     --color-ink-2: #35354d;
     --color-ink-3: #4a4a63;
 
     --color-body: #6b6b85;
-    --color-muted: #82829b;
-    --color-hairline: #e7e7ee;
+    --color-muted: #52525b;
+    --color-hairline: #e4e4e7;
 
     --color-accent: #4f39e0;
     --color-accent-hover: #4229c9;
@@ -65,10 +65,10 @@
     --font-body: 'Manrope', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --radius-card: 16px;
-    --radius-panel: 22px;
-    --radius-field: 2px;
-    --radius-ctl: 3px;
+    --radius-card: 6px;
+    --radius-panel: 8px;
+    --radius-field: 4px;
+    --radius-ctl: 4px;
 
     --shadow-mock: 0 30px 70px -30px rgba(48, 40, 90, 0.35);
     --shadow-cta: 0 10px 26px -8px rgba(79, 57, 224, 0.6);
@@ -132,8 +132,118 @@
     --color-indigo-900: #2f1d8a;
 
     /* Corner radii align with the 16px card in the reference design. */
-    --radius-xl: 16px;
-    --radius-2xl: 20px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
+}
+
+/* -------------------------------------------------------------------------
+ * Semantic token layer (UI redesign, phase a).
+ * Brand colours derive ONLY from --site-primary / --site-secondary, injected
+ * by includes/theme-vars.blade.php (App\Support\ThemeConfig). Never hard-code
+ * a brand hex. Dark values live under `.dark, .c-dark-theme` below.
+ * The secondary ramp is --color-sec-* because --color-accent-100..900 is the
+ * legacy indigo ramp still referenced across this stylesheet.
+ * ---------------------------------------------------------------------- */
+@theme {
+    --color-brand-50:  color-mix(in oklch, var(--site-primary, #4f39e0) 8%,  white);
+    --color-brand-100: color-mix(in oklch, var(--site-primary, #4f39e0) 15%, white);
+    --color-brand-200: color-mix(in oklch, var(--site-primary, #4f39e0) 30%, white);
+    --color-brand-300: color-mix(in oklch, var(--site-primary, #4f39e0) 48%, white);
+    --color-brand-400: color-mix(in oklch, var(--site-primary, #4f39e0) 72%, white);
+    --color-brand-500: var(--site-primary, #4f39e0);
+    --color-brand-600: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-brand-700: color-mix(in oklch, var(--site-primary, #4f39e0) 72%, black);
+    --color-brand-800: color-mix(in oklch, var(--site-primary, #4f39e0) 56%, black);
+    --color-brand-900: color-mix(in oklch, var(--site-primary, #4f39e0) 42%, black);
+    --color-brand-950: color-mix(in oklch, var(--site-primary, #4f39e0) 28%, black);
+
+    --color-sec-50:  color-mix(in oklch, var(--site-secondary, #f5b800) 8%,  white);
+    --color-sec-100: color-mix(in oklch, var(--site-secondary, #f5b800) 15%, white);
+    --color-sec-200: color-mix(in oklch, var(--site-secondary, #f5b800) 30%, white);
+    --color-sec-300: color-mix(in oklch, var(--site-secondary, #f5b800) 48%, white);
+    --color-sec-400: color-mix(in oklch, var(--site-secondary, #f5b800) 72%, white);
+    --color-sec-500: var(--site-secondary, #f5b800);
+    --color-sec-600: color-mix(in oklch, var(--site-secondary, #f5b800) 86%, black);
+    --color-sec-700: color-mix(in oklch, var(--site-secondary, #f5b800) 72%, black);
+    --color-sec-800: color-mix(in oklch, var(--site-secondary, #f5b800) 56%, black);
+    --color-sec-900: color-mix(in oklch, var(--site-secondary, #f5b800) 42%, black);
+    --color-sec-950: color-mix(in oklch, var(--site-secondary, #f5b800) 28%, black);
+
+    --color-page: #f7f7f8;
+    --color-surface-2: #f4f4f5;
+    --color-line: #e4e4e7;
+    --color-line-2: #d4d4d8;
+    --color-brand-text: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-brand-soft: color-mix(in oklch, var(--site-primary, #4f39e0) 9%, #ffffff);
+    --color-highlight-soft: color-mix(in oklch, var(--site-secondary, #f5b800) 20%, #ffffff);
+    --color-highlight-text: color-mix(in oklch, var(--site-secondary, #f5b800) 40%, black);
+    --color-focus: color-mix(in oklch, var(--site-primary, #4f39e0) 86%, black);
+    --color-on-brand: #ffffff;
+    --color-on-accent: #1c1917;
+
+    /* Status tones (soft = tone 11% on surface; 14% in dark) */
+    --color-tone-success: #15803d;
+    --color-tone-warning: #9a5806;
+    --color-tone-danger: #b42318;
+    --color-tone-info: #1d4ed8;
+    --color-tone-success-soft: color-mix(in srgb, var(--color-tone-success) 11%, #ffffff);
+    --color-tone-warning-soft: color-mix(in srgb, var(--color-tone-warning) 11%, #ffffff);
+    --color-tone-danger-soft:  color-mix(in srgb, var(--color-tone-danger) 11%, #ffffff);
+    --color-tone-info-soft:    color-mix(in srgb, var(--color-tone-info) 11%, #ffffff);
+
+    /* Charts: colourblind-safe (Okabe-Ito after the brand series) */
+    --color-chart-1: var(--site-primary, #4f39e0);
+    --color-chart-2: #e69f00;
+    --color-chart-3: #56b4e9;
+    --color-chart-4: #009e73;
+    --color-chart-5: #cc79a7;
+    --color-chart-6: #d55e00;
+
+    /* Type */
+    --text-body-lg: 16px;
+    --text-lead: 18px;
+
+    /* Radius */
+    --radius-control: 4px;
+    --radius-hero: 8px;
+
+    /* Shadow */
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 1px 3px rgba(24, 24, 27, 0.06);
+    --shadow-overlay: 0 12px 32px -8px rgba(24, 24, 27, 0.22), 0 4px 10px rgba(24, 24, 27, 0.08);
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-slow: 250ms;
+    --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark values. The legacy body class `c-dark-theme` is honoured too, although
+ * app.js currently forces the light theme. */
+.dark, .c-dark-theme {
+    color-scheme: dark;
+    --color-page: #0c0c0e;
+    --color-surface: #151518;
+    --color-surface-2: #1d1d21;
+    --color-line: #2a2a2f;
+    --color-line-2: #3f3f46;
+    --color-hairline: #2a2a2f;
+    --color-ink: #f4f4f5;
+    --color-muted: #b4b4bc;
+    --color-brand-text: color-mix(in oklch, var(--site-primary, #4f39e0) 55%, white);
+    --color-brand-soft: color-mix(in oklch, var(--site-primary, #4f39e0) 16%, #151518);
+    --color-highlight-soft: color-mix(in oklch, var(--site-secondary, #f5b800) 18%, #151518);
+    --color-highlight-text: color-mix(in oklch, var(--site-secondary, #f5b800) 60%, white);
+    --color-focus: color-mix(in oklch, var(--site-primary, #4f39e0) 50%, white);
+    --color-chart-1: color-mix(in oklch, var(--site-primary, #4f39e0) 70%, white);
+    --color-tone-success: #5fd38a;
+    --color-tone-warning: #f5c04f;
+    --color-tone-danger: #ff8a80;
+    --color-tone-info: #7fb0ff;
+    --color-tone-success-soft: color-mix(in srgb, var(--color-tone-success) 14%, #151518);
+    --color-tone-warning-soft: color-mix(in srgb, var(--color-tone-warning) 14%, #151518);
+    --color-tone-danger-soft:  color-mix(in srgb, var(--color-tone-danger) 14%, #151518);
+    --color-tone-info-soft:    color-mix(in srgb, var(--color-tone-info) 14%, #151518);
 }
 
 :root {
@@ -234,8 +344,8 @@
     --space-8: 2rem;
 
     --radius-sm: 2px;
-    --radius-md: 3px;
-    --radius-lg: 5px;
+    --radius-md: 4px;
+    --radius-lg: 4px;
 
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
     --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -302,7 +412,7 @@ h4, .h4 { font-size: 19px; }
     .btn-danger         { @apply border-danger bg-danger text-white shadow-sm hover:brightness-95 hover:shadow-md; }
     .btn-outline-danger { @apply border-danger bg-transparent text-danger hover:bg-danger hover:text-white; }
 
-    .btn-sm    { @apply gap-1 rounded-lg px-3 py-1.5 text-xs; }
+    .btn-sm    { @apply gap-1 px-3 py-1.5 text-xs; }
     .btn-lg    { @apply px-5 py-2.5 text-base; }
     .btn-icon  { @apply aspect-square p-2; }
     .btn-group { @apply inline-flex flex-wrap items-center gap-1.5; }
@@ -324,64 +434,52 @@ h4, .h4 { font-size: 19px; }
                disabled:opacity-45;
     }
     .form-select { @apply pr-9; }
-    .form-control-sm { @apply px-2.5 py-1.5 text-xs rounded-lg; }
+    .form-control-sm { @apply px-2.5 py-1.5 text-xs; }
     .form-control-color { @apply h-10 w-14 cursor-pointer p-1; }
 }
 
 /* =========================================================================
- * Inline form labels — app-wide.
- * A label immediately followed by its control sits on the same row, and
- * every form label is bold. Uses :has() so no Blade markup needs editing.
- * Collapses back to a stacked layout on narrow (phone) screens.
+ * Forms — app-wide, matching the dashboard / report screens: the label sits
+ * above its control as an uppercase mono micro-label. No markup needed.
  * ====================================================================== */
 @layer components {
-    /* Bold every label that introduces a form control. */
     .form-label,
-    :where(.card, form, .modal, .app-content) label:has(+ .form-control),
-    :where(.card, form, .modal, .app-content) label:has(+ .form-select),
-    :where(.card, form, .modal, .app-content) label:has(+ textarea) {
-        font-weight: 700;
+    :where(.card, form, .modal) label:not(.form-check-label, .custom-control-label, :has(input)) {
+        display: block;
+        margin-bottom: 7px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: var(--tracking-micro);
+        text-transform: uppercase;
+        color: var(--color-body);
     }
 
-    /* Lay the wrapper (label + control) out as a single inline row. */
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control),
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select),
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem 0.75rem;
+    :where(.card, form, .modal) :is(input.form-control, select.form-control, .form-select):not(.form-control-sm) {
+        min-height: 42px;
+        padding-inline: 14px;
     }
+    :where(.card, form, .modal) textarea.form-control { padding: 10px 14px; }
 
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > label,
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > label,
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) > label {
-        flex: 0 0 clamp(120px, 28%, 190px);
-        margin-bottom: 0;
+    :where(form) .form-check { display: flex; align-items: center; gap: 0.5rem; }
+    :where(form) .form-check-input { accent-color: var(--color-accent); }
+
+    /* Two or three exclusive choices shown as adjoining square tiles. */
+    .choice-group { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+    .choice-group > label { position: relative; margin: 0; cursor: pointer; }
+    .choice-group input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice-group span {
+        display: block;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-field);
+        background: #fff;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--color-ink-3);
     }
-
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > .form-control,
-    :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > .form-select,
-    :where(.card, form, .modal, .app-content) div:has(> label + textarea) > textarea {
-        flex: 1 1 200px;
-        width: auto;
-    }
-
-    /* Phones: stack the label above its control again for readability. */
-    @media (max-width: 575.98px) {
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-control),
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-select),
-        :where(.card, form, .modal, .app-content) div:has(> label + textarea) {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-control) > label,
-        :where(.card, form, .modal, .app-content) div:has(> label + .form-select) > label,
-        :where(.card, form, .modal, .app-content) div:has(> label + textarea) > label {
-            flex-basis: auto;
-        }
-    }
+    .choice-group input:checked + span { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent); }
+    .choice-group input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 }
 
 /* =========================================================================
@@ -462,10 +560,14 @@ h4, .h4 { font-size: 19px; }
     @media (min-width: 576px) {
         .col-sm-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
         .col-sm-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+        .col-sm-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+        .col-sm-12 { flex: 0 0 100%; max-width: 100%; }
         .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
     }
     @media (min-width: 768px) {
+        .col-md-3 { flex: 0 0 25%; max-width: 25%; }
         .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+        .col-md-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
         .col-md-6 { flex: 0 0 50%; max-width: 50%; }
         .col-md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
         .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
@@ -478,6 +580,8 @@ h4, .h4 { font-size: 19px; }
         .col-lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
         .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
         .col-lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+        .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        .col-lg-9 { flex: 0 0 75%; max-width: 75%; }
         .col-lg-12 { flex: 0 0 100%; max-width: 100%; }
     }
     @media (min-width: 1200px) {
@@ -570,7 +674,7 @@ h4, .h4 { font-size: 19px; }
     .border-bottom { border-bottom: 1px solid var(--border) !important; }
     .rounded { border-radius: var(--radius-md) !important; }
     .rounded-circle { border-radius: 50% !important; }
-    .rounded-pill { border-radius: 999px !important; }
+    .rounded-pill { border-radius: var(--radius-ctl) !important; }
     .shadow-sm { box-shadow: var(--shadow-sm) !important; }
     .shadow { box-shadow: var(--shadow-sm) !important; }
 
@@ -933,7 +1037,7 @@ h4, .h4 { font-size: 19px; }
     }
     .close:hover { opacity: 0.75; }
 
-    /* --- Breadcrumbs --- */
+    /* --- Breadcrumbs (square corners) --- */
     .breadcrumb {
         display: inline-flex;
         flex-wrap: wrap;
@@ -944,7 +1048,7 @@ h4, .h4 { font-size: 19px; }
         list-style: none;
         background: var(--color-surface);
         border: 1px solid var(--color-divider);
-        border-radius: 999px;
+        border-radius: 0;
         box-shadow: var(--shadow-sm);
         font-size: 0.83rem;
     }
@@ -982,55 +1086,59 @@ h4, .h4 { font-size: 19px; }
     .table-hover tbody tr:hover { background-color: var(--color-canvas); }
     .table-responsive { display: block; width: 100%; overflow-x: auto; }
 
-    /* --- Pagination (Bootstrap-5 markup, redesign styling) --- */
+    /* --- Pagination (resources/views/vendor/pagination) --- */
+    .pager {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+    }
+    .pager-summary { margin: 0; font-size: 0.8rem; color: var(--color-body); }
     .pagination {
         display: inline-flex;
         flex-wrap: wrap;
-        gap: 0.3rem;
-        padding-left: 0;
+        justify-content: center;
+        align-items: center;
+        gap: 0.25rem;
         margin: 0;
+        padding: 0.3rem;
         list-style: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-panel);
+        box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
     }
     .page-item { display: inline-flex; }
-    .page-link {
+    .page-link,
+    .page-ellipsis {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 2.1rem;
-        height: 2.1rem;
+        min-width: 2.25rem;
+        height: 2.25rem;
         padding: 0 0.6rem;
         font-family: var(--font-mono);
         font-size: 0.8rem;
         font-weight: 600;
+    }
+    .page-ellipsis { min-width: 1.5rem; padding: 0; color: var(--color-body); }
+    .page-link {
         color: var(--color-ink-3);
-        background: var(--color-surface);
-        border: 1px solid var(--color-hairline);
         border-radius: var(--radius-ctl);
         text-decoration: none;
-        transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        transition: color 0.15s ease, background-color 0.15s ease;
     }
-    .page-link:hover {
-        color: var(--color-accent);
-        background: var(--color-accent-light);
-        border-color: var(--color-accent-soft);
+    a.page-link:hover { color: var(--color-accent); background: var(--color-accent-light); }
+    .page-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .page-item.active .page-link { color: #ffffff; background: var(--color-accent); }
+    .page-item.disabled .page-link { opacity: 0.35; cursor: not-allowed; }
+    [dir="rtl"] .page-link .bi { transform: scaleX(-1); }
+    /* Phones: previous, current page, next. */
+    @media (max-width: 480px) {
+        .page-item.page-number, .page-item.page-gap { display: none; }
+        .page-link { min-width: 2.75rem; height: 2.75rem; }
     }
-    .page-link:focus-visible {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 2px;
-    }
-    .page-item.active .page-link {
-        color: #ffffff;
-        background: var(--color-accent);
-        border-color: var(--color-accent);
-    }
-    .page-item.disabled .page-link {
-        color: var(--color-muted);
-        background: var(--color-canvas);
-        opacity: 0.6;
-        pointer-events: none;
-    }
-    /* Laravel's bootstrap-5 paginator also emits an SVG results summary. */
-    .pagination + p, nav[role="navigation"] p { color: var(--color-body); font-size: 0.83rem; }
 
     /* --- Spinners --- */
     .spinner-border {
@@ -1163,7 +1271,7 @@ h4, .h4 { font-size: 19px; }
     align-items: center;
     gap: 0.55rem;
     padding: 0.5rem 0.95rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     font-weight: 500;
     font-size: 0.85rem;
     line-height: 1;
@@ -1325,7 +1433,7 @@ h4, .h4 { font-size: 19px; }
     align-items: center;
     gap: 0.5rem;
     padding: 0.42rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     font-weight: 500;
     font-size: 0.8rem;
     line-height: 1;
@@ -1781,7 +1889,7 @@ div.dataTables_wrapper div.dataTables_length select { width: 65px; display: inli
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
     text-decoration: none;
     color: inherit;
     transition: background-color 0.15s ease;
@@ -2198,7 +2306,7 @@ hr { display: none; }
 .app-sidebar-shift {
     margin: 0 0.75rem 0.9rem;
     padding: 0.85rem 0.9rem;
-    border-radius: 8px;
+    border-radius: var(--radius-ctl);
     background: var(--color-ink-2);
     flex: 0 0 auto;
 }
@@ -2313,7 +2421,7 @@ hr { display: none; }
     color: #ffffff;
     background: var(--gradient-cool);
     padding: 0.2rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
 }
 .app-footer-meta {
     display: flex;
@@ -2340,7 +2448,7 @@ hr { display: none; }
     color: var(--color-emerald);
     background: var(--tint-emerald);
     padding: 0.3rem 0.7rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ctl);
 }
 .app-footer-version i { color: var(--color-emerald); }
 
@@ -2491,6 +2599,13 @@ hr { display: none; }
 .auth-alert-accent { border-color: var(--color-accent); color: var(--color-accent); background: rgba(145, 132, 217, 0.1); }
 .auth-aside { background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%); border-right: 1px solid #e2e8f0; }
 
+/* POS checkout: compact stacked fields (overrides the inline-label rows). */
+.pos-checkout .pos-field { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; }
+.pos-checkout .pos-field > label { flex: none; margin: 0; font-size: 12px; }
+.pos-checkout .pos-field > .form-control { flex: none; width: 100%; }
+.pos-checkout .pos-qty { width: 4.5rem; flex: none; }
+[x-cloak] { display: none !important; }
+
 /* POS product grid */
 .pos-thumb { height: 200px; }
 .pos-card-badge { opacity: 0.9; font-size: 11px; }
@@ -2526,6 +2641,23 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
     line-height: 1.55;
 }
 
+
+/* -------------------------------------------------------------------------
+ * Report screens — filter fields and data tables in the dashboard's style.
+ * ---------------------------------------------------------------------- */
+@layer components {
+    .report-input {
+        @apply w-full rounded-ctl border border-hairline bg-canvas px-3 py-2.5 font-mono text-sm text-ink
+               focus:border-accent focus:outline-none;
+    }
+    .report-table { @apply w-full border-collapse text-[13.5px] text-ink; }
+    .report-table :where(th, td) { @apply px-5 text-start; }
+    .report-table th { @apply bg-canvas py-[11px] font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-body; }
+    .report-table td { @apply border-t border-hairline py-3.5; }
+    .report-table tbody tr:hover { @apply bg-canvas; }
+    .report-table tfoot td { @apply bg-canvas font-semibold; }
+    .report-table .report-empty { @apply py-6 text-center text-[13px] text-body; }
+}
 
 /* -------------------------------------------------------------------------
  * Responsive report tables.
@@ -2718,13 +2850,6 @@ body.app-with-sidebar > div > header {
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--color-hairline);
 }
-/* Turn the header POS button into the signature gradient CTA. */
-body.app-with-sidebar > div > header a.bg-accent {
-    background: var(--aurora-grad);
-    box-shadow: var(--aurora-glow);
-    border-radius: 2px;
-}
-body.app-with-sidebar > div > header a.bg-accent:hover { filter: brightness(1.05); }
 /* Give the user avatar chip the gradient identity. */
 body.app-with-sidebar > div > header .bg-ink {
     background: var(--aurora-grad);
@@ -2831,7 +2956,7 @@ body.app-with-sidebar > div > header .bg-ink {
     max-width: 460px;
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 24px !important;
+    border-radius: var(--radius-panel) !important;
     box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7) !important;
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -2861,17 +2986,6 @@ body.app-with-sidebar > div > header .bg-ink {
 .login-form-card .custom-control-label,
 .login-form-card label[for="remember"] { color: rgba(255, 255, 255, 0.65) !important; }
 .login-form-card a { color: #b6a6ff !important; }
-.login-form-card .btn-primary {
-    background: var(--aurora-grad) !important;
-    border: 0 !important;
-    box-shadow: var(--aurora-glow) !important;
-    border-radius: 2px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    transition: filter 0.2s ease, transform 0.15s ease;
-}
-.login-form-card .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
 @media (max-width: 850px) {
     .login-grid { grid-template-columns: 1fr; }
     .login-brand { min-height: 40vh; }
@@ -2887,7 +3001,7 @@ body.app-with-sidebar > div > header .bg-ink {
     justify-content: space-between;
     gap: 1.25rem;
     padding: 1.9rem 2rem;
-    border-radius: 22px;
+    border-radius: var(--radius-ctl);
     color: #fff;
     background:
         radial-gradient(70% 140% at 100% 0%, rgba(217, 70, 239, 0.4) 0%, transparent 55%),
@@ -2941,3 +3055,48 @@ body.app-with-sidebar > div > header .bg-ink {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .dash-hero__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.55); color: #2c2953; }
+
+/* -------------------------------------------------------------------------
+ * Global accessibility defaults (UI redesign, phase a)
+ * ---------------------------------------------------------------------- */
+:lang(ar) { line-height: 1.7; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* x-ui.record-list: grid columns on >=640px, stacked cards below. */
+.ui-rl-head, .ui-rl-row { grid-template-columns: var(--rl-cols); }
+.ui-rl-label { display: none; }
+@media (max-width: 639px) {
+    .ui-rl-row { grid-template-columns: 1fr; padding: 0.875rem 1rem; }
+    .ui-rl-label { display: block; font-size: 12px; color: var(--color-muted); }
+}
+
+/* -------------------------------------------------------------------------
+ * Form pages — same gutters and flat cards as the dashboard / report pages.
+ * ---------------------------------------------------------------------- */
+/* Cards holding a form stay still: no hover lift while typing. */
+form .card, form .card:hover,
+.card:has(form), .card:has(form):hover { transform: none; box-shadow: none; }
+
+@layer utilities {
+    main .container-fluid:has(form) { padding: 0.25rem 1.25rem 1.5rem; }
+    main .container-fluid.breadcrumb-nav { padding-inline: 1.25rem; margin-bottom: 1.25rem; }
+    @media (min-width: 1024px) {
+        main .container-fluid:has(form),
+        main .container-fluid.breadcrumb-nav { padding-inline: 2rem; }
+    }
+    main .card:has(form) > .flex-auto.p-2,
+    main form .card > .flex-auto.p-2 { padding: 18px !important; }
+}

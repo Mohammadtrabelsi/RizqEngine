@@ -53,4 +53,5 @@ return [
     'version' => 'Version',
     'view-all-products' => 'View all products',
     'yes' => 'Yes',
+    'general_information' => 'General information',
 ];

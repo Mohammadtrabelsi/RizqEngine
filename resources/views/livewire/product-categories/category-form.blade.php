@@ -4,7 +4,7 @@
         <form wire:submit="save">
             <div class="row">
                 <div class="col-12 col-lg-8 mb-4">
-                    <x-form-card :title="$categoryId ? __('product.update_category') : __('app.create')" icon="bi-tag">
+                    <x-form-card :title="__('app.general_information')" icon="bi-tag">
                         <div class="mb-4">
                             <label class="font-weight-bold" for="category_code">{{ __('product.category_code') }} <span class="text-danger">*</span></label>
                             <input class="form-control @error('category_code') !border-red-500 @enderror" type="text" wire:model="category_code" disabled>

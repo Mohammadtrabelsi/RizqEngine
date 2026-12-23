@@ -16,18 +16,14 @@
                 </div>
 
                 <div class="ml-1 flex gap-2">
-                    <button type="submit" class="rounded-ctl bg-ink px-[18px] py-[11px] text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-2">{{ __('dash.apply') }}</button>
-                    <button type="button" wire:click="resetRange" class="rounded-ctl border border-hairline bg-white px-[18px] py-[11px] text-[13.5px] font-semibold text-ink-3 transition-colors hover:border-ink-3">{{ __('dash.reset') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ __('dash.apply') }}</button>
+                    <button type="button" wire:click="resetRange" class="btn btn-secondary">{{ __('dash.reset') }}</button>
                 </div>
 
                 <div class="ml-auto flex gap-1.5">
                     @foreach (['today' => __('dash.today'), '7d' => __('dash.seven_days'), 'month' => __('dash.month')] as $key => $label)
                         <button type="button" wire:click="setPreset('{{ $key }}')"
-                                @class([
-                                    'rounded-full px-3 py-2 text-xs font-semibold transition-colors',
-                                    'bg-accent-light text-accent' => $preset === $key,
-                                    'bg-canvas-2 text-ink-3 hover:bg-hairline' => $preset !== $key,
-                                ])>{{ $label }}</button>
+                                @class(['btn btn-sm', 'btn-primary' => $preset === $key, 'btn-secondary' => $preset !== $key])>{{ $label }}</button>
                     @endforeach
                 </div>
             </form>
@@ -148,7 +144,7 @@
 
                     @if (\Illuminate\Support\Facades\Route::has('purchases.create'))
                         <div class="px-5 py-4">
-                            <a href="{{ route('purchases.create') }}" class="block w-full rounded-ctl border border-hairline bg-canvas py-3 text-center text-[13.5px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent">
+                            <a href="{{ route('purchases.create') }}" class="btn btn-secondary w-full">
                                 {{ __('dash.create_po') }}
                             </a>
                         </div>

@@ -16,4 +16,6 @@ return [
     'previous' => '&laquo; Précédent',
     'next' => 'Suivant &raquo;',
 
+    'showing' => ':from–:to sur :total',
+
 ];

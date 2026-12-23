@@ -1,7 +1,7 @@
 {{--
     RizqEngine — shared admin header.
     Redesign shell look (unified with the dashboard): page title + date subline,
-    language switcher, POS shortcut, low-stock notifications and a user menu.
+    language switcher, POS shortcut, admin and low-stock notifications and a user menu.
     The `low_quantity_products` collection is injected by a view composer in
     AppServiceProvider. `title` / `subtitle` are passed in by the layout shell.
 --}}
@@ -15,7 +15,7 @@
             <svg class="h-4 w-4 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="min-w-0">
-            <h1 class="truncate font-display text-[22px] font-bold tracking-[-0.02em]">{{ $title ?? (trim($__env->yieldContent('title')) ?: config('app.name')) }}</h1>
+            <h1 class="truncate font-display text-[22px] font-bold tracking-[-0.02em]">{{ $title ?? (html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES) ?: config('app.name')) }}</h1>
             <p class="mt-0.5 text-[13px] text-body">{{ $subtitle ?? (now()->isoFormat('dddd, D MMMM YYYY') . ' · ' . __('dash.all_registers')) }}</p>
         </div>
     </div>
@@ -38,15 +38,28 @@
                 <button type="button" @click="open = !open" @click.outside="open = false"
                         class="relative grid h-[38px] w-[38px] place-items-center rounded-ctl border border-hairline bg-white text-ink-3 transition-colors hover:text-accent">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    @if(($low_quantity_products ?? collect())->count() > 0)
+                    @php($bell_count = ($low_quantity_products ?? collect())->count() + ($unread_notifications_count ?? 0))
+                    @if($bell_count > 0)
                         <span class="absolute -right-1.5 -top-1.5 rounded-full bg-danger px-1.5 font-mono text-[10px] font-semibold text-white">
-                            {{ $low_quantity_products->count() > 9 ? '9+' : $low_quantity_products->count() }}
+                            {{ $bell_count > 9 ? '9+' : $bell_count }}
                         </span>
                     @endif
                 </button>
 
                 <div x-show="open" x-cloak x-transition
                      class="absolute end-0 z-40 mt-2 w-[340px] overflow-hidden rounded-card border border-hairline bg-white shadow-xl">
+                    @if(($admin_notifications ?? collect())->isNotEmpty())
+                        <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
+                            <p class="font-display text-sm font-bold">{{ __('notifications.activity') }}</p>
+                            <a href="{{ route('notifications.index') }}" class="text-[12.5px] font-semibold text-accent hover:text-accent-hover">{{ __('notifications.view_all') }}</a>
+                        </div>
+                        <div class="max-h-[260px] overflow-y-auto">
+                            @foreach($admin_notifications as $notification)
+                                @include('notifications._item')
+                            @endforeach
+                        </div>
+                    @endif
+
                     <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3.5">
                         <div>
                             <p class="font-display text-sm font-bold">{{ __('app.notifications') }}</p>
@@ -109,7 +122,7 @@
         {{-- User menu --}}
         <div class="relative" x-data="{ open: false }">
             <button type="button" @click="open = !open" @click.outside="open = false"
-                    class="flex items-center gap-2.5 rounded-full border border-hairline bg-white py-[5px] pe-3 ps-[5px]">
+                    class="flex items-center gap-2.5 rounded-ctl border border-hairline bg-white py-[5px] pe-3 ps-[5px]">
                 <span class="grid h-[30px] w-[30px] place-items-center rounded-full bg-ink font-mono text-xs font-semibold text-white">
                     {{ auth()->user()->initials() }}
                 </span>

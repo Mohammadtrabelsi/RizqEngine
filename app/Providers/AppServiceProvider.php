@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Product;
+use App\Observers\AdminNotificationObserver;
 use App\Observers\ProductObserver;
+use App\Services\AdminNotifier;
 use App\View\Composers\NavigationComposer;
 use App\View\Composers\WelcomeComposer;
 use Illuminate\Database\Eloquent\Model;
@@ -36,6 +38,10 @@ class AppServiceProvider extends ServiceProvider
 
         Product::observe(ProductObserver::class);
 
+        foreach (array_keys(AdminNotificationObserver::MODELS) as $model) {
+            $model::observe(AdminNotificationObserver::class);
+        }
+
         // Provide low-stock products to the header notifications dropdown so the
         // query lives here instead of an inline @php block in the view.
         View::composer('layouts.header', function ($view) {
@@ -45,6 +51,17 @@ class AppServiceProvider extends ServiceProvider
                     ->whereColumn('product_quantity', '<=', 'product_stock_alert')
                     ->get()
             );
+        });
+
+        // The admin's event notifications, shown in the same header dropdown.
+        View::composer('layouts.header', function ($view) {
+            $user = auth()->user();
+            $isAdmin = $user !== null && $user->hasAnyRole(AdminNotifier::ROLES);
+
+            $view->with([
+                'admin_notifications' => $isAdmin ? $user->notifications()->limit(5)->get() : collect(),
+                'unread_notifications_count' => $isAdmin ? $user->unreadNotifications()->count() : 0,
+            ]);
         });
 
         // Active-section flags and store settings for the navigation, so the

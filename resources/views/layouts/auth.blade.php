@@ -14,12 +14,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 
-    <title>{{ trim($__env->yieldContent('title')) !== '' ? trim($__env->yieldContent('title')) . ' — ' . config('app.name') : config('app.name') }}</title>
+    <title>{{ trim($__env->yieldContent('title')) !== '' ? html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES) . ' — ' . config('app.name') : config('app.name') }}</title>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     @vite('resources/css/app.css')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    @include('includes.theme-vars')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
 </head>
 <body class="bg-canvas font-body text-ink">
 <div class="grid min-h-screen grid-cols-1 lg:grid-cols-[1.1fr_1fr]">

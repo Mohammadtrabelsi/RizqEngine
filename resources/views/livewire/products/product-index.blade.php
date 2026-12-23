@@ -18,23 +18,24 @@
         </div>
     @endif
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="flex-auto p-2">
-            <h6 class="card-title text-muted mb-3">
-                <i class="bi bi-lightning"></i> {{ __('app.actions') }}
-            </h6>
-            <div class="row align-items-center">
-                <div class="col-12 mb-3">
-                    <a href="{{ route('products.create') }}" class="btn btn-primary">
-                        <i class="bi bi-plus-circle"></i> {{ __('product.add_product') }}
-                    </a>
-                    @can('create_products')
-                    <a href="{{ route('products.import') }}" class="btn btn-outline">
-                        <i class="bi bi-upload"></i> {{ __('nav.import_products') }}
-                    </a>
-                    @endcan
-                </div>
-            </div>
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
+            <a href="{{ route('products.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> {{ __('product.add_product') }}
+            </a>
+            @can('create_products')
+            <a href="{{ route('products.import') }}" class="btn btn-outline">
+                <i class="bi bi-upload"></i> {{ __('nav.import_products') }}
+            </a>
+            @endcan
+            @can('export_products')
+            <button type="button" wire:click="export('csv')" wire:loading.attr="disabled" wire:target="export" class="btn btn-outline">
+                <i class="bi bi-filetype-csv"></i> {{ __('tags.export_csv') }}
+            </button>
+            <button type="button" wire:click="export('xlsx')" wire:loading.attr="disabled" wire:target="export" class="btn btn-outline">
+                <i class="bi bi-file-earmark-spreadsheet"></i> {{ __('tags.export_xlsx') }}
+            </button>
+            @endcan
         </div>
     </div>
 
@@ -101,6 +102,17 @@
                         @endforeach
                     </select>
                 </div>
+                @if($this->tags->isNotEmpty())
+                <div class="col-12 col-lg-6 mb-3">
+                    <label class="form-label small text-muted mb-1">{{ __('tags.label') }}</label>
+                    <select wire:model.live="tag" class="form-select" aria-label="{{ __('tags.filter') }}">
+                        <option value="">{{ __('app.all') }}</option>
+                        @foreach($this->tags as $tagOption)
+                            <option value="{{ $tagOption->id }}">{{ $tagOption->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                @endif
                 <div class="col-12 col-lg-6 mb-3">
                     <label class="form-label small text-muted mb-1">{{ __('product.min_price') }}</label>
                     <input type="number" min="0" step="0.01" wire:model.live.debounce.500ms="minPrice" class="form-control" placeholder="0">
@@ -157,6 +169,13 @@
                                     <small><i class="bi bi-truck"></i> {{ $product->supplier->supplier_name }}</small>
                                 </p>
                             @endif
+                            @if($product->tags->isNotEmpty())
+                                <div class="mt-1 d-flex flex-wrap gap-1">
+                                    @foreach($product->tags as $productTag)
+                                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-medium leading-none bg-indigo-50 text-indigo-700">#{{ $productTag->name }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
 
                         <!-- Pricing Section -->
@@ -207,19 +226,19 @@
                         </div>
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group w-100" role="group">
+                        <div class="flex gap-2" role="group">
                             @can('edit_products')
-                                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-outline btn-sm" title="Edit">
+                                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-outline btn-sm flex-1" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                             @endcan
                             @can('show_products')
-                                <a href="{{ route('products.show', $product->id) }}" class="btn btn-outline btn-sm" title="View Details">
+                                <a href="{{ route('products.show', $product->id) }}" class="btn btn-outline btn-sm flex-1" title="View Details">
                                     <i class="bi bi-eye"></i>
                                 </a>
                             @endcan
                             @can('delete_products')
-                                <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $product->id }})" wire:confirm="{{ __('app.are_you_sure') }}" title="Delete">
+                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $product->id }})" wire:confirm="{{ __('app.are_you_sure') }}" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             @endcan

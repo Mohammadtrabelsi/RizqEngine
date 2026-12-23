@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reports;
 
+use App\Services\AdminNotifier;
 use App\Services\Reports\ProductMovementService;
 use Livewire\Component;
 
@@ -33,6 +34,8 @@ class ProductMovementReport extends Component
     public function generateReport()
     {
         $this->validate();
+
+        app(AdminNotifier::class)->reportGenerated('product-movement-report');
     }
 
     public function render(ProductMovementService $service)

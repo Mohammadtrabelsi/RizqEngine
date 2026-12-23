@@ -36,26 +36,26 @@
     ][$footerAlign] ?? 'justify-content-end';
 @endphp
 
-<div {{ $attributes->class(['card border-0 shadow-sm mb-4']) }}>
+<div {{ $attributes->class(['relative mb-4 min-w-0 rounded-card border border-hairline bg-white']) }}>
     @if ($title || isset($header))
-        <div class="px-4 px-lg-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-[18px] py-[18px]">
             @isset($header)
                 {{ $header }}
             @else
-                <h5 class="mb-0 d-flex align-items-center gap-2">
+                <h2 class="m-0 flex items-center gap-2 font-display !text-base font-bold">
                     @if ($icon)<i class="bi {{ $icon }} text-primary"></i>@endif
                     <span>{{ $title }}</span>
-                </h5>
+                </h2>
             @endisset
         </div>
     @endif
 
-    <div class="flex-auto p-2 p-lg-3">
+    <div class="p-[18px]">
         {{ $slot }}
     </div>
 
     @isset($footer)
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 d-flex flex-wrap align-items-center gap-2 {{ $justify }}">
+        <div class="border-t border-hairline px-[18px] py-4 d-flex flex-wrap align-items-center gap-2 {{ $justify }}">
             {{ $footer }}
         </div>
     @endisset

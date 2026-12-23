@@ -1,8 +1,8 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
 <div class="container-fluid">
-    <div class="row">
-        <div class="col-12 col-md-6 mb-3">
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             @can('create_customers')
                 <a href="{{ route('customers.create') }}" class="btn btn-primary">
                     {{ __('customer.add_customer') }} <i class="bi bi-plus"></i>
@@ -11,9 +11,6 @@
                     {{ __('nav.import_customers') }} <i class="bi bi-upload"></i>
                 </a>
             @endcan
-        </div>
-        <div class="col-12 col-md-6 mb-3">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
         </div>
     </div>
 
@@ -24,6 +21,10 @@
         </div>
         <div class="flex-auto p-2">
             <div class="row align-items-end">
+                <div class="col-12 mb-3">
+                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
+                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+                </div>
                 <div class="col-12 col-lg-6 mb-3">
                     <label class="form-label small text-muted mb-1">{{ __('customer.city') }}</label>
                     <select wire:model.live="city" class="form-select">
@@ -84,6 +85,16 @@
                                 <li class="list-group-item px-0"><i class="bi bi-receipt"></i> {{ $customer->tax_identification_number }}</li>
                             @endif
                         </ul>
+                        @can('show_customers')
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-sm">
+                                <span>{{ __('customer.orders') }}: <strong>{{ $customer->sales_count }}</strong> · {{ format_currency($customer->sales_total_cents / 100) }}</span>
+                                @if ($customer->sales_due_cents > 0)
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-red-100 text-red-700">{{ __('customer.total_due') }}: {{ format_currency($customer->sales_due_cents / 100) }}</span>
+                                @elseif ($customer->sales_count > 0)
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
+                                @endif
+                            </div>
+                        @endcan
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
                         <div class="btn-group">

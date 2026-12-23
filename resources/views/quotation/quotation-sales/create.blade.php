@@ -2,14 +2,6 @@
 
 @section('title', __('sales.create_sale'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('quotations.index') }}">{{ __('quotations.quotations') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('sales.make_sale') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <div class="row">
@@ -88,7 +80,7 @@
                                         <div class="input-group">
                                             <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero required>
                                             <div class="input-group-append">
-                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value="{{ Cart::instance('sale')->total() }}">
+                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value-from="[name='total_amount']" data-money-value="{{ Cart::instance('sale')->total() }}">
                                                     <i class="bi bi-check-square"></i>
                                                 </button>
                                             </div>

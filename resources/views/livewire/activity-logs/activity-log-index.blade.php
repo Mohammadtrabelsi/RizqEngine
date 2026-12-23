@@ -1,14 +1,4 @@
 <div>
-    <div class="row">
-        <div class="col-12 mb-3">
-            @can('delete_activity_logs')
-                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#clearLogsModal">
-                    Clear All Logs <i class="bi bi-trash"></i>
-                </button>
-            @endcan
-        </div>
-    </div>
-
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
@@ -76,9 +66,6 @@
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
                         <div class="btn-group">
                             <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm"><i class="bi bi-eye"></i></a>
-                            @can('delete_activity_logs')
-                                <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $activity->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
-                            @endcan
                         </div>
                     </div>
                 </div>
@@ -93,28 +80,4 @@
     <div class="d-flex justify-content-center">
         {{ $activities->links('pagination::bootstrap-5') }}
     </div>
-
-    @can('delete_activity_logs')
-        <div class="modal fade" id="clearLogsModal" tabindex="-1" role="dialog" aria-labelledby="clearLogsModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="clearLogsModalLabel">{{ __('activitylog.clear_all_logs') }}</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        {{ __('activitylog.clear_all_logs_confirm') }}
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('app.cancel') }}</button>
-                        <button type="button" class="btn btn-danger" wire:click="clear" data-dismiss="modal">
-                            {{ __('app.yes') }} <i class="bi bi-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endcan
 </div>

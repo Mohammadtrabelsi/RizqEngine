@@ -2,12 +2,6 @@
 
 @section('title', __('general.dashboard'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item active">{{ __('general.dashboard') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid pb-5">
 

@@ -1,6 +1,6 @@
 <div>
-    <div class="row">
-        <div class="col-12 mb-3">
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             <a href="{{ route('expenses.create') }}" class="btn btn-primary">
                 {{ __('expense.create') }} <i class="bi bi-plus"></i>
             </a>

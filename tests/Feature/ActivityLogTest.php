@@ -101,26 +101,31 @@ class ActivityLogTest extends TestCase
     }
 
     /** @test */
-    public function clearing_the_audit_trail_requires_the_delete_permission()
+    public function the_audit_trail_cannot_be_deleted()
     {
         Category::create(['category_code' => 'A', 'category_name' => 'A']);
+        $activity = Activity::firstOrFail();
 
-        $viewer = User::factory()->create();
-        $viewer->givePermissionTo('access_activity_logs');
+        $user = User::factory()->create();
+        $user->givePermissionTo(['access_activity_logs', 'delete_activity_logs']);
 
-        $this->actingAs($viewer)
-            ->delete(route('activity-logs.clear'))
-            ->assertForbidden();
+        $this->actingAs($user)->delete('/activity-logs/clear')->assertStatus(405);
+        $this->actingAs($user)->delete('/activity-logs/'.$activity->id)->assertStatus(405);
 
-        $this->assertTrue(Activity::count() > 0);
+        $this->assertModelExists($activity);
+    }
 
-        $purger = User::factory()->create();
-        $purger->givePermissionTo(['access_activity_logs', 'delete_activity_logs']);
+    /** @test */
+    public function the_page_title_is_not_double_escaped()
+    {
+        app()->setLocale('fr');
+        $user = User::factory()->create();
+        $user->givePermissionTo('access_activity_logs');
 
-        $this->actingAs($purger)
-            ->delete(route('activity-logs.clear'))
-            ->assertRedirect(route('activity-logs.index'));
-
-        $this->assertEquals(0, Activity::count());
+        $this->actingAs($user)
+            ->withSession(['locale' => 'fr'])
+            ->get(route('activity-logs.index'))
+            ->assertOk()
+            ->assertDontSee('&amp;#039;', false);
     }
 }

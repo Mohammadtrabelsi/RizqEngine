@@ -2,97 +2,105 @@
 
 @section('title', __('sales.sale_return_details'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('sales.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('sale-returns.index') }}">{{ __('sales.sale_returns') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('sales.details') }}</li>
-    </ol>
-@endsection
-
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="card">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex flex-wrap align-items-center">
-                        <div>
-                            Reference: <strong>{{ $sale_return->reference }}</strong>
-                        </div>
-                        <a target="_blank" class="btn btn-sm btn-secondary mfs-auto mfe-1 d-print-none" href="{{ route('sale-returns.pdf', $sale_return->id) }}">
-                            <i class="bi bi-printer"></i> {{ __('sales.print') }}
-                        </a>
-                        <a target="_blank" class="btn btn-sm btn-info mfe-1 d-print-none" href="{{ route('sale-returns.pdf', $sale_return->id) }}">
-                            <i class="bi bi-save"></i> {{ __('sales.save') }}
-                        </a>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row mb-4">
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('sales.company_info') }}:</h5>
-                                <div><strong>{{ settings()->company_name }}</strong></div>
-                                <div>{{ settings()->company_address }}</div>
-                                <div>{{ __('sales.email') }}: {{ settings()->company_email }}</div>
-                                <div>{{ __('sales.phone') }}: {{ settings()->company_phone }}</div>
-                            </div>
-
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('sales.customer_info') }}:</h5>
-                                <div><strong>{{ $customer->customer_name }}</strong></div>
-                                <div>{{ $customer->address }}</div>
-                                <div>{{ __('sales.email') }}: {{ $customer->customer_email }}</div>
-                                <div>{{ __('sales.phone') }}: {{ $customer->customer_phone }}</div>
-                            </div>
-
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('sales.invoice_info') }}:</h5>
-                                <div>{{ __('sales.invoice') }}: <strong>INV/{{ $sale_return->reference }}</strong></div>
-                                <div>{{ __('sales.date') }}: {{ \Carbon\Carbon::parse($sale_return->date)->format('d M, Y') }}</div>
-                                <div>
-                                    {{ __('sales.status') }}: <strong>{{ $sale_return->status }}</strong>
-                                </div>
-                                <div>
-                                    {{ __('sales.payment_status') }}: <strong>{{ $sale_return->payment_status }}</strong>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="row">
-                            @foreach($sale_return->saleReturnDetails as $item)
-                                <div class="col-xl-4 col-lg-6 mb-4">
-                                    <div class="card border h-100">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                                            {{ $item->product_name }}
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span>
-                                        </div>
-                                        <div class="flex-auto p-2">
-                                            <ul class="list-group list-group-flush mb-0">
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.net_unit_price') }}</span><span>{{ format_currency($item->unit_price) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.quantity') }}</span><span>{{ $item->quantity }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.discount') }}</span><span>{{ format_currency($item->product_discount_amount) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.tax') }}</span><span>{{ format_currency($item->product_tax_amount) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.sub_total') }}</span><span class="fw-bold">{{ format_currency($item->sub_total) }}</span></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4 col-sm-5 ml-md-auto">
-                                <ul class="list-group">
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('sales.discount') }} ({{ $sale_return->discount_percentage }}%)</strong><span>{{ format_currency($sale_return->discount_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('sales.tax') }} ({{ $sale_return->tax_percentage }}%)</strong><span>{{ format_currency($sale_return->tax_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('sales.shipping') }}</strong><span>{{ format_currency($sale_return->shipping_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('sales.grand_total') }}</strong><strong>{{ format_currency($sale_return->total_amount) }}</strong></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <x-report.page class="grid-cols-1">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <h2 class="m-0 me-2 font-mono !text-xl font-semibold">{{ $sale_return->reference }}</h2>
+                <x-state-badge :state="$sale_return->status" />
+                <x-state-badge :state="$sale_return->payment_status" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2 print:hidden">
+                <a target="_blank" class="btn btn-secondary" href="{{ route('sale-returns.pdf', $sale_return->id) }}">
+                    <i class="bi bi-printer"></i> {{ __('sales.print') }}
+                </a>
+                <a target="_blank" class="btn btn-primary" href="{{ route('sale-returns.pdf', $sale_return->id) }}">
+                    <i class="bi bi-save"></i> {{ __('sales.save') }}
+                </a>
             </div>
         </div>
-    </div>
-@endsection
 
+        <div class="grid gap-4 md:grid-cols-3">
+            <x-report.panel :title="__('sales.company_info')">
+                <div class="space-y-1 px-5 py-4 text-sm text-body">
+                    <div class="font-semibold text-ink">{{ settings()->company_name }}</div>
+                    <div>{{ settings()->company_address }}</div>
+                    <div>{{ __('sales.email') }}: {{ settings()->company_email }}</div>
+                    <div>{{ __('sales.phone') }}: {{ settings()->company_phone }}</div>
+                </div>
+            </x-report.panel>
+
+            <x-report.panel :title="__('sales.customer_info')">
+                <div class="space-y-1 px-5 py-4 text-sm text-body">
+                    <div class="font-semibold text-ink">{{ $customer->customer_name }}</div>
+                    <div>{{ $customer->address }}</div>
+                    <div>{{ __('sales.email') }}: {{ $customer->customer_email }}</div>
+                    <div>{{ __('sales.phone') }}: {{ $customer->customer_phone }}</div>
+                </div>
+            </x-report.panel>
+
+            <x-report.panel :title="__('sales.invoice_info')">
+                <dl class="m-0 space-y-1 px-5 py-4 text-sm">
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('sales.invoice') }}</dt><dd class="m-0 font-mono font-semibold">INV/{{ $sale_return->reference }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('sales.date') }}</dt><dd class="m-0">{{ \Carbon\Carbon::parse($sale_return->date)->format('d M, Y') }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('sales.status') }}</dt><dd class="m-0">{{ $sale_return->status }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('sales.payment_status') }}</dt><dd class="m-0">{{ $sale_return->payment_status }}</dd></div>
+                </dl>
+            </x-report.panel>
+        </div>
+
+        <x-report.panel :title="__('general.products')">
+            <div class="overflow-x-auto">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{ __('general.product') }}</th>
+                            <th class="!text-end">{{ __('sales.net_unit_price') }}</th>
+                            <th class="!text-center">{{ __('sales.quantity') }}</th>
+                            <th class="!text-end">{{ __('sales.discount') }}</th>
+                            <th class="!text-end">{{ __('sales.tax') }}</th>
+                            <th class="!text-end">{{ __('sales.sub_total') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($sale_return->saleReturnDetails as $item)
+                            <tr>
+                                <td data-label="#">{{ $loop->iteration }}</td>
+                                <td data-label="{{ __('general.product') }}">
+                                    <div>
+                                        <div class="font-semibold">{{ $item->product_name }}</div>
+                                        <span class="font-mono text-[11px] text-body">{{ $item->product_code }}</span>
+                                    </div>
+                                </td>
+                                <td class="!text-end font-mono" data-label="{{ __('sales.net_unit_price') }}">{{ format_currency($item->unit_price) }}</td>
+                                <td class="!text-center font-mono" data-label="{{ __('sales.quantity') }}">{{ $item->quantity }}</td>
+                                <td class="!text-end font-mono" data-label="{{ __('sales.discount') }}">{{ format_currency($item->product_discount_amount) }}</td>
+                                <td class="!text-end font-mono" data-label="{{ __('sales.tax') }}">{{ format_currency($item->product_tax_amount) }}</td>
+                                <td class="!text-end font-mono font-semibold" data-label="{{ __('sales.sub_total') }}">{{ format_currency($item->sub_total) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </x-report.panel>
+
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div>
+                @if($sale_return->note)
+                    <x-report.panel :title="__('sales.note')">
+                        <p class="m-0 whitespace-pre-line px-5 py-4 text-sm text-body">{{ $sale_return->note }}</p>
+                    </x-report.panel>
+                @endif
+            </div>
+            <x-report.panel>
+                <dl class="m-0 divide-y divide-hairline text-sm">
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('sales.discount') }} ({{ $sale_return->discount_percentage }}%)</dt><dd class="m-0 font-mono">{{ format_currency($sale_return->discount_amount) }}</dd></div>
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('sales.tax') }} ({{ $sale_return->tax_percentage }}%)</dt><dd class="m-0 font-mono">{{ format_currency($sale_return->tax_amount) }}</dd></div>
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('sales.shipping') }}</dt><dd class="m-0 font-mono">{{ format_currency($sale_return->shipping_amount) }}</dd></div>
+                    <div class="flex items-center justify-between gap-3 bg-canvas px-5 py-4"><dt class="font-semibold">{{ __('sales.grand_total') }}</dt><dd class="m-0 font-mono text-xl font-semibold">{{ format_currency($sale_return->total_amount) }}</dd></div>
+                </dl>
+            </x-report.panel>
+        </div>
+    </x-report.page>
+@endsection

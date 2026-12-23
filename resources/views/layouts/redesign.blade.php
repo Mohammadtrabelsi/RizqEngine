@@ -9,7 +9,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'RizqEngine' }}</title>
+    @isset($structuredData)
+        <x-structured-data :data="$structuredData" />
+    @endisset
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('includes.theme-vars')
     @livewireStyles
 </head>
 <body class="min-h-screen bg-canvas font-body text-ink">

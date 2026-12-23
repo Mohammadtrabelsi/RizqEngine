@@ -33,10 +33,11 @@ class BonCommandeService
     public function paginate(?string $search = null, array $filters = [], int $perPage = 12): LengthAwarePaginator
     {
         return BonCommande::query()
+            ->with('quotation')
             ->when($search, function ($query) use ($search) {
                 $term = '%'.$search.'%';
-                $query->where('reference', 'like', $term)
-                    ->orWhere('customer_name', 'like', $term);
+                $query->where(fn ($q) => $q->where('reference', 'like', $term)
+                    ->orWhere('customer_name', 'like', $term));
             })
             ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
             ->when($filters['date_from'] ?? null, fn ($query, $date) => $query->whereDate('date', '>=', $date))

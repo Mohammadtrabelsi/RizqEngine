@@ -38,7 +38,7 @@
                class="mt-2 w-full rounded-field border border-hairline bg-white px-4 py-3.5 text-[15px] font-medium outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15">
 
         <button type="submit"
-                class="mt-7 w-full rounded-field bg-accent py-4 text-[15.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover">
+                class="btn btn-primary btn-lg mt-7 w-full">
             {{ __('password.reset') }}
         </button>
     </form>

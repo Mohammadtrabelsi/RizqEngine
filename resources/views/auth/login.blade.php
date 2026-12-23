@@ -10,10 +10,12 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <!-- Application CSS -->
     @vite('resources/css/app.css')
+    @include('includes.theme-vars')
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
@@ -53,6 +55,7 @@
 
                 <form id="login" class="login-form d-flex flex-column gap-3" method="POST" action="{{ route('login') }}">
                     @csrf
+                    <x-honeypot />
 
                     <div class="login-form__heading mb-2">
                         <h2 class="login-form__title h3 font-weight-bold text-slate-900 mb-1">{{ __('login.sign-in') }}</h2>

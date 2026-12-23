@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'pos_settings' => 'إعدادات نقطة البيع',
+    'pos_discount' => 'الخصومات',
+    'pos_discount_hint' => 'إظهار خصم الطلب وخصم المنتجات في شاشة الدفع.',
+    'pos_shipping' => 'الشحن',
+    'pos_shipping_hint' => 'إظهار مبلغ الشحن في شاشة الدفع.',
     'company_address' => 'عنوان الشركة',
     'company_email' => 'البريد الإلكتروني للشركة',
     'company_name' => 'اسم الشركة',

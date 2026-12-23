@@ -14,6 +14,7 @@
 
     <form method="post" action="{{ url('/password/email') }}" novalidate>
         @csrf
+        <x-honeypot />
 
         <label for="email" class="block text-xs font-bold uppercase tracking-[0.08em] text-ink-3">{{ __('password.email') }}</label>
         <input id="email" type="email" name="email" value="{{ old('email') }}" autocomplete="username" autofocus
@@ -27,7 +28,7 @@
         @error('email') <p class="mt-1.5 text-[12.5px] text-danger">{{ $message }}</p> @enderror
 
         <button type="submit"
-                class="mt-7 w-full rounded-field bg-accent py-4 text-[15.5px] font-semibold text-white shadow-cta transition-colors hover:bg-accent-hover">
+                class="btn btn-primary btn-lg mt-7 w-full">
             {{ __('password.send-reset-link') }}
         </button>
     </form>

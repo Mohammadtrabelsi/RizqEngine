@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreImageSettingsRequest;
+use App\Http\Requests\StoreNotificationSettingsRequest;
 use App\Http\Requests\StoreSettingsRequest;
 use App\Http\Requests\StoreSmtpSettingsRequest;
 use App\Http\Requests\StoreTaxSettingsRequest;
 use App\Services\SettingService;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Gate;
@@ -103,6 +105,49 @@ class SettingController extends Controller
         session()->flash('info', trans('setting.settings-updated'));
 
         return redirect()->route('settings.tax');
+    }
+
+    public function notifications()
+    {
+        abort_if(Gate::denies('access_settings'), 403);
+
+        $settings = $this->settings->current();
+
+        return view('setting.notifications', compact('settings'));
+    }
+
+    public function updateNotifications(StoreNotificationSettingsRequest $request)
+    {
+        $this->settings->update([
+            'notification_types' => array_values($request->validated('notification_types') ?? []),
+        ]);
+
+        session()->flash('info', trans('setting.settings-updated'));
+
+        return redirect()->route('settings.notifications');
+    }
+
+    public function pos()
+    {
+        abort_if(Gate::denies('access_settings'), 403);
+
+        $settings = $this->settings->current();
+
+        return view('setting.pos', compact('settings'));
+    }
+
+    public function updatePos(Request $request)
+    {
+        abort_if(Gate::denies('access_settings'), 403);
+
+        $this->settings->update([
+            'pos_discount_enabled' => $request->boolean('pos_discount_enabled'),
+            'pos_shipping_enabled' => $request->boolean('pos_shipping_enabled'),
+        ]);
+
+        session()->flash('info', trans('setting.settings-updated'));
+
+        return redirect()->route('settings.pos');
     }
 
     public function mail()

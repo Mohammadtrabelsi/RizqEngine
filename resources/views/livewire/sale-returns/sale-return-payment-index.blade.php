@@ -1,39 +1,39 @@
-<div>
-    <div class="row">
-        <div class="col-12 col-md-6 ml-auto mb-3">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+<div class="grid min-w-0 grid-cols-1 gap-5">
+    <input type="search" wire:model.live.debounce.300ms="search" class="report-input max-w-xl !bg-white" placeholder="{{ __('app.search') }}" aria-label="{{ __('app.search') }}">
+
+    <x-report.panel :title="__('sales.payments')" :paginator="$payments">
+        <div class="overflow-x-auto">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>{{ __('sales.reference') }}</th>
+                        <th>{{ __('sales.date') }}</th>
+                        <th>{{ __('sales.method') }}</th>
+                        <th class="!text-end">{{ __('sales.amount') }}</th>
+                        <th class="!text-end"><span class="sr-only">{{ __('general.action') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($payments as $payment)
+                        <tr wire:key="srp-{{ $payment->id }}">
+                            <td class="font-mono font-semibold" data-label="{{ __('sales.reference') }}">{{ $payment->reference }}</td>
+                            <td data-label="{{ __('sales.date') }}">{{ $payment->date }}</td>
+                            <td data-label="{{ __('sales.method') }}">{{ $payment->payment_method }}</td>
+                            <td class="!text-end font-mono font-semibold" data-label="{{ __('sales.amount') }}">{{ format_currency($payment->amount) }}</td>
+                            <td class="!text-end" data-label="{{ __('general.action') }}">
+                                @can('access_sale_return_payments')
+                                    <div class="btn-group">
+                                        <a href="{{ route('sale-return-payments.edit', [$saleReturnId, $payment->id]) }}" class="btn btn-secondary btn-sm" aria-label="{{ __('sales.edit_payment') }}"><i class="bi bi-pencil"></i></a>
+                                        <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
+                                    </div>
+                                @endcan
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="report-empty">{{ __('sales.no_payments_found') }}</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </div>
-    <div class="d-flex justify-content-center mb-3">{{ $payments->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
-        @forelse($payments as $payment)
-            <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="srp-{{ $payment->id }}">
-                <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                        <h5 class="mb-0">{{ $payment->reference }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <ul class="list-group list-group-flush mb-3">
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.date') }}</span><span>{{ $payment->date }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.amount') }}</span><span>{{ format_currency($payment->amount) }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('sales.method') }}</span><span>{{ $payment->payment_method }}</span></li>
-                        </ul>
-                    </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group">
-                            @can('access_sale_return_payments')
-                                <a href="{{ route('sale-return-payments.edit', [$saleReturnId, $payment->id]) }}" class="btn btn-info btn-sm"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
-                            @endcan
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-12">
-                <div class="card"><div class="flex-auto p-2 text-center text-muted">{{ __('sales.no_payments_found') }}</div></div>
-            </div>
-        @endforelse
-    </div>
-    <div class="d-flex justify-content-center">{{ $payments->links('pagination::bootstrap-5') }}</div>
+    </x-report.panel>
 </div>

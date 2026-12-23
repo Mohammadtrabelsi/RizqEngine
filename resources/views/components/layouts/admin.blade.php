@@ -13,10 +13,11 @@
     <title>{{ ($title ?? null) ? $title . ' — ' . config('app.name') : config('app.name') }}</title>
     <meta content="Fahim Anzam Dip" name="author">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 
     @include('includes.main-css')
 </head>
@@ -28,6 +29,7 @@
         @include('layouts.header', ['title' => $title ?? null, 'subtitle' => $subtitle ?? null])
 
         <main class="flex-1">
+            @include('layouts.breadcrumb')
             <div class="container-fluid pt-3">
                 @include('utils.flash')
             </div>

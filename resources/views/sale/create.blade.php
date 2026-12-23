@@ -2,118 +2,105 @@
 
 @section('title', __('sales.add_sale'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('sales.index') }}">{{ __('sales.sales') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('sales.add_sale') }}</li>
-    </ol>
-@endsection
-
 @section('content')
-    <div class="container-fluid mb-4">
-        <div class="row">
-            <div class="col-12">
-                <livewire:search-product/>
-            </div>
+    <x-report.page class="grid-cols-1">
+        <div class="relative z-10 rounded-card border border-hairline bg-white p-[18px]">
+            <livewire:search-product/>
         </div>
 
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="flex-auto p-2">
-                        @include('utils.alerts')
-                        <form id="sale-form" action="{{ route('sales.store') }}" method="POST">
-                            @csrf
+        @include('utils.alerts')
 
-                            <div class="form-row">
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="reference">{{ __('sales.reference') }} <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="reference" required readonly value="SL">
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
-                                            <select class="form-control" name="customer_id" id="customer_id" required
-                                                    onchange="window.Livewire && Livewire.dispatch('customerSelected', { customer_id: this.value })">
-                                                @foreach(\App\Models\Customer::all() as $customer)
-                                                    <option value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="date">{{ __('sales.date') }} <span class="text-danger">*</span></label>
-                                            <input type="date" class="form-control" name="date" required value="{{ \Carbon\Carbon::now()->format('Y-m-d') }}">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <livewire:product-cart :cartInstance="'sale'"/>
-
-                            <div class="form-row">
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
-                                        <select class="form-control" name="status" id="status" required>
-                                            <option value="Pending">{{ __('sales.pending') }}</option>
-                                            <option value="Shipped">{{ __('sales.shipped') }}</option>
-                                            <option value="Completed">{{ __('sales.completed') }}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
-                                            <select class="form-control" name="payment_method" id="payment_method" required>
-                                                <option value="Cash">{{ __('sales.cash') }}</option>
-                                                <option value="Credit Card">{{ __('sales.credit_card') }}</option>
-                                                <option value="Bank Transfer">{{ __('sales.bank_transfer') }}</option>
-                                                <option value="Cheque">{{ __('sales.cheque') }}</option>
-                                                <option value="Other">{{ __('sales.other') }}</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="paid_amount">{{ __('sales.amount_received') }} <span class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero required>
-                                            <div class="input-group-append">
-                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value="{{ Cart::instance('sale')->total() }}">
-                                                    <i class="bi bi-check-square"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+        <form id="sale-form" action="{{ route('sales.store') }}" method="POST">
+            @csrf
+            <x-form-card :title="__('app.general_information')" icon="bi-receipt">
+                <div class="form-row">
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="reference">{{ __('sales.reference') }} <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="reference" required readonly value="SL">
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
                             <div class="mb-4">
-                                <label for="note">{{ __('sales.note') }}</label>
-                                <textarea name="note" id="note" rows="5" class="form-control"></textarea>
+                                <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
+                                <select class="form-control" name="customer_id" id="customer_id" required
+                                        x-on:change="window.Livewire && Livewire.dispatch('customerSelected', { customer_id: $el.value })">
+                                    @foreach(\App\Models\Customer::all() as $customer)
+                                        <option value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-
-                            <div class="mt-3">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('common.create') }} <i class="bi bi-check"></i>
-                                </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
+                            <div class="mb-4">
+                                <label for="date">{{ __('sales.date') }} <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="date" required value="{{ \Carbon\Carbon::now()->format('Y-m-d') }}">
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
+            </x-form-card>
+
+            <div class="mb-4">
+                <livewire:product-cart :cartInstance="'sale'"/>
             </div>
-        </div>
-    </div>
+
+            <x-form-card :title="__('sales.payments')" icon="bi-cash-coin">
+                <div class="form-row">
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="status" id="status" required>
+                                <option value="Pending">{{ __('sales.pending') }}</option>
+                                <option value="Shipped">{{ __('sales.shipped') }}</option>
+                                <option value="Completed">{{ __('sales.completed') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
+                            <div class="mb-4">
+                                <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
+                                <select class="form-control" name="payment_method" id="payment_method" required>
+                                    <option value="Cash">{{ __('sales.cash') }}</option>
+                                    <option value="Credit Card">{{ __('sales.credit_card') }}</option>
+                                    <option value="Bank Transfer">{{ __('sales.bank_transfer') }}</option>
+                                    <option value="Cheque">{{ __('sales.cheque') }}</option>
+                                    <option value="Other">{{ __('sales.other') }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="paid_amount">{{ __('sales.amount_received') }} <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero required>
+                                <div class="input-group-append">
+                                    <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#paid_amount" data-money-value-from="[name='total_amount']" data-money-value="{{ Cart::instance('sale')->total() }}">
+                                        <i class="bi bi-check-square"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="note">{{ __('sales.note') }}</label>
+                    <textarea name="note" id="note" rows="5" class="form-control"></textarea>
+                </div>
+                <x-slot:footer>
+                    <button type="submit" class="btn btn-primary">
+                        {{ __('common.create') }} <i class="bi bi-check"></i>
+                    </button>
+                </x-slot:footer>
+            </x-form-card>
+        </form>
+    </x-report.page>
 @endsection
 
 @push('page_scripts')

@@ -53,4 +53,5 @@ return [
     'version' => 'الإصدار',
     'view-all-products' => 'عرض جميع المنتجات',
     'yes' => 'نعم',
+    'general_information' => 'معلومات عامة',
 ];

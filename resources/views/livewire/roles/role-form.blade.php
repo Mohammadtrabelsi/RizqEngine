@@ -1,7 +1,7 @@
 <div>
 <div class="container-fluid">
 <form wire:submit="save">
-                    <x-form-card :title="$roleId ? __('roles.update_role') : __('roles.create_role')" icon="bi-shield-lock">
+                    <x-form-card :title="__('app.general_information')" icon="bi-shield-lock">
                             <div class="mb-4">
                                 <label for="name">{{ __('roles.role_name') }} <span class="text-danger">*</span></label>
                                 <input class="form-control @error('name') !border-red-500 @enderror" type="text" wire:model="name">

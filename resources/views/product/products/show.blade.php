@@ -2,14 +2,6 @@
 
 @section('title', __('product.product_details'))
 
-@section('breadcrumb')
-    <ol class="breadcrumb border-0 m-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('app.home') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('products.index') }}">{{ __('product.products') }}</a></li>
-        <li class="breadcrumb-item active">{{ __('product.product_details') }}</li>
-    </ol>
-@endsection
-
 @section('content')
     <div class="container-fluid mb-4">
         <!-- Product Header Section -->
@@ -53,6 +45,10 @@
                                 <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
                                     <label class="text-muted small"><i class="bi bi-truck"></i> Supplier</label>
                                     <span class="fw-bold">{{ optional($product->supplier)->supplier_name ?? '<span class="text-muted">N/A</span>' }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
+                                    <label class="text-muted small"><i class="bi bi-tags"></i> {{ __('tags.label') }}</label>
+                                    <span class="fw-bold small">{{ $product->tags->pluck('name')->implode(', ') ?: 'N/A' }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <label class="text-muted small"><i class="bi bi-file-text"></i> Note</label>

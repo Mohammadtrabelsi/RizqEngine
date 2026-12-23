@@ -37,7 +37,7 @@ if (! function_exists('default_product_image')) {
             $path = null;
         }
 
-        return $path ? public_storage_url($path) : asset('images/fallback_product_image.png');
+        return $path ? public_storage_url($path) : asset('images/default_product.jpg');
     }
 }
 
@@ -50,7 +50,7 @@ if (! function_exists('default_category_image')) {
             $path = null;
         }
 
-        return $path ? public_storage_url($path) : asset('images/fallback_product_image.png');
+        return $path ? public_storage_url($path) : asset('images/default_category.jpg');
     }
 }
 
@@ -63,7 +63,7 @@ if (! function_exists('default_supplier_image')) {
             $path = null;
         }
 
-        return $path ? public_storage_url($path) : asset('images/fallback_profile_image.png');
+        return $path ? public_storage_url($path) : asset('images/default_supplier.jpg');
     }
 }
 
@@ -76,7 +76,7 @@ if (! function_exists('default_customer_image')) {
             $path = null;
         }
 
-        return $path ? public_storage_url($path) : asset('images/fallback_profile_image.png');
+        return $path ? public_storage_url($path) : asset('images/default_customer.jpg');
     }
 }
 
