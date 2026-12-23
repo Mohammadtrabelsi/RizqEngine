@@ -3,6 +3,9 @@
     <div class="container-fluid">
         {{-- Filters --}}
         <div class="row mb-3">
+            <div class="col-12 col-md-5 mb-2">
+                <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+            </div>
             <div class="col-12 col-md-4 mb-2">
                 <select wire:model.live="warehouseId" class="form-control">
                     <option value="0">{{ __('warehouses.all_warehouses') }}</option>
@@ -10,9 +13,6 @@
                         <option value="{{ $warehouse->id }}">{{ $warehouse->name }}{{ $warehouse->is_default ? ' ('.__('warehouses.default').')' : '' }}</option>
                     @endforeach
                 </select>
-            </div>
-            <div class="col-12 col-md-5 mb-2">
-                <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
             </div>
             <div class="col-12 col-md-3 mb-2 text-md-end">
                 @can('access_stock_exits')

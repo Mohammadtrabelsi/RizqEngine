@@ -1,6 +1,6 @@
 <div>
     <div class="row">
-        <div class="col-12 col-md-6 ml-auto mb-3">
+        <div class="col-12 col-md-6 mb-3">
             <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
         </div>
     </div>
