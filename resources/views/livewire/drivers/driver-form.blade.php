@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$driverId ? __('drivers.update_driver') : __('drivers.create_driver')" icon="bi-person-badge">
+            <x-form-card :title="__('app.general_information')" icon="bi-person-badge">
                 <div class="form-row">
                     <div class="col-12 col-lg-6">
                         <div class="mb-4">

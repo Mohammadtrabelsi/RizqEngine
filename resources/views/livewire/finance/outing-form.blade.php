@@ -4,7 +4,7 @@
         <form wire:submit="save">
             <div class="row">
                 <div class="col-12 col-lg-8 mb-4">
-                    <x-form-card :title="__('finance.outing')" icon="bi-people">
+                    <x-form-card :title="__('app.general_information')" icon="bi-people">
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">{{ __('finance.date') }}</label>

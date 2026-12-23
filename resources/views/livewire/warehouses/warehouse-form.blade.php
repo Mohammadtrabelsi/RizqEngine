@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$warehouseId ? __('warehouses.update_warehouse') : __('warehouses.create_warehouse')" icon="bi-building">
+            <x-form-card :title="__('app.general_information')" icon="bi-building">
                 <div class="form-row">
                     <div class="col-12 col-lg-6">
                         <div class="mb-4">

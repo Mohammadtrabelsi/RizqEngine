@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$batchId ? __('batches.update_batch') : __('batches.create_batch')" icon="bi-box-seam">
+            <x-form-card :title="__('app.general_information')" icon="bi-box-seam">
                     <div class="form-row">
                         <div class="col-lg-6">
                             <div class="mb-4">

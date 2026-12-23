@@ -4,7 +4,7 @@
         <div class="row justify-content-center">
             <div class="col-md-7">
                 <form wire:submit="save">
-                    <x-form-card :title="$categoryId ? __('app.update') : __('app.create')" icon="bi-tags">
+                    <x-form-card :title="__('app.general_information')" icon="bi-tags">
                         <div class="mb-4">
                             <label for="category_name">{{ __('expense-category.category_name') }} <span class="text-danger">*</span></label>
                             <input class="form-control @error('category_name') !border-red-500 @enderror" type="text" wire:model="category_name">

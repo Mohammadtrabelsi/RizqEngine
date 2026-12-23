@@ -2,7 +2,7 @@
 <form wire:submit="save">
     <div class="row">
         <div class="col-12 col-lg-8 mb-4">
-            <x-form-card :title="$expenseId ? __('expense.update') : __('expense.create')" icon="bi-receipt">
+            <x-form-card :title="__('app.general_information')" icon="bi-receipt">
                 <div class="form-row">
                     <div class="col-12 col-lg-6">
                         <div class="mb-4">

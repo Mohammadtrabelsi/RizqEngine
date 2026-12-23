@@ -2,7 +2,7 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="$taxId ? __('taxes.update_tax') : __('taxes.create_tax')" icon="bi-percent">
+            <x-form-card :title="__('app.general_information')" icon="bi-percent">
                 <div class="form-row">
                     <div class="col-lg-6">
                         <div class="mb-4">
