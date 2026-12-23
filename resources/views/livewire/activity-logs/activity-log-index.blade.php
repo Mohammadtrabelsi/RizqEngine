@@ -1,10 +1,4 @@
 <div>
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-        <div class="min-w-0 flex-1 basis-56 max-w-xl">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
-        </div>
-    </div>
-
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
@@ -12,6 +6,10 @@
         </div>
         <div class="flex-auto p-2">
             <div class="row align-items-end">
+                <div class="col-12 mb-3">
+                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
+                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+                </div>
                 <div class="col-12 col-lg-6 mb-3">
                     <label class="form-label small text-muted mb-1">{{ __('activitylog.event') }}</label>
                     <select wire:model.live="event" class="form-select">

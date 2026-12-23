@@ -19,9 +19,6 @@
     @endif
 
     <div class="flex flex-wrap items-center gap-2 mb-4">
-        <div class="min-w-0 flex-1 basis-56 max-w-xl">
-            <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }} products...">
-        </div>
         <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             <a href="{{ route('products.create') }}" class="btn btn-primary">
                 <i class="bi bi-plus-circle"></i> {{ __('product.add_product') }}
@@ -67,6 +64,10 @@
         </div>
         <div class="flex-auto p-2">
             <div class="row align-items-end">
+                <div class="col-12 mb-3">
+                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
+                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }} products...">
+                </div>
                 <div class="col-12 col-lg-6 mb-3">
                     <label class="form-label small text-muted mb-1">{{ __('product.category') }}</label>
                     <select wire:model.live="categoryId" class="form-select" aria-label="Filter by category">

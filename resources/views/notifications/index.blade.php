@@ -19,6 +19,6 @@
             @endforelse
         </div>
 
-        <div class="mt-3">{{ $notifications->links() }}</div>
+        <div class="mt-3">{{ $notifications->links('pagination::bootstrap-5') }}</div>
     </div>
 @endsection

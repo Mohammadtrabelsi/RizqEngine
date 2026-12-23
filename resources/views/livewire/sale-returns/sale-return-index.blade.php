@@ -1,12 +1,14 @@
 <div class="grid min-w-0 grid-cols-1 gap-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <input type="search" wire:model.live.debounce.300ms="search" class="report-input max-w-xl flex-1 basis-56 !bg-white" placeholder="{{ __('app.search') }}" aria-label="{{ __('app.search') }}">
+    <div class="flex flex-wrap items-center justify-end gap-3">
         <a href="{{ route('sale-returns.create') }}" class="btn btn-primary">
             <i class="bi bi-plus-lg"></i> {{ __('sales.add_sale_return') }}
         </a>
     </div>
 
     <div class="flex flex-wrap items-end gap-3 rounded-card border border-hairline bg-white p-[18px]">
+        <x-report.field :label="__('app.search')">
+            <input type="search" wire:model.live.debounce.300ms="search" class="report-input" placeholder="{{ __('app.search') }}">
+        </x-report.field>
         <x-report.field :label="__('sales.status')">
             <select wire:model.live="status" class="report-input">
                 <option value="">{{ __('app.all') }}</option>
