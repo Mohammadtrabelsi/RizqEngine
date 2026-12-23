@@ -122,39 +122,39 @@
                         </div>
 
                         {{-- Ledger --}}
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>{{ __('cash_register.date') }}</th>
-                                        <th>{{ __('cash_register.type') }}</th>
-                                        <th>{{ __('cash_register.reference') }}</th>
-                                        <th>{{ __('cash_register.customer') }}</th>
-                                        <th class="text-end">{{ __('cash_register.amount') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($transactions as $operation)
-                                        <tr wire:key="op-{{ $operation->type }}-{{ $operation->id }}">
-                                            <td>{{ \Illuminate\Support\Carbon::parse($operation->date)->format('Y-m-d') }}</td>
-                                            <td>
-                                                @if($operation->type === 'sale')
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('cash_register.selling') }}</span>
-                                                @else
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-primary">{{ __('cash_register.ordering') }}</span>
-                                                @endif
-                                            </td>
-                                            <td>{{ $operation->reference ?: '—' }}</td>
-                                            <td>{{ $operation->customer_name }}</td>
-                                            <td class="text-end">{{ number_format($operation->total_amount / 100, 2) }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="5" class="text-center text-muted py-3">{{ __('cash_register.no_transactions') }}</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
+                        {{-- Stacked cards on small screens, aligned columns from md up. --}}
+                        <div>
+                            <div class="hidden md:grid md:grid-cols-5 md:gap-3 rounded-md bg-surface-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                                <div>{{ __('cash_register.date') }}</div>
+                                <div>{{ __('cash_register.type') }}</div>
+                                <div>{{ __('cash_register.reference') }}</div>
+                                <div>{{ __('cash_register.customer') }}</div>
+                                <div class="text-end">{{ __('cash_register.amount') }}</div>
+                            </div>
+
+                            @forelse($transactions as $operation)
+                                <div wire:key="op-{{ $operation->type }}-{{ $operation->id }}" class="grid grid-cols-2 items-center gap-x-3 gap-y-2 border-b border-hairline px-3 py-3 hover:bg-surface-2 md:grid-cols-5">
+                                    <div>{{ \Illuminate\Support\Carbon::parse($operation->date)->format('Y-m-d') }}</div>
+                                    <div class="text-end md:text-start">
+                                        @if($operation->type === 'sale')
+                                            <x-state-badge state="Selling" :label="__('cash_register.selling')" />
+                                        @else
+                                            <x-state-badge state="Ordering" :label="__('cash_register.ordering')" />
+                                        @endif
+                                    </div>
+                                    <div class="break-words">
+                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.reference') }}</span>
+                                        {{ $operation->reference ?: '—' }}
+                                    </div>
+                                    <div class="break-words text-end md:text-start">
+                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.customer') }}</span>
+                                        {{ $operation->customer_name }}
+                                    </div>
+                                    <div class="col-span-2 text-end font-semibold md:col-span-1 md:font-normal">{{ number_format($operation->total_amount / 100, 2) }}</div>
+                                </div>
+                            @empty
+                                <div class="py-3 text-center text-muted">{{ __('cash_register.no_transactions') }}</div>
+                            @endforelse
                         </div>
                         <div class="d-flex justify-content-center mt-3">{{ $transactions->links('pagination::bootstrap-5') }}</div>
                     </div>
