@@ -35,8 +35,6 @@ class Checkout extends Component
 
     public $total_amount;
 
-    public $show_checkout = false;
-
     public function mount($cartInstance, $customers)
     {
         $this->cart_instance = $cartInstance;
@@ -49,7 +47,36 @@ class Checkout extends Component
         $this->discount_type = [];
         $this->item_discount = [];
         $this->total_amount = 0;
-        $this->show_checkout = false;
+        $this->restoreCart();
+    }
+
+    /**
+     * Rebuild the component state when returning from the checkout page.
+     */
+    private function restoreCart(): void
+    {
+        $items = Cart::instance($this->cart_instance)->content();
+
+        if ($items->isEmpty()) {
+            return;
+        }
+
+        $state = session('pos_checkout', []);
+        $this->customer_id = $state['customer_id'] ?? null;
+        $this->global_tax = $state['tax_percentage'] ?? 0;
+        $this->global_discount = $state['discount_percentage'] ?? 0;
+        $this->shipping = $state['shipping_amount'] ?? 0.00;
+
+        foreach ($items as $item) {
+            $this->check_quantity[$item->id] = max(0, $item->options['stock'] - StockService::MINIMUM_STOCK);
+            $this->quantity[$item->id] = $item->qty;
+            $this->discount_type[$item->id] = $item->options['product_discount_type'];
+            $this->item_discount[$item->id] = $item->options['product_discount_type'] === 'fixed'
+                ? $item->options['product_discount']
+                : round(100 * $item->options['product_discount'] / ($item->price + $item->options['product_discount']));
+        }
+
+        $this->total_amount = $this->calculateTotal();
     }
 
     public function hydrate()
@@ -69,24 +96,20 @@ class Checkout extends Component
 
     public function proceed()
     {
-        if ($this->customer_id != null) {
-            $this->show_checkout = true;
-            $this->dispatch('showCheckoutForm');
-        } else {
-            $this->show_checkout = false;
+        if ($this->customer_id == null) {
             session()->flash('error', trans('sale.select-customer'));
+
+            return;
         }
-    }
 
-    public function hideCheckout()
-    {
-        $this->show_checkout = false;
-    }
+        session()->put('pos_checkout', [
+            'customer_id' => $this->customer_id,
+            'tax_percentage' => (int) $this->global_tax,
+            'discount_percentage' => (int) $this->global_discount,
+            'shipping_amount' => (float) $this->shipping,
+        ]);
 
-    public function updatedCustomerId()
-    {
-        // Re-selecting the customer clears a previously shown error state.
-        $this->show_checkout = false;
+        return $this->redirectRoute('app.pos.checkout');
     }
 
     public function calculateTotal()

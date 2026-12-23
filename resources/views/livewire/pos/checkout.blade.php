@@ -142,11 +142,5 @@
             </div>
         </div>
     </div>
-
-    {{--Checkout (inline component, replaces the previous modal)--}}
-    @if ($show_checkout)
-        @include('livewire.pos.includes.checkout-form')
-    @endif
-
 </div>
 

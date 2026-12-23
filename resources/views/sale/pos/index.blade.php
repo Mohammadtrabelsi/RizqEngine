@@ -40,8 +40,3 @@
         </div>
     </div>
 @endsection
-
-@push('page_scripts')
-    @include('includes.money-mask-js')
-    @vite('resources/js/pos-checkout.js')
-@endpush

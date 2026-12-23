@@ -17,7 +17,6 @@ export default defineConfig(({ mode }) => {
                 'resources/js/login.js',
                 'resources/js/money-mask.js',
                 'resources/js/product-dropzone.js',
-                'resources/js/pos-checkout.js',
             ]),
         ],
         // The JS entries import no npm packages (vendor libs come from CDNs),

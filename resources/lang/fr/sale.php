@@ -5,6 +5,7 @@ return [
     'bank-transfer' => 'Virement bancaire',
     'cash' => 'Espèces',
     'checkout' => 'Payer',
+    'back-to-pos' => 'Retour au point de vente',
     'cheque' => 'Chèque',
     'credit-card' => 'Carte de crédit',
     'customer' => 'Client',

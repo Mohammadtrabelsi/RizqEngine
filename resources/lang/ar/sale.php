@@ -5,6 +5,7 @@ return [
     'bank-transfer' => 'تحويل بنكي',
     'cash' => 'نقداً',
     'checkout' => 'الدفع والشراء',
+    'back-to-pos' => 'العودة إلى نقطة البيع',
     'cheque' => 'شيك',
     'credit-card' => 'بطاقة ائتمان',
     'customer' => 'العميل',
