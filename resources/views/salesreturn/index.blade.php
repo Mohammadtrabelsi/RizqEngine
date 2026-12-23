@@ -3,7 +3,7 @@
 @section('title', __('sales.sale_returns'))
 
 @section('content')
-    <div class="container-fluid">
+    <x-report.page class="grid-cols-1">
         <livewire:sale-returns.sale-return-index/>
-    </div>
+    </x-report.page>
 @endsection

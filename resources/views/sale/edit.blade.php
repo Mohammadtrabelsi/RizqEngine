@@ -3,95 +3,91 @@
 @section('title', __('sales.edit'))
 
 @section('content')
-    <div class="container-fluid mb-4">
-        <div class="row">
-            <div class="col-12">
-                <livewire:search-product/>
-            </div>
+    <x-report.page class="grid-cols-1">
+        <div class="relative z-10 rounded-card border border-hairline bg-white p-[18px]">
+            <livewire:search-product/>
         </div>
 
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="flex-auto p-2">
-                        @include('utils.alerts')
-                        <form id="sale-form" action="{{ route('sales.update', $sale) }}" method="POST">
-                            @csrf
-                            @method('patch')
-                            <div class="form-row">
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="reference">{{ __('sales.reference') }} <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="reference" required value="{{ $sale->reference }}" readonly>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
-                                            <select class="form-control" name="customer_id" id="customer_id" required>
-                                                @foreach(\App\Models\Customer::all() as $customer)
-                                                    <option {{ $sale->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="date">{{ __('sales.date') }} <span class="text-danger">*</span></label>
-                                            <input type="date" class="form-control" name="date" required value="{{ $sale->date }}">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        @include('utils.alerts')
 
-                            <livewire:product-cart :cartInstance="'sale'" :data="$sale"/>
-
-                            <div class="form-row">
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
-                                        <select class="form-control" name="status" id="status" required>
-                                            <option {{ $sale->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('sales.pending') }}</option>
-                                            <option {{ $sale->status == 'Shipped' ? 'selected' : '' }} value="Shipped">{{ __('sales.shipped') }}</option>
-                                            <option {{ $sale->status == 'Completed' ? 'selected' : '' }} value="Completed">{{ __('sales.completed') }}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="from-group">
-                                        <div class="mb-4">
-                                            <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" name="payment_method" required value="{{ $sale->payment_method }}" readonly>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="paid_amount">{{ __('sales.amount_received') }} <span class="text-danger">*</span></label>
-                                        <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero data-money-prefill required value="{{ $sale->paid_amount }}" readonly>
-                                    </div>
-                                </div>
-                            </div>
-
+        <form id="sale-form" action="{{ route('sales.update', $sale) }}" method="POST">
+            @csrf
+            @method('patch')
+            <x-form-card :title="__('app.general_information')" icon="bi-pencil-square">
+                <div class="form-row">
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="reference">{{ __('sales.reference') }} <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="reference" required value="{{ $sale->reference }}" readonly>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
                             <div class="mb-4">
-                                <label for="note">{{ __('sales.note') }}</label>
-                                <textarea name="note" id="note" rows="5" class="form-control">{{ $sale->note }}</textarea>
+                                <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
+                                <select class="form-control" name="customer_id" id="customer_id" required>
+                                    @foreach(\App\Models\Customer::all() as $customer)
+                                        <option {{ $sale->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-
-                            <div class="mt-3">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('common.update') }} <i class="bi bi-check"></i>
-                                </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
+                            <div class="mb-4">
+                                <label for="date">{{ __('sales.date') }} <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="date" required value="{{ $sale->date }}">
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
+            </x-form-card>
+
+            <div class="mb-4">
+                <livewire:product-cart :cartInstance="'sale'" :data="$sale"/>
             </div>
-        </div>
-    </div>
+
+            <x-form-card :title="__('sales.payments')" icon="bi-cash-coin">
+                <div class="form-row">
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="status" id="status" required>
+                                <option {{ $sale->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('sales.pending') }}</option>
+                                <option {{ $sale->status == 'Shipped' ? 'selected' : '' }} value="Shipped">{{ __('sales.shipped') }}</option>
+                                <option {{ $sale->status == 'Completed' ? 'selected' : '' }} value="Completed">{{ __('sales.completed') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="from-group">
+                            <div class="mb-4">
+                                <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="payment_method" required value="{{ $sale->payment_method }}" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="paid_amount">{{ __('sales.amount_received') }} <span class="text-danger">*</span></label>
+                            <input id="paid_amount" type="text" class="form-control" name="paid_amount" data-money-mask data-money-allow-zero data-money-prefill required value="{{ $sale->paid_amount }}" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="note">{{ __('sales.note') }}</label>
+                    <textarea name="note" id="note" rows="5" class="form-control">{{ $sale->note }}</textarea>
+                </div>
+                <x-slot:footer>
+                    <button type="submit" class="btn btn-primary">
+                        {{ __('common.update') }} <i class="bi bi-check"></i>
+                    </button>
+                </x-slot:footer>
+            </x-form-card>
+        </form>
+    </x-report.page>
 @endsection
 
 @push('page_scripts')

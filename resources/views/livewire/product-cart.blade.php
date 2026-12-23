@@ -1,124 +1,100 @@
-<div>
+<div class="grid min-w-0 grid-cols-1 gap-4">
     <div>
         @if (session()->has('message'))
-            <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-amber-50 text-amber-700 border-amber-200 pr-12 fade show" role="alert">
-                <div class="alert-body">
-                    <span>{{ session('message') }}</span>
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
+            <div class="mb-4 rounded-card border border-warn-border bg-warn-bg px-5 py-3 text-sm text-warn" role="alert">
+                {{ session('message') }}
             </div>
         @endif
-        <div class="position-relative">
-            <div wire:loading.flex class="col-12 position-absolute justify-content-center align-items-center wire-loading-overlay">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="sr-only">{{ __('general.loading') }}...</span>
-                </div>
-            </div>
-            <div class="card mb-4">
-                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                    <h5 class="mb-0">{{ __('general.products') }}</h5>
-                </div>
-                <div class="flex-auto p-2">
-                    <div class="row">
-                        @if($cart_items->isNotEmpty())
-                            @foreach($cart_items as $cart_item)
-                                <div class="col-xl-4 col-lg-6 mb-4">
-                                    <div class="card h-100">
-                                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-start">
+
+        <x-report.panel :title="__('general.products')">
+            <div class="overflow-x-auto">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>{{ __('general.product') }}</th>
+                            <th class="!text-end">{{ __('general.net-unit-price') }}</th>
+                            <th class="!text-center">{{ __('general.stock') }}</th>
+                            <th class="!text-center">{{ __('general.quantity') }}</th>
+                            <th class="!text-end">{{ __('general.discount') }}</th>
+                            <th class="!text-end">{{ __('general.tax') }}</th>
+                            <th class="!text-end">{{ __('general.sub-total') }}</th>
+                            <th><span class="sr-only">{{ __('general.action') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($cart_items as $cart_item)
+                            <tr wire:key="cart-{{ $cart_item->rowId }}">
+                                <td data-label="{{ __('general.product') }}">
                                     <div>
-                                        {{ $cart_item->name }} <br>
-                                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $cart_item->options->code }}</span>
+                                        <div class="font-semibold">{{ $cart_item->name }}</div>
+                                        <span class="font-mono text-[11px] text-body">{{ $cart_item->options->code }}</span>
                                         @include('livewire.includes.product-cart-modal')
                                     </div>
-                                    <a href="#" wire:click.prevent="removeItem('{{ $cart_item->rowId }}')">
-                                        <i class="bi bi-x-circle font-2xl text-danger"></i>
-                                    </a>
-                                </div>
-                                <div class="flex-auto p-2">
-                                    <ul class="list-group list-group-flush mb-0">
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.net-unit-price') }}</span>
-                                            <span>
-                                                <span class="js-price-summary" data-toggle="price-detail" role="button" tabindex="0">{{ format_currency($cart_item->price) }}</span>
-                                                <div class="js-price-detail" hidden>
-                                                    @include('livewire.includes.product-cart-price')
-                                                </div>
-                                            </span>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.stock') }}</span>
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-cyan-100 text-cyan-700">{{ $cart_item->options->stock . ' ' . $cart_item->options->unit }}</span>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.quantity') }}</span>
-                                            <span>@include('livewire.includes.product-cart-quantity')</span>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.discount') }}</span>
-                                            <span>{{ format_currency($cart_item->options->product_discount) }}</span>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.tax') }}</span>
-                                            <span>{{ format_currency($cart_item->options->product_tax) }}</span>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                            <span>{{ __('general.sub-total') }}</span>
-                                            <span class="fw-bold">{{ format_currency($cart_item->options->sub_total) }}</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                @else
-                    <div class="col-12 text-center">
-                        <span class="text-danger">{{ __('general.please-search-and-select-products') }}</span>
-                    </div>
-                        @endif
-                    </div>
-                </div>
+                                </td>
+                                <td class="!text-end font-mono" data-label="{{ __('general.net-unit-price') }}">
+                                    <span>
+                                        <span class="js-price-summary cursor-pointer underline decoration-dotted underline-offset-4" data-toggle="price-detail" role="button" tabindex="0">{{ format_currency($cart_item->price) }}</span>
+                                        <div class="js-price-detail min-w-[140px]" hidden>
+                                            @include('livewire.includes.product-cart-price')
+                                        </div>
+                                    </span>
+                                </td>
+                                <td class="!text-center" data-label="{{ __('general.stock') }}">
+                                    <x-report.badge tone="accent">{{ $cart_item->options->stock . ' ' . $cart_item->options->unit }}</x-report.badge>
+                                </td>
+                                <td data-label="{{ __('general.quantity') }}">
+                                    <div class="mx-auto w-[130px]">@include('livewire.includes.product-cart-quantity')</div>
+                                </td>
+                                <td class="!text-end font-mono" data-label="{{ __('general.discount') }}">{{ format_currency($cart_item->options->product_discount) }}</td>
+                                <td class="!text-end font-mono" data-label="{{ __('general.tax') }}">{{ format_currency($cart_item->options->product_tax) }}</td>
+                                <td class="!text-end font-mono font-semibold" data-label="{{ __('general.sub-total') }}">{{ format_currency($cart_item->options->sub_total) }}</td>
+                                <td class="!text-end" data-label="{{ __('general.action') }}">
+                                    <button type="button" class="btn btn-ghost btn-sm !text-danger" wire:click="removeItem('{{ $cart_item->rowId }}')" aria-label="{{ __('app.delete') }}">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="8" class="report-empty">{{ __('general.please-search-and-select-products') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        </div>
+        </x-report.panel>
     </div>
 
-    <div class="row justify-content-md-end my-4">
-        <div class="col-md-12">
-            <div class="card">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="fw-bold">Tax ({{ $global_tax }}%)</span><span>(+) {{ format_currency(Cart::instance($cart_instance)->tax()) }}</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="fw-bold">Discount ({{ $global_discount }}%)</span><span>(-) {{ format_currency(Cart::instance($cart_instance)->discount()) }}</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="fw-bold">Shipping</span>
-                        <span>
-                            <input type="hidden" value="{{ $shipping }}" name="shipping_amount">
-                            (+) {{ format_currency($shipping) }}
-                        </span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="fw-bold">{{ __('withholding.total_ttc') }}</span><span class="fw-bold">(=) {{ format_currency($total_with_shipping) }}</span>
-                    </li>
-                    @if(in_array($cart_instance, ['purchase', 'sale'], true) && $withholding['total'] > 0)
-                        @foreach($withholding['lines'] as $line)
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>{{ $line['name'] }} ({{ rtrim(rtrim(number_format($line['rate'], 3), '0'), '.') }}%)</span>
-                                <span>(-) {{ format_currency($line['amount']) }}</span>
-                            </li>
-                        @endforeach
-                        <li class="list-group-item d-flex justify-content-between">
-                            <span class="fw-bold">{{ __('withholding.withholding') }}</span><span>(-) {{ format_currency($withholding['total']) }}</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between">
-                            <span class="fw-bold">{{ __('withholding.net_payable') }}</span><span class="fw-bold">(=) {{ format_currency($withholding['net_payable']) }}</span>
-                        </li>
-                    @endif
-                </ul>
+    <div class="overflow-hidden rounded-card border border-hairline bg-white lg:ms-auto lg:w-[440px]">
+        <div class="divide-y divide-hairline text-sm [&>div]:flex [&>div]:justify-between [&>div]:gap-3 [&>div]:px-5 [&>div]:py-3 [&>div>span:last-child]:font-mono">
+            <div>
+                <span class="text-body">{{ __('general.tax') }} ({{ $global_tax }}%)</span><span>(+) {{ format_currency(Cart::instance($cart_instance)->tax()) }}</span>
             </div>
+            <div>
+                <span class="text-body">{{ __('general.discount') }} ({{ $global_discount }}%)</span><span>(-) {{ format_currency(Cart::instance($cart_instance)->discount()) }}</span>
+            </div>
+            <div>
+                <span class="text-body">{{ __('general.shipping') }}</span>
+                <span>
+                    <input type="hidden" value="{{ $shipping }}" name="shipping_amount">
+                    (+) {{ format_currency($shipping) }}
+                </span>
+            </div>
+            <div class="bg-canvas">
+                <span class="font-semibold">{{ __('withholding.total_ttc') }}</span><span class="text-base font-semibold">(=) {{ format_currency($total_with_shipping) }}</span>
+            </div>
+            @if(in_array($cart_instance, ['purchase', 'sale'], true) && $withholding['total'] > 0)
+                @foreach($withholding['lines'] as $line)
+                    <div>
+                        <span class="text-body">{{ $line['name'] }} ({{ rtrim(rtrim(number_format($line['rate'], 3), '0'), '.') }}%)</span>
+                        <span>(-) {{ format_currency($line['amount']) }}</span>
+                    </div>
+                @endforeach
+                <div>
+                    <span class="font-semibold">{{ __('withholding.withholding') }}</span><span>(-) {{ format_currency($withholding['total']) }}</span>
+                </div>
+                <div class="bg-canvas">
+                    <span class="font-semibold">{{ __('withholding.net_payable') }}</span><span class="text-base font-semibold">(=) {{ format_currency($withholding['net_payable']) }}</span>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -129,6 +105,7 @@
         @endforeach
     @endif
 
+    <div class="rounded-card border border-hairline bg-white px-[18px] pt-[18px]">
     <div class="form-row">
         <div class="col-lg-4">
             @if(in_array($cart_instance, ['purchase', 'quotation'], true))
@@ -206,4 +183,5 @@
         </div>
     </div>
     @endif
+    </div>
 </div>
