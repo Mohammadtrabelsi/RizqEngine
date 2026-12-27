@@ -40,6 +40,7 @@ return [
     'vat-return-report' => 'VAT Return',
     'products' => 'Products',
     'periodic-summary-report' => 'Periodic Summary',
+    'benefit-report' => 'Benefit Report',
     'profit-loss-report' => 'Profit Loss Report',
     'purchase-returns' => 'Purchase Returns',
     'purchases' => 'Purchases',

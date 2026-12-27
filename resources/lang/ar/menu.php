@@ -38,6 +38,7 @@ return [
     'orders' => 'الطلبات',
     'payments-report' => 'تقرير المدفوعات',
     'periodic-summary-report' => 'الملخص الدوري',
+    'benefit-report' => 'تقرير الأرباح',
     'print-barcode' => 'طباعة الباركود',
     'product-movement-report' => 'تقرير حركة المنتج',
     'vat-return-report' => 'الإقرار بالأداء على القيمة المضافة',

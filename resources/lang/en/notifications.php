@@ -44,6 +44,7 @@ return [
     'reports' => [
         'sales-report' => 'Sales',
         'periodic-summary-report' => 'Periodic summary',
+        'benefit-report' => 'Benefit',
         'purchases-return-report' => 'Purchases return',
         'payments-report' => 'Payments',
         'sales-return-report' => 'Sales return',
