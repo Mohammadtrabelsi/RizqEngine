@@ -25,6 +25,9 @@ use App\Livewire\Finance\MonthlyBudgetIndex;
 use App\Livewire\Finance\MonthlyBudgetShow;
 use App\Livewire\Finance\OutingForm;
 use App\Livewire\Finance\OutingIndex;
+use App\Livewire\Inventories\InventoryForm;
+use App\Livewire\Inventories\InventoryIndex;
+use App\Livewire\Inventories\InventoryShow;
 use App\Livewire\LandingPage as RedesignLandingPage;
 use App\Livewire\ProductCategories\CategoryForm;
 use App\Livewire\ProductCategories\CategoryIndex;
@@ -276,6 +279,11 @@ Route::group(['middleware' => 'auth', 'namespace' => '\\'], function () {
     // Stock transfers between warehouses.
     Route::get('/stock-transfers', StockTransferIndex::class)->name('stock-transfers.index');
     Route::get('/stock-transfers/create', StockTransferForm::class)->name('stock-transfers.create');
+
+    // Inventories (physical stock counts).
+    Route::get('/inventories', InventoryIndex::class)->name('inventories.index');
+    Route::get('/inventories/create', InventoryForm::class)->name('inventories.create');
+    Route::get('/inventories/{inventory}', InventoryShow::class)->name('inventories.show');
 
     // Batches (lots) — traceability with DLC/DLUO.
     Route::get('/batches', BatchIndex::class)->name('batches.index');

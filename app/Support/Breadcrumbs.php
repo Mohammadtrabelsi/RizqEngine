@@ -40,6 +40,7 @@ class Breadcrumbs
         'vehicles' => ['menu.vehicles', 'vehicles.index'],
         'warehouses' => ['warehouses.warehouses', 'warehouses.index'],
         'stock-transfers' => ['warehouses.stock_transfers', 'stock-transfers.index'],
+        'inventories' => ['inventories.inventories', 'inventories.index'],
         'batches' => ['batches.batches', 'batches.index'],
         'serial-numbers' => ['batches.serial_numbers', 'serial-numbers.index'],
         'cash-register' => ['cash_register.cash_register', 'cash-register.index'],
