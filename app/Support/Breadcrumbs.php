@@ -65,6 +65,7 @@ class Breadcrumbs
         'activity-logs' => ['menu.activity-logs', 'activity-logs.index'],
         'documentation' => ['menu.documentation', 'documentation.index'],
         'periodic-summary-report' => ['menu.periodic-summary-report', 'periodic-summary-report.index'],
+        'benefit-report' => ['menu.benefit-report', 'benefit-report.index'],
         'profit-loss-report' => ['menu.profit-loss-report', 'profit-loss-report.index'],
         'payments-report' => ['menu.payments-report', 'payments-report.index'],
         'sales-report' => ['menu.sales-report', 'sales-report.index'],

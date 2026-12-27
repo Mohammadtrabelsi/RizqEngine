@@ -455,6 +455,9 @@ Route::group(['middleware' => 'auth', 'prefix' => 'reports'], function () {
     // Periodic Summary Report (bilan par jour / semaine / mois)
     Route::get('/periodic-summary-report', 'ReportsController@periodicSummaryReport')
         ->name('periodic-summary-report.index');
+    // Benefit Report (paid sales minus cost of goods and periodic charges)
+    Route::get('/benefit-report', 'ReportsController@benefitReport')
+        ->name('benefit-report.index');
     // Profit Loss Report
     Route::get('/profit-loss-report', 'ReportsController@profitLossReport')
         ->name('profit-loss-report.index');

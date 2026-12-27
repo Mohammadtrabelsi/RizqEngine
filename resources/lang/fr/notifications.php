@@ -44,6 +44,7 @@ return [
     'reports' => [
         'sales-report' => 'Ventes',
         'periodic-summary-report' => 'Bilan périodique',
+        'benefit-report' => 'Bénéfices',
         'purchases-return-report' => 'Retours d’achat',
         'payments-report' => 'Paiements',
         'sales-return-report' => 'Retours de vente',

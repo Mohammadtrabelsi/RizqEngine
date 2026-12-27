@@ -40,6 +40,7 @@ return [
     'vat-return-report' => 'Déclaration de TVA',
     'products' => 'Produits',
     'periodic-summary-report' => 'Bilan périodique',
+    'benefit-report' => 'Rapport des bénéfices',
     'profit-loss-report' => 'Rapport de pertes et profits',
     'purchase-returns' => 'Retours d\'achats',
     'purchases' => 'Achats',

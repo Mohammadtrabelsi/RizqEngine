@@ -44,6 +44,7 @@ return [
     'reports' => [
         'sales-report' => 'المبيعات',
         'periodic-summary-report' => 'الملخص الدوري',
+        'benefit-report' => 'الأرباح',
         'purchases-return-report' => 'مرتجعات الشراء',
         'payments-report' => 'المدفوعات',
         'sales-return-report' => 'مرتجعات البيع',

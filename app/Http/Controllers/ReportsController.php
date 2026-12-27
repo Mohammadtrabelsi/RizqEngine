@@ -21,6 +21,13 @@ class ReportsController extends Controller
         return view('reports.periodic-summary.index');
     }
 
+    public function benefitReport()
+    {
+        abort_if(Gate::denies('access_reports'), 403);
+
+        return view('reports.benefit.index');
+    }
+
     public function paymentsReport()
     {
         abort_if(Gate::denies('access_reports'), 403);
