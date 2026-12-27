@@ -65,6 +65,10 @@ class PermissionsTableSeeder extends Seeder
             'delete_warehouses',
             'access_stock_transfers',
             'create_stock_transfers',
+            // Inventories (Inventaires)
+            'access_inventories',
+            'create_inventories',
+            'validate_inventories',
             // Batches & Serial numbers (Traçabilité)
             'access_batches',
             'create_batches',

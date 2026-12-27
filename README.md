@@ -67,6 +67,7 @@ A user is seeded for every role. All accounts use the password `12345678`.
 **Catalog & inventory**
 - Products management with multiple images, categories and barcode printing
 - Stock adjustments, multi-warehouse stock and inter-warehouse transfers
+- Inventory counts (inventaire), per warehouse or for the whole stock
 - Serial-number and batch/expiry tracking
 
 **Sales & purchasing**
