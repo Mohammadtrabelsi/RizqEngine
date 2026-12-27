@@ -29,6 +29,9 @@ use App\Livewire\Inventories\InventoryForm;
 use App\Livewire\Inventories\InventoryIndex;
 use App\Livewire\Inventories\InventoryShow;
 use App\Livewire\LandingPage as RedesignLandingPage;
+use App\Livewire\OldPayments\OldPaymentForm;
+use App\Livewire\OldPayments\OldPaymentIndex;
+use App\Livewire\OldPayments\OldPaymentShow;
 use App\Livewire\ProductCategories\CategoryForm;
 use App\Livewire\ProductCategories\CategoryIndex;
 use App\Livewire\Products\ProductImport;
@@ -284,6 +287,11 @@ Route::group(['middleware' => 'auth', 'namespace' => '\\'], function () {
     Route::get('/inventories', InventoryIndex::class)->name('inventories.index');
     Route::get('/inventories/create', InventoryForm::class)->name('inventories.create');
     Route::get('/inventories/{inventory}', InventoryShow::class)->name('inventories.show');
+
+    // Old payments — one amount settles a client's oldest unpaid sales.
+    Route::get('/old-payments', OldPaymentIndex::class)->name('old-payments.index');
+    Route::get('/old-payments/create', OldPaymentForm::class)->name('old-payments.create');
+    Route::get('/old-payments/{oldPayment}', OldPaymentShow::class)->name('old-payments.show');
 
     // Batches (lots) — traceability with DLC/DLUO.
     Route::get('/batches', BatchIndex::class)->name('batches.index');

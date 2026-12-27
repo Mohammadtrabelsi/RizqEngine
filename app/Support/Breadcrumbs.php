@@ -50,6 +50,7 @@ class Breadcrumbs
         'purchase-return-payments' => ['menu.purchase-returns', 'purchase-returns.index'],
         'app.pos' => ['nav.point_of_sale', 'app.pos.index'],
         'sales' => ['menu.sales', 'sales.index'],
+        'old-payments' => ['old_payments.old_payments', 'old-payments.index'],
         'sale-payments' => ['menu.sales', 'sales.index'],
         'sale-returns' => ['menu.sale-returns', 'sale-returns.index'],
         'sale-return-payments' => ['menu.sale-returns', 'sale-returns.index'],
@@ -128,7 +129,7 @@ class Breadcrumbs
             $trail[] = $record;
         }
 
-        if (str_ends_with($prefix, '-payments')) {
+        if (str_ends_with($prefix, '-payments') && $prefix !== 'old-payments') {
             $parameters = $route->parameters();
             $trail[] = self::crumb(__('sales.payments'), route("$prefix.index", [reset($parameters)]));
         }

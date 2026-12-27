@@ -690,16 +690,17 @@ class SaleService
                 'note' => $data['note'] ?? null,
                 'sale_id' => $data['sale_id'],
                 'payment_method' => $data['payment_method'],
+                'old_payment_id' => $data['old_payment_id'] ?? null,
             ]);
 
             $sale = Sale::findOrFail($data['sale_id']);
 
-            $dueAmount = $sale->due_amount - $data['amount'];
+            $dueAmount = round($sale->due_amount - $data['amount'], 2);
             $paymentStatus = $this->paymentStatus->resolve($dueAmount, $sale->total_amount);
 
             $sale->update([
-                'paid_amount' => ($sale->paid_amount + $data['amount']) * 100,
-                'due_amount' => $dueAmount * 100,
+                'paid_amount' => (int) round(($sale->paid_amount + $data['amount']) * 100),
+                'due_amount' => (int) round($dueAmount * 100),
                 'payment_status' => $paymentStatus,
             ]);
 

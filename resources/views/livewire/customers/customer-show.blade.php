@@ -11,6 +11,13 @@
                 <i class="bi bi-plus-circle me-1"></i> {{ __('customer.new_sale') }}
             </a>
         @endcan
+        @can('create_old_payments')
+            @if ($totals['due'] > 0)
+                <a href="{{ route('old-payments.create', ['customer' => $customer->id]) }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-cash-coin me-1"></i> {{ __('old_payments.new') }}
+                </a>
+            @endif
+        @endcan
         @can('edit_customers')
             <a href="{{ route('customers.prices', $customer->id) }}" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-tags me-1"></i> {{ __('customer.price_list') }}
