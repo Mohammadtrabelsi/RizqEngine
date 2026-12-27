@@ -72,7 +72,7 @@
             </li>
             @endcan
 
-            @canany(['access_sales', 'access_sale_returns'])
+            @canany(['access_sales', 'access_sale_returns', 'access_old_payments'])
             <li class="app-sidebar-item {{ $inSales ? 'is-active' : '' }}">
                 <button type="button" class="app-sidebar-link app-sidebar-toggle {{ $inSales ? 'is-open' : '' }}" data-toggle="submenu" aria-expanded="{{ $inSales ? 'true' : 'false' }}">
                     <span class="app-sidebar-link-group"><i class="bi bi-graph-up-arrow"></i> <span>{{ __('nav.sales') }}</span></span>
@@ -81,6 +81,9 @@
                 <ul class="app-sidebar-sublist {{ $inSales ? 'is-open' : '' }}">
                     @can('access_sales')
                     <li><a class="app-sidebar-sublink {{ request()->routeIs('sales.*') || request()->routeIs('sale-payments*') ? 'is-active' : '' }}" href="{{ route('sales.index') }}">{{ __('menu.all-sales') }}</a></li>
+                    @endcan
+                    @can('access_old_payments')
+                    <li><a class="app-sidebar-sublink {{ request()->routeIs('old-payments.*') ? 'is-active' : '' }}" href="{{ route('old-payments.index') }}">{{ __('old_payments.old_payments') }}</a></li>
                     @endcan
                     @can('access_sale_returns')
                     <li><a class="app-sidebar-sublink {{ request()->routeIs('sale-returns.*') || request()->routeIs('sale-return-payments*') ? 'is-active' : '' }}" href="{{ route('sale-returns.index') }}">{{ __('menu.all-sale-returns') }}</a></li>

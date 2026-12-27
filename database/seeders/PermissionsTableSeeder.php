@@ -69,6 +69,9 @@ class PermissionsTableSeeder extends Seeder
             'access_inventories',
             'create_inventories',
             'validate_inventories',
+            // Old payments (settling a client's outstanding sales)
+            'access_old_payments',
+            'create_old_payments',
             // Batches & Serial numbers (Traçabilité)
             'access_batches',
             'create_batches',

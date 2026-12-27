@@ -77,6 +77,7 @@ A user is seeded for every role. All accounts use the password `12345678`.
 - Orders workflow: customer orders, purchase orders (bon de commande) and delivery notes (bon de livraison)
 
 **Finance**
+- Old payments: one amount from a client settles their unpaid and partially paid sales, oldest first
 - Expenses with categories, taxes and multiple currencies
 - Cash register sessions (open / close / reconcile)
 - Monthly budgets, cash outings and an invoice archive
