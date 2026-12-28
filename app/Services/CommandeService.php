@@ -30,7 +30,7 @@ class CommandeService
     public function paginate(?string $search = null, array $filters = [], int $perPage = 12): LengthAwarePaginator
     {
         return Commande::query()
-            ->with('bonCommande')
+            ->with(['bonCommande', 'commandeDetails'])
             ->when($search, function ($query) use ($search) {
                 $term = '%'.$search.'%';
                 $query->where('reference', 'like', $term)

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Exceptions\ConversionException;
+use App\Livewire\Commandes\CommandeIndex;
 use App\Models\BonLivraison;
 use App\Models\Commande;
 use App\Models\CommandeDetails;
@@ -10,12 +11,14 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\BonLivraisonService;
+use Tests\Concerns\SeedsStoreSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class BonLivraisonConversionTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, SeedsStoreSettings;
 
     /**
      * Build a confirmed Commande with one line (integer cents).
@@ -247,5 +250,22 @@ class BonLivraisonConversionTest extends TestCase
             ->assertRedirect();
 
         $this->assertSame(1, BonLivraison::where('commande_id', $commande->id)->count());
+    }
+
+    /** @test */
+    public function the_commande_list_renders_several_commandes_without_lazy_loading(): void
+    {
+        $this->seedStoreSettings();
+        $customer = Customer::factory()->create();
+        $product = Product::factory()->create();
+        $this->makeConfirmedCommande($customer, $product);
+        $this->makeConfirmedCommande($customer, $product);
+
+        $user = User::factory()->create();
+        $user->givePermissionTo('access_commandes');
+
+        Livewire::actingAs($user)
+            ->test(CommandeIndex::class)
+            ->assertOk();
     }
 }
