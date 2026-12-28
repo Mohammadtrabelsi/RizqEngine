@@ -16,6 +16,11 @@
         </span>
     </div>
 
+    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink-3">
+        <span class="uppercase tracking-[0.12em] text-muted">{{ __('dash.shift_open') }}</span>
+        08:12 — {{ __('dash.now') }}
+    </span>
+
     <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-3">
         <span class="h-[5px] w-[5px] rounded-full bg-ok"></span>{{ __('app.version') }} v3.7.0
 

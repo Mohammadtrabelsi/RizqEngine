@@ -77,6 +77,21 @@ document.addEventListener('click', (event) => {
     if (sublist) sublist.classList.toggle('is-open', willOpen);
 });
 
+// --- Sidebar: scroll to the selected entry ---------------------------------
+// The menu is taller than most screens, so bring the current page's link into
+// view on load. Only the menu itself is scrolled, never the page.
+function scrollSidebarToActive() {
+    const nav = document.querySelector('.app-sidebar-nav');
+    if (!nav) return;
+    const active = nav.querySelector('.app-sidebar-sublink.is-active')
+        || nav.querySelector('.app-sidebar-item.is-active > .app-sidebar-link');
+    if (!active) return;
+    const navBox = nav.getBoundingClientRect();
+    const activeBox = active.getBoundingClientRect();
+    nav.scrollTop += activeBox.top - navBox.top - (nav.clientHeight - activeBox.height) / 2;
+}
+document.addEventListener('DOMContentLoaded', scrollSidebarToActive);
+
 // --- Price detail toggle (cart) --------------------------------------------
 // Replaces the former Alpine `x-data`/`x-show` toggle: clicking (or pressing
 // Enter/Space on) the net unit price reveals the price breakdown.
