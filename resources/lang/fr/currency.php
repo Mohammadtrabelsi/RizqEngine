@@ -15,4 +15,9 @@ return [
     'symbol' => 'Symbole',
     'thousand_separator' => 'Séparateur des milliers',
     'update_currency' => 'Mettre à jour la devise',
+    'default' => 'Par défaut',
+    'set_default' => 'Définir par défaut',
+    'default_updated' => ':name est maintenant la devise par défaut.',
+    'cannot_delete_default' => 'La devise par défaut ne peut pas être supprimée. Choisissez d\'abord une autre devise par défaut.',
+    'default_hint' => 'Les montants sont affichés dans la devise par défaut. Les montants existants ne sont pas convertis.',
 ];
