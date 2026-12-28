@@ -3,110 +3,129 @@
 @section('title', __('boncommande.details'))
 
 @section('content')
-    <div class="container-fluid">
+    <x-report.page class="grid-cols-1">
         @include('utils.alerts')
 
         <x-document-chain current="bon_commande" :quotation="$bonCommande->quotation" :bon-commande="$bonCommande" :commande="$bonCommande->commande" :sale="optional($bonCommande->commande)->sale" />
 
-        <div class="card">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex flex-wrap align-items-center">
-                <div>
-                    {{ __('boncommande.reference') }}: <strong>{{ $bonCommande->reference }}</strong>
-                    @include('boncommande.partials.status', ['data' => $bonCommande])
-                </div>
-                <div class="mfs-auto d-print-none">
-                    @if($bonCommande->status === \App\Models\BonCommande::STATUS_DRAFT)
-                        @can('edit_bon_commandes')
-                            <a class="btn btn-sm btn-primary" href="{{ route('bon-commandes.edit', $bonCommande->id) }}">
-                                <i class="bi bi-pencil"></i> {{ __('boncommande.edit') }}
-                            </a>
-                        @endcan
-                        @can('confirm_bon_commandes')
-                            <form class="d-inline" action="{{ route('bon-commandes.confirm', $bonCommande->id) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check2-circle"></i> {{ __('boncommande.confirm') }}</button>
-                            </form>
-                        @endcan
-                    @endif
-                    @if($bonCommande->status === \App\Models\BonCommande::STATUS_CONFIRMED)
-                        @can('convert_bon_commandes')
-                            <form class="d-inline" action="{{ route('bon-commandes.convert', $bonCommande->id) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-arrow-right-circle"></i> {{ __('boncommande.convert-to-commande') }}</button>
-                            </form>
-                        @endcan
-                    @endif
-                    @if(! $bonCommande->isConverted() && ! $bonCommande->isCancelled())
-                        @can('edit_bon_commandes')
-                            <form class="d-inline" action="{{ route('bon-commandes.cancel', $bonCommande->id) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-warning"><i class="bi bi-x-circle"></i> {{ __('boncommande.cancel') }}</button>
-                            </form>
-                        @endcan
-                    @endif
-                </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <h2 class="m-0 me-2 font-mono !text-xl font-semibold">{{ $bonCommande->reference }}</h2>
+                <x-state-badge :state="$bonCommande->status" :label="__('boncommande.status_'.$bonCommande->status)" />
             </div>
-            <div class="flex-auto p-2">
-                <div class="row mb-4">
-                    <div class="col-sm-4 mb-3 mb-md-0">
-                        <h5 class="mb-2 border-bottom pb-2">{{ __('boncommande.company_info') }}</h5>
-                        <div><strong>{{ settings()->company_name }}</strong></div>
-                        <div>{{ settings()->company_address }}</div>
-                        <div>{{ __('boncommande.email') }}: {{ settings()->company_email }}</div>
-                        <div>{{ __('boncommande.phone') }}: {{ settings()->company_phone }}</div>
-                    </div>
-                    <div class="col-sm-4 mb-3 mb-md-0">
-                        <h5 class="mb-2 border-bottom pb-2">{{ __('boncommande.customer_info') }}</h5>
-                        <div><strong>{{ $customer->customer_name }}</strong></div>
-                        <div>{{ $customer->address }}</div>
-                        <div>{{ __('boncommande.email') }}: {{ $customer->customer_email }}</div>
-                        <div>{{ __('boncommande.phone') }}: {{ $customer->customer_phone }}</div>
-                    </div>
-                    <div class="col-sm-4 mb-3 mb-md-0">
-                        <h5 class="mb-2 border-bottom pb-2">{{ __('boncommande.order_info') }}</h5>
-                        <div>{{ __('boncommande.reference') }}: <strong>{{ $bonCommande->reference }}</strong></div>
-                        <div>{{ __('boncommande.date') }}: {{ $bonCommande->date }}</div>
-                        <div>{{ __('boncommande.status_label') }}: <strong>{{ __('boncommande.status_'.$bonCommande->status) }}</strong></div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    @foreach($bonCommande->bonCommandeDetails as $item)
-                        <div class="col-xl-4 col-lg-6 mb-4">
-                            <div class="card border h-100">
-                                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                                    {{ $item->product_name }}
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span>
-                                </div>
-                                <div class="flex-auto p-2">
-                                    <ul class="list-group list-group-flush mb-0">
-                                        <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('boncommande.net_unit_price') }}</span><span>{{ format_currency($item->unit_price) }}</span></li>
-                                        <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('boncommande.quantity') }}</span><span>{{ $item->quantity }}</span></li>
-                                        <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('boncommande.discount') }}</span><span>{{ format_currency($item->product_discount_amount) }}</span></li>
-                                        <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('boncommande.tax') }}</span><span>{{ format_currency($item->product_tax_amount) }}</span></li>
-                                        <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('boncommande.sub_total') }}</span><span class="fw-bold">{{ format_currency($item->sub_total) }}</span></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-4 col-sm-5 ml-md-auto">
-                        <ul class="list-group">
-                            <li class="list-group-item d-flex justify-content-between"><strong>{{ __('boncommande.discount') }} ({{ $bonCommande->discount_percentage }}%)</strong><span>{{ format_currency($bonCommande->discount_amount) }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><strong>{{ __('boncommande.tax') }} ({{ $bonCommande->tax_percentage }}%)</strong><span>{{ format_currency($bonCommande->tax_amount) }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><strong>{{ __('boncommande.shipping') }}</strong><span>{{ format_currency($bonCommande->shipping_amount) }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><strong>{{ __('boncommande.grand_total') }}</strong><strong>{{ format_currency($bonCommande->total_amount) }}</strong></li>
-                        </ul>
-                    </div>
-                </div>
-
-                @if($bonCommande->note)
-                    <p class="mt-3"><span class="fw-bold">{{ __('boncommande.note') }}:</span> {{ $bonCommande->note }}</p>
+            <div class="flex flex-wrap items-center gap-2 print:hidden">
+                @if($bonCommande->status === \App\Models\BonCommande::STATUS_DRAFT)
+                    @can('edit_bon_commandes')
+                        <a class="btn btn-primary" href="{{ route('bon-commandes.edit', $bonCommande->id) }}">
+                            <i class="bi bi-pencil"></i> {{ __('boncommande.edit') }}
+                        </a>
+                    @endcan
+                    @can('confirm_bon_commandes')
+                        <form class="m-0" action="{{ route('bon-commandes.confirm', $bonCommande->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-success"><i class="bi bi-check2-circle"></i> {{ __('boncommande.confirm') }}</button>
+                        </form>
+                    @endcan
+                @endif
+                @if($bonCommande->status === \App\Models\BonCommande::STATUS_CONFIRMED)
+                    @can('convert_bon_commandes')
+                        <form class="m-0" action="{{ route('bon-commandes.convert', $bonCommande->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-success"><i class="bi bi-arrow-right-circle"></i> {{ __('boncommande.convert-to-commande') }}</button>
+                        </form>
+                    @endcan
+                @endif
+                @if(! $bonCommande->isConverted() && ! $bonCommande->isCancelled())
+                    @can('edit_bon_commandes')
+                        <form class="m-0" action="{{ route('bon-commandes.cancel', $bonCommande->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-warning"><i class="bi bi-x-circle"></i> {{ __('boncommande.cancel') }}</button>
+                        </form>
+                    @endcan
                 @endif
             </div>
         </div>
-    </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+            <x-report.panel :title="__('boncommande.company_info')">
+                <div class="space-y-1 px-5 py-4 text-sm text-body">
+                    <div class="font-semibold text-ink">{{ settings()->company_name }}</div>
+                    <div>{{ settings()->company_address }}</div>
+                    <div>{{ __('boncommande.email') }}: {{ settings()->company_email }}</div>
+                    <div>{{ __('boncommande.phone') }}: {{ settings()->company_phone }}</div>
+                </div>
+            </x-report.panel>
+
+            <x-report.panel :title="__('boncommande.customer_info')">
+                <div class="space-y-1 px-5 py-4 text-sm text-body">
+                    <div class="font-semibold text-ink">{{ $customer->customer_name }}</div>
+                    <div>{{ $customer->address }}</div>
+                    <div>{{ __('boncommande.email') }}: {{ $customer->customer_email }}</div>
+                    <div>{{ __('boncommande.phone') }}: {{ $customer->customer_phone }}</div>
+                </div>
+            </x-report.panel>
+
+            <x-report.panel :title="__('boncommande.order_info')">
+                <dl class="m-0 space-y-1 px-5 py-4 text-sm">
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('boncommande.reference') }}</dt><dd class="m-0 font-mono font-semibold">{{ $bonCommande->reference }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('boncommande.date') }}</dt><dd class="m-0">{{ \Carbon\Carbon::parse($bonCommande->date)->format('d M, Y') }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('boncommande.status_label') }}</dt><dd class="m-0">{{ __('boncommande.status_'.$bonCommande->status) }}</dd></div>
+                </dl>
+            </x-report.panel>
+        </div>
+
+        <x-report.panel :title="__('general.products')">
+            <div class="overflow-x-auto">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{ __('general.product') }}</th>
+                            <th class="!text-end">{{ __('boncommande.net_unit_price') }}</th>
+                            <th class="!text-center">{{ __('boncommande.quantity') }}</th>
+                            <th class="!text-end">{{ __('boncommande.discount') }}</th>
+                            <th class="!text-end">{{ __('boncommande.tax') }}</th>
+                            <th class="!text-end">{{ __('boncommande.sub_total') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($bonCommande->bonCommandeDetails as $item)
+                            <tr>
+                                <td data-label="#">{{ $loop->iteration }}</td>
+                                <td data-label="{{ __('general.product') }}">
+                                    <div>
+                                        <div class="font-semibold">{{ $item->product_name }}</div>
+                                        <span class="font-mono text-[11px] text-body">{{ $item->product_code }}</span>
+                                    </div>
+                                </td>
+                                <td class="!text-end font-mono" data-label="{{ __('boncommande.net_unit_price') }}">{{ format_currency($item->unit_price) }}</td>
+                                <td class="!text-center font-mono" data-label="{{ __('boncommande.quantity') }}">{{ $item->quantity }}</td>
+                                <td class="!text-end font-mono" data-label="{{ __('boncommande.discount') }}">{{ format_currency($item->product_discount_amount) }}</td>
+                                <td class="!text-end font-mono" data-label="{{ __('boncommande.tax') }}">{{ format_currency($item->product_tax_amount) }}</td>
+                                <td class="!text-end font-mono font-semibold" data-label="{{ __('boncommande.sub_total') }}">{{ format_currency($item->sub_total) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </x-report.panel>
+
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div>
+                @if($bonCommande->note)
+                    <x-report.panel :title="__('boncommande.note')">
+                        <p class="m-0 whitespace-pre-line px-5 py-4 text-sm text-body">{{ $bonCommande->note }}</p>
+                    </x-report.panel>
+                @endif
+            </div>
+            <x-report.panel>
+                <dl class="m-0 divide-y divide-hairline text-sm">
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('boncommande.discount') }} ({{ $bonCommande->discount_percentage }}%)</dt><dd class="m-0 font-mono">{{ format_currency($bonCommande->discount_amount) }}</dd></div>
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('boncommande.tax') }} ({{ $bonCommande->tax_percentage }}%)</dt><dd class="m-0 font-mono">{{ format_currency($bonCommande->tax_amount) }}</dd></div>
+                    <div class="flex justify-between gap-3 px-5 py-3"><dt class="font-normal text-body">{{ __('boncommande.shipping') }}</dt><dd class="m-0 font-mono">{{ format_currency($bonCommande->shipping_amount) }}</dd></div>
+                    <div class="flex items-center justify-between gap-3 bg-canvas px-5 py-4"><dt class="font-semibold">{{ __('boncommande.grand_total') }}</dt><dd class="m-0 font-mono text-xl font-semibold">{{ format_currency($bonCommande->total_amount) }}</dd></div>
+                </dl>
+            </x-report.panel>
+        </div>
+    </x-report.page>
 @endsection
