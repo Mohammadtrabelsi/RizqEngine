@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         $this->call(SettingDatabaseSeeder::class);
         $this->call(UnitDatabaseSeeder::class);
         $this->call(WarehouseDatabaseSeeder::class);
+        $this->call(ExpenseCategoryDatabaseSeeder::class);
 
         // Demo catalogue and address book. Categories and suppliers are
         // seeded before products, which reference them by foreign key.
