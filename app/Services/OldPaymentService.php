@@ -102,6 +102,22 @@ class OldPaymentService
     }
 
     /**
+     * Headline figures for the list screen. Amounts are in major units.
+     *
+     * @return array{count: int, total: float, month: float}
+     */
+    public function summary(): array
+    {
+        return [
+            'count' => OldPayment::query()->count(),
+            'total' => (int) OldPayment::query()->sum('amount') / 100,
+            'month' => (int) OldPayment::query()
+                ->whereBetween('date', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
+                ->sum('amount') / 100,
+        ];
+    }
+
+    /**
      * @return LengthAwarePaginator<int, OldPayment>
      */
     public function paginate(?string $search = null, int $perPage = 12): LengthAwarePaginator

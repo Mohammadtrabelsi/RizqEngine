@@ -10,6 +10,15 @@ use Livewire\Component;
 
 class OldPaymentForm extends Component
 {
+    /** Stored payment method => translation key. */
+    public const PAYMENT_METHODS = [
+        'Cash' => 'sales.cash',
+        'Credit Card' => 'sales.credit_card',
+        'Bank Transfer' => 'sales.bank_transfer',
+        'Cheque' => 'sales.cheque',
+        'Other' => 'sales.other',
+    ];
+
     #[Url(as: 'customer')]
     public string $customer_id = '';
 
@@ -34,7 +43,7 @@ class OldPaymentForm extends Component
             'customer_id' => 'required|integer|exists:customers,id',
             'amount' => 'required|numeric|min:0.01|max:999999999',
             'date' => 'required|date',
-            'payment_method' => 'required|in:Cash,Credit Card,Bank Transfer,Cheque,Other',
+            'payment_method' => 'required|in:'.implode(',', array_keys(self::PAYMENT_METHODS)),
             'note' => 'nullable|string|max:1000',
         ];
     }
@@ -74,6 +83,9 @@ class OldPaymentForm extends Component
 
         $allocation = $oldPayments->allocate($sales, (int) round((float) $this->amount * 100));
 
+        $exceedsDue = $this->customer_id !== ''
+            && (int) round((float) $this->amount * 100) > $allocation->sum('due');
+
         return view('livewire.old-payments.old-payment-form', [
             // Only clients who actually owe something.
             'customers' => Customer::query()
@@ -82,6 +94,8 @@ class OldPaymentForm extends Component
                 ->get(['id', 'customer_name']),
             'allocation' => $allocation,
             'totalDue' => $allocation->sum('due') / 100,
+            'paying' => $allocation->sum('paid') / 100,
+            'exceedsDue' => $exceedsDue,
         ])->layout('components.layouts.admin', ['title' => __('old_payments.new')]);
     }
 }
