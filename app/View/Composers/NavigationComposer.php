@@ -13,6 +13,17 @@ use Illuminate\View\View;
  */
 class NavigationComposer
 {
+    /**
+     * The Reports menu: group key => report slugs. Each slug names both the
+     * `{slug}.index` route and the `menu.{slug}` label.
+     */
+    public const REPORT_GROUPS = [
+        'financial' => ['periodic-summary-report', 'benefit-report', 'profit-loss-report', 'payments-report', 'vat-return-report'],
+        'trade' => ['sales-report', 'sales-return-report', 'purchases-report', 'purchases-return-report'],
+        'stock' => ['inventory-valuation-report', 'low-stock-report', 'high-stock-report', 'stock-movement-report', 'product-movement-report'],
+        'expenses' => ['expense-by-vehicle-report', 'expense-by-driver-report'],
+    ];
+
     public function compose(View $view): void
     {
         $flags = [
@@ -33,6 +44,7 @@ class NavigationComposer
 
         $flags['hasSecondary'] = in_array(true, $flags, true);
         $flags['sidebarSettings'] = settings();
+        $flags['reportGroups'] = self::REPORT_GROUPS;
 
         $view->with($flags);
     }

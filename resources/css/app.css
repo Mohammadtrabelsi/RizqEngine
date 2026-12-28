@@ -2280,6 +2280,9 @@ hr { display: none; }
     margin-top: 2px;
     margin-bottom: 4px;
 }
+/* A section holding nested groups must fit all of them expanded. */
+.app-sidebar-sublist--grouped.is-open { max-height: 70rem; }
+.app-sidebar-subtoggle { display: flex; align-items: center; }
 .app-sidebar-sublink {
     display: block;
     padding: 0.4rem 0.6rem;

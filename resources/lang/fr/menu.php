@@ -71,4 +71,10 @@ return [
     'user-management' => 'Gestion des utilisateurs',
     'expense-by-vehicle-report' => 'Dépenses par véhicule',
     'expense-by-driver-report' => 'Dépenses par chauffeur',
+    'report-groups' => [
+        'financial' => 'Finances',
+        'trade' => 'Ventes et achats',
+        'stock' => 'Stock',
+        'expenses' => 'Dépenses',
+    ],
 ];
