@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Warehouses;
 
+use App\Models\Product;
 use App\Models\StockExit;
 use App\Models\Warehouse;
 use Illuminate\Support\Collection;
@@ -75,7 +76,9 @@ class WarehouseStockDashboard extends Component
                 'p.product_code',
                 'p.product_stock_alert',
                 'pw.quantity',
-            ]);
+            ])
+            // The query builder skips the model cast, so translate the JSON name here.
+            ->each(fn ($row) => $row->product_name = (new Product)->setRawAttributes(['product_name' => $row->product_name])->product_name);
     }
 
     /**

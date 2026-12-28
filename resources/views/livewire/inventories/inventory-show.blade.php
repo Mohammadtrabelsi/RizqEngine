@@ -2,24 +2,21 @@
 <div>
     <div class="container-fluid">
         @if (Livewire::isLivewireRequest() && session('success'))
-            <div class="px-5 py-3 mb-4 rounded-md bg-green-50 text-green-700">{{ session('success') }}</div>
+            <div class="mb-4 rounded-control bg-tone-success-soft px-5 py-3 text-tone-success">{{ session('success') }}</div>
         @endif
-        @error('inventory') <div class="px-5 py-3 mb-4 rounded-md bg-red-50 text-red-700">{{ $message }}</div> @enderror
+        @error('inventory') <div class="mb-4 rounded-control bg-tone-danger-soft px-5 py-3 text-tone-danger">{{ $message }}</div> @enderror
 
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 p-3">
-                <div>
-                    <div class="font-semibold">
-                        {{ $inventory->reference }}
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none bg-{{ $inventory->status->color() }}">{{ $inventory->status->label() }}</span>
-                    </div>
-                    <div class="small text-muted">
-                        {{ $inventory->date->format('Y-m-d') }}
-                        · {{ $inventory->warehouse?->name ?? __('inventories.all_stock') }}
-                        · {{ $inventory->category?->category_name ?? __('inventories.all_categories') }}
-                    </div>
-                    <div class="small">{{ __('inventories.summary', ['counted' => $counted, 'total' => $total, 'differences' => $differences]) }}</div>
-                    @if ($inventory->note)<div class="small text-muted">{{ $inventory->note }}</div>@endif
+        <div class="mb-4 grid gap-4 sm:grid-cols-3">
+            <x-kpi-card :label="__('inventories.counted')" :value="$counted.' / '.$total" />
+            <x-kpi-card :label="__('inventories.difference')" :value="$differences" />
+            <x-kpi-card :label="__('inventories.date')" :value="$inventory->date->format('Y-m-d')" />
+        </div>
+
+        <x-ui.card class="mb-4 [&_h2]:!m-0 [&_h2]:!text-base">
+            <x-slot:header>
+                <div class="flex items-center gap-2">
+                    <h2 class="font-mono text-ink">{{ $inventory->reference }}</h2>
+                    <x-ui.tone-badge :tone="$inventory->status->color()">{{ $inventory->status->label() }}</x-ui.tone-badge>
                 </div>
                 @if ($inventory->isDraft())
                     @can('validate_inventories')
@@ -29,45 +26,54 @@
                             </button>
                             <button type="button" class="btn btn-primary" wire:click="validateInventory" wire:loading.attr="disabled"
                                     wire:confirm="{{ __('inventories.confirm_validate') }}">
-                                {{ __('inventories.validate') }} <i class="bi bi-check"></i>
+                                <i class="bi bi-check-lg"></i> {{ __('inventories.validate') }}
                             </button>
                         </div>
                     @endcan
                 @endif
-            </div>
-        </div>
+            </x-slot:header>
 
-        <div class="card border-0 shadow-sm">
-            <div class="flex-auto p-2 block w-full overflow-x-auto">
-                <div class="row mb-3">
-                    <div class="col-12 col-lg-8 mb-2">
-                        <input type="search" class="form-control" wire:model.live.debounce.300ms="search" placeholder="{{ __('inventories.search_product') }}">
-                    </div>
-                    <div class="col-12 col-lg-4 mb-2">
-                        <select class="form-select" wire:model.live="filter">
-                            <option value="">{{ __('inventories.filter_all') }}</option>
-                            <option value="uncounted">{{ __('inventories.filter_uncounted') }}</option>
-                            <option value="differences">{{ __('inventories.filter_differences') }}</option>
-                        </select>
-                    </div>
-                </div>
-                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 align-middle">
-                    <thead>
+            <div class="text-sm font-semibold">
+                {{ $inventory->warehouse?->name ?? __('inventories.all_stock') }}
+                · {{ $inventory->category?->category_name ?? __('inventories.all_categories') }}
+            </div>
+            <div class="mt-1 text-sm text-muted">{{ __('inventories.summary', ['counted' => $counted, 'total' => $total, 'differences' => $differences]) }}</div>
+            @if ($inventory->note)<div class="mt-1 text-sm text-muted">{{ $inventory->note }}</div>@endif
+        </x-ui.card>
+
+        <x-ui.card :padding="false">
+            <x-slot:header>
+                <label class="relative !m-0 min-w-0 flex-1 basis-56">
+                    <span class="sr-only">{{ __('app.search') }}</span>
+                    <i class="bi bi-search absolute start-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+                    <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('inventories.search_product') }}"
+                           class="h-11 w-full rounded-control border border-line-2 bg-surface ps-9 pe-3 text-sm text-ink placeholder:text-muted">
+                </label>
+                <select class="form-select !w-full sm:!w-56" wire:model.live="filter" aria-label="{{ __('inventories.filter_all') }}">
+                    <option value="">{{ __('inventories.filter_all') }}</option>
+                    <option value="uncounted">{{ __('inventories.filter_uncounted') }}</option>
+                    <option value="differences">{{ __('inventories.filter_differences') }}</option>
+                </select>
+            </x-slot:header>
+
+            <div class="block w-full overflow-x-auto">
+                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
+                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
                         <tr>
-                            <th>{{ __('inventories.product') }}</th>
+                            <th class="text-start">{{ __('inventories.product') }}</th>
                             <th class="text-end">{{ __('inventories.expected') }}</th>
-                            <th style="width:12rem">{{ __('inventories.counted_quantity') }}</th>
+                            <th class="text-start w-48">{{ __('inventories.counted_quantity') }}</th>
                             <th class="text-end">{{ __('inventories.difference') }}</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="divide-y divide-line">
                         @forelse($lines as $line)
-                            <tr wire:key="line-{{ $line->id }}">
-                                <td>{{ $line->product->product_name }} <span class="small text-muted">{{ $line->product->product_code }}</span></td>
-                                <td class="text-end">{{ $line->expected_quantity }}</td>
-                                <td>
+                            <tr class="hover:bg-surface-2" wire:key="line-{{ $line->id }}">
+                                <td class="font-medium">{{ $line->product->product_name }} <span class="font-mono text-xs text-muted">{{ $line->product->product_code }}</span></td>
+                                <td class="text-end font-mono">{{ $line->expected_quantity }}</td>
+                                <td class="font-mono">
                                     @if ($inventory->isDraft() && auth()->user()->can('create_inventories'))
-                                        <input type="number" min="0" step="1" inputmode="numeric" class="form-control" value="{{ $line->counted_quantity }}"
+                                        <input type="number" min="0" step="1" inputmode="numeric" class="form-control font-mono" value="{{ $line->counted_quantity }}"
                                                aria-label="{{ __('inventories.counted_quantity') }} — {{ $line->product->product_name }}"
                                                wire:change="count({{ $line->id }}, $event.target.value)">
                                         @error('line.'.$line->id) <span class="d-block mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
@@ -75,17 +81,22 @@
                                         {{ $line->counted_quantity ?? '—' }}
                                     @endif
                                 </td>
-                                <td @class(['text-end', 'text-danger' => $line->difference() < 0, 'text-success' => $line->difference() > 0])>
+                                <td @class(['text-end font-mono font-semibold', 'text-tone-danger' => $line->difference() < 0, 'text-tone-success' => $line->difference() > 0])>
                                     {{ $line->difference() === null ? '—' : ($line->difference() > 0 ? '+' : '').$line->difference() }}
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="4" class="text-center text-muted">{{ __('inventories.no_lines') }}</td></tr>
+                            <tr>
+                                <td colspan="4" class="!py-12 text-center text-muted">
+                                    <i class="bi bi-clipboard-data block text-3xl mb-2" aria-hidden="true"></i>
+                                    {{ __('inventories.no_lines') }}
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-ui.card>
 
         <div class="d-flex justify-content-center mt-3">{{ $lines->links('pagination::bootstrap-5') }}</div>
     </div>

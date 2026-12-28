@@ -1,94 +1,93 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
     <div class="container-fluid">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-            <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
+        <x-ui.card class="mb-4" :padding="false">
+            <x-slot:header>
+                <label class="relative !m-0 min-w-0 flex-1 basis-56">
+                    <span class="sr-only">{{ __('app.search') }}</span>
+                    <i class="bi bi-search absolute start-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+                    <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('app.search') }}"
+                           class="h-11 w-full rounded-control border border-line-2 bg-surface ps-9 pe-3 text-sm text-ink placeholder:text-muted">
+                </label>
                 @can('create_warehouses')
                     <a href="{{ route('warehouses.create') }}" class="btn btn-primary">
-                        {{ __('warehouses.add_warehouse') }} <i class="bi bi-plus"></i>
+                        <i class="bi bi-plus-lg"></i> {{ __('warehouses.add_warehouse') }}
                     </a>
                 @endcan
-            </div>
-        </div>
+            </x-slot:header>
 
-        {{-- Filters container --}}
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
-            </div>
-            <div class="flex-auto p-2">
-                <div class="row align-items-end">
-                    <div class="col-12 mb-3">
-                        <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
-                        <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
-                    </div>
-                    <div class="col-12 col-lg-4 mb-3">
-                        <label class="form-label small text-muted mb-1">{{ __('warehouses.status') }}</label>
-                        <select wire:model.live="status" class="form-select">
-                            <option value="">{{ __('app.all') }}</option>
-                            <option value="active">{{ __('warehouses.active') }}</option>
-                            <option value="inactive">{{ __('warehouses.inactive') }}</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-lg-4 mb-3">
-                        <label class="form-label small text-muted mb-1">{{ __('warehouses.city') }}</label>
-                        <select wire:model.live="city" class="form-select">
-                            <option value="">{{ __('app.all') }}</option>
-                            @foreach($cities as $cityOption)
-                                <option value="{{ $cityOption }}">{{ $cityOption }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-12 col-lg-4 mb-3">
-                        <button type="button" wire:click="resetFilters" class="btn btn-secondary w-100">
-                            <i class="bi bi-x-circle"></i> {{ __('app.reset') }}
-                        </button>
-                    </div>
+            <div class="card-filters grid items-end gap-3 px-5 py-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                    <label class="form-label" for="filter-status">{{ __('warehouses.status') }}</label>
+                    <select id="filter-status" wire:model.live="status" class="form-select">
+                        <option value="">{{ __('app.all') }}</option>
+                        <option value="active">{{ __('warehouses.active') }}</option>
+                        <option value="inactive">{{ __('warehouses.inactive') }}</option>
+                    </select>
                 </div>
+                <div>
+                    <label class="form-label" for="filter-city">{{ __('warehouses.city') }}</label>
+                    <select id="filter-city" wire:model.live="city" class="form-select">
+                        <option value="">{{ __('app.all') }}</option>
+                        @foreach($cities as $cityOption)
+                            <option value="{{ $cityOption }}">{{ $cityOption }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div><button type="button" wire:click="resetFilters" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> {{ __('app.reset') }}
+                </button></div>
             </div>
-        </div>
+        </x-ui.card>
 
-        <div class="d-flex justify-content-center mb-3">{{ $warehouses->links('pagination::bootstrap-5') }}</div>
-
-        <div class="row">
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             @forelse($warehouses as $warehouse)
-                <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="warehouse-{{ $warehouse->id }}">
-                    <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">{{ $warehouse->name }}</h5>
-                            @if($warehouse->is_default)
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-primary">{{ __('warehouses.default') }}</span>
-                            @endif
+                <x-ui.card class="flex h-full flex-col [&>div]:flex-1 [&_h2]:!m-0 [&_h2]:!text-base" wire:key="warehouse-{{ $warehouse->id }}">
+                    <x-slot:header>
+                        <h2 class="truncate text-ink">{{ $warehouse->name }}</h2>
+                        @if($warehouse->is_default)
+                            <x-ui.tone-badge tone="brand">{{ __('warehouses.default') }}</x-ui.tone-badge>
+                        @endif
+                    </x-slot:header>
+
+                    <dl class="m-0 flex flex-col gap-3 text-sm">
+                        <div class="flex justify-between gap-3">
+                            <dt class="font-normal text-muted">{{ __('warehouses.code') }}</dt>
+                            <dd class="m-0 font-mono font-semibold">{{ $warehouse->code }}</dd>
                         </div>
-                        <div class="flex-auto p-2">
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('warehouses.code') }}</span><span>{{ $warehouse->code }}</span></li>
-                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('warehouses.city') }}</span><span>{{ $warehouse->city ?: '—' }}</span></li>
-                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('warehouses.locations') }}</span><span>{{ $warehouse->locations_count }}</span></li>
-                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('warehouses.status') }}</span>
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $warehouse->is_active ? 'success' : 'secondary' }}">{{ $warehouse->is_active ? __('warehouses.active') : __('warehouses.inactive') }}</span>
-                                </li>
-                            </ul>
+                        <div class="flex justify-between gap-3">
+                            <dt class="font-normal text-muted">{{ __('warehouses.city') }}</dt>
+                            <dd class="m-0 font-semibold">{{ $warehouse->city ?: '—' }}</dd>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                            <div class="flex w-full gap-2">
-                                @can('edit_warehouses')
-                                    <a href="{{ route('warehouses.edit', $warehouse) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
-                                @endcan
-                                @can('delete_warehouses')
-                                    <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $warehouse->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
-                                @endcan
-                            </div>
+                        <div class="flex justify-between gap-3">
+                            <dt class="font-normal text-muted">{{ __('warehouses.locations') }}</dt>
+                            <dd class="m-0 font-mono font-semibold">{{ $warehouse->locations_count }}</dd>
                         </div>
-                    </div>
-                </div>
+                        <div class="flex justify-between gap-3">
+                            <dt class="font-normal text-muted">{{ __('warehouses.status') }}</dt>
+                            <dd class="m-0"><x-ui.tone-badge :tone="$warehouse->is_active ? 'success' : 'neutral'">{{ $warehouse->is_active ? __('warehouses.active') : __('warehouses.inactive') }}</x-ui.tone-badge></dd>
+                        </div>
+                    </dl>
+
+                    <x-slot:footer>
+                        @can('edit_warehouses')
+                            <a href="{{ route('warehouses.edit', $warehouse) }}" class="btn btn-outline btn-sm flex-1" aria-label="{{ __('warehouses.edit_warehouse') }}"><i class="bi bi-pencil"></i></a>
+                        @endcan
+                        @can('delete_warehouses')
+                            <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $warehouse->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                        @endcan
+                    </x-slot:footer>
+                </x-ui.card>
             @empty
-                <div class="col-12">
-                    <div class="card"><div class="flex-auto p-2 text-center text-muted">{{ __('warehouses.no_warehouses_found') }}</div></div>
-                </div>
+                <x-ui.card class="col-span-full">
+                    <div class="py-6 text-center text-muted">
+                        <i class="bi bi-building block text-3xl mb-2" aria-hidden="true"></i>
+                        {{ __('warehouses.no_warehouses_found') }}
+                    </div>
+                </x-ui.card>
             @endforelse
         </div>
 
-        <div class="d-flex justify-content-center">{{ $warehouses->links('pagination::bootstrap-5') }}</div>
+        <div class="d-flex justify-content-center mt-3">{{ $warehouses->links('pagination::bootstrap-5') }}</div>
     </div>
 </div>
