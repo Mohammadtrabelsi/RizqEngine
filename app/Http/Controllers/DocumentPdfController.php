@@ -35,13 +35,19 @@ class DocumentPdfController extends Controller
         ], 'sale-'.$sale->reference);
     }
 
+    /**
+     * Full A4 invoice behind the "POS" button of the sales list.
+     */
     public function posReceipt(int $id): Response
     {
         abort_if(Gate::denies('show_sales'), 403);
 
-        $sale = Sale::with('saleDetails')->findOrFail($id);
+        $sale = Sale::with(['saleDetails', 'withholdingTaxes'])->findOrFail($id);
 
-        return $this->pdf->stream('sale.print-pos', ['sale' => $sale], 'sale-'.$sale->reference, 'a7');
+        return $this->pdf->stream('sale.print-pos', [
+            'sale' => $sale,
+            'customer' => Customer::find($sale->customer_id),
+        ], 'sale-'.$sale->reference, 'a4');
     }
 
     public function saleReturn(int $id): Response
