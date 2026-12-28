@@ -1,6 +1,6 @@
 <div>
     <div class="card border-0 shadow-sm mt-3">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-grid text-primary"></i> {{ __('general.products') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -28,7 +28,7 @@
                                 </div>
                                 <!-- Stock Status Overlay -->
                                 @if($product->product_quantity <= $product->product_stock_alert)
-                                    <div class="pos-card-badge position-absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">
+                                    <div class="pos-card-badge position-absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-danger-soft text-tone-danger">
                                         <i class="bi bi-exclamation-triangle"></i> Low Stock
                                     </div>
                                 @endif
@@ -37,9 +37,9 @@
                                 <div class="mb-2">
                                     <h6 class="card-title mb-1 text-truncate" title="{{ $product->product_name }}">{{ $product->product_name }}</h6>
                                     <div class="d-flex gap-1 flex-wrap">
-                                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-primary">{{ $product->product_code }}</span>
+                                        <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-brand-soft text-brand-text">{{ $product->product_code }}</span>
                                         @if($product->category)
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">{{ substr($product->category->category_name, 0, 10) }}</span>
+                                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ substr($product->category->category_name, 0, 10) }}</span>
                                         @endif
                                     </div>
                                 </div>

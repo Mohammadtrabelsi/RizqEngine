@@ -9,7 +9,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -50,9 +50,9 @@
         @forelse($expenses as $expense)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="expense-{{ $expense->id }}">
                 <div class="card h-100">
-                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                    <div class="px-4 py-3 bg-canvas border-b border-hairline font-semibold text-ink rounded-t-xl d-flex justify-content-between align-items-center">
                         <span class="fw-bold">{{ $expense->reference }}</span>
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">{{ optional($expense->category)->category_name }}</span>
+                        <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ optional($expense->category)->category_name }}</span>
                     </div>
                     <div class="flex-auto p-2">
                         <ul class="list-group list-group-flush mb-0">
@@ -63,7 +63,7 @@
                             @endif
                         </ul>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline">
                         <div class="d-flex flex-wrap justify-content-center gap-2">
                             @can('edit_expenses')
                                 <a href="{{ route('expenses.edit', $expense->id) }}" class="btn btn-sm btn-secondary">

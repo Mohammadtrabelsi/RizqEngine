@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-12 mb-3">
                 <a href="{{ route('monthly-budgets.create') }}" class="btn btn-primary">
@@ -11,7 +11,7 @@
 
         {{-- Filters container --}}
         <div class="card border-0 shadow-sm mb-4">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+            <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                 <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
             </div>
             <div class="flex-auto p-2">
@@ -48,10 +48,10 @@
             @forelse($budgets as $budget)
                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="budget-{{ $budget->id }}">
                     <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                             <h5 class="mb-0">{{ $budget->label() }}</h5>
                             @php($remaining = $budget->remainingBalance())
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $remaining < 0 ? 'bg-danger' : 'bg-success' }}">
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $remaining < 0 ? 'bg-tone-danger-soft text-tone-danger' : 'bg-tone-success-soft text-tone-success' }}">
                                 {{ number_format($remaining, 2) }}
                             </span>
                         </div>
@@ -63,7 +63,7 @@
                                 <li class="list-group-item d-flex justify-content-between px-0 fw-semibold"><span>{{ __('finance.remaining_balance') }}</span><span class="{{ $remaining < 0 ? 'text-danger' : 'text-success' }}">{{ number_format($remaining, 2) }}</span></li>
                             </ul>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                        <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                             <div class="flex w-full gap-2">
                                 <a href="{{ route('monthly-budgets.show', $budget) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
                                 <a href="{{ route('monthly-budgets.edit', $budget) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>

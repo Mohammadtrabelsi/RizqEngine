@@ -1,28 +1,28 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         {{-- Balance summary --}}
         <div class="row mb-4">
             <div class="col-md-3 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100"><div class="flex-auto p-2">
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100"><div class="flex-auto p-2">
                     <div class="text-muted small">{{ __('finance.starting_budget') }}</div>
                     <div class="h4 mb-0">{{ number_format($budget->starting_budget, 2) }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100"><div class="flex-auto p-2">
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100"><div class="flex-auto p-2">
                     <div class="text-muted small">{{ __('finance.total_fixed') }}</div>
                     <div class="h4 mb-0">{{ number_format($totalFixed, 2) }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100"><div class="flex-auto p-2">
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100"><div class="flex-auto p-2">
                     <div class="text-muted small">{{ __('finance.total_outings') }}</div>
                     <div class="h4 mb-0">{{ number_format($totalOutings, 2) }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100 {{ $remaining < 0 ? 'border-danger' : '' }}"><div class="flex-auto p-2">
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100 {{ $remaining < 0 ? 'border-danger' : '' }}"><div class="flex-auto p-2">
                     <div class="text-muted small">{{ __('finance.remaining_balance') }}</div>
                     <div class="h4 mb-0 {{ $remaining < 0 ? 'text-danger' : 'text-success' }}">{{ number_format($remaining, 2) }}</div>
                 </div></div>
@@ -32,8 +32,8 @@
         <div class="row">
             {{-- Fixed payments --}}
             <div class="col-lg-6 mb-4">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-transparent fw-semibold">{{ __('finance.fixed_payments') }}</div>
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card bg-transparent fw-semibold">{{ __('finance.fixed_payments') }}</div>
                     <div class="flex-auto p-2">
                         <div class="block w-full overflow-x-auto mb-3">
                             <x-ui.view-toggle />
@@ -52,7 +52,7 @@
                                                     <a href="{{ \Illuminate\Support\Facades\Storage::url($payment->invoice_path) }}" target="_blank" title="{{ __('finance.invoice') }}"><i class="bi bi-paperclip"></i></a>
                                                 @endif
                                             </div>
-                                            <div class="dl-td" data-label="{{ __('finance.category') }}" role="cell"><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-light text-dark">{{ __('finance.cat_'.$payment->category) }}</span></div>
+                                            <div class="dl-td" data-label="{{ __('finance.category') }}" role="cell"><span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ __('finance.cat_'.$payment->category) }}</span></div>
                                             <div class="dl-td text-end" data-label="{{ __('finance.amount') }}" role="cell">{{ number_format($payment->amount, 2) }}</div>
                                             <div class="dl-td text-end" role="cell"><button class="btn btn-sm btn-outline-danger" wire:click="deleteFixedPayment({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button></div>
                                         </div>
@@ -98,8 +98,8 @@
 
             {{-- Outings in the month --}}
             <div class="col-lg-6 mb-4">
-                <div class="relative flex flex-col min-w-0 break-words border border-slate-200 rounded-xl shadow-sm text-slate-900 border-0 shadow-sm h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-transparent d-flex justify-content-between align-items-center">
+                <div class="relative flex flex-col min-w-0 break-words border border-hairline rounded-xl shadow-sm text-ink border-0 shadow-sm h-100">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card bg-transparent d-flex justify-content-between align-items-center">
                         <span class="fw-semibold">{{ __('finance.outings') }}</span>
                         <a href="{{ route('outings.create') }}" class="btn btn-sm btn-outline">{{ __('finance.add_outing') }} <i class="bi bi-plus"></i></a>
                     </div>

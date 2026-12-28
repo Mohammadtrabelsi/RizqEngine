@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
+<div class="px-5 pb-12 pt-5 lg:px-8">
     <div class="flex flex-wrap items-center gap-2 mb-4">
         <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
             @can('create_customers')
@@ -16,7 +16,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -66,7 +66,7 @@
         @forelse($customers as $customer)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="customer-{{ $customer->id }}">
                 <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0">{{ $customer->customer_name }}</h5>
                     </div>
                     <div class="position-relative overflow-hidden media-thumb">
@@ -97,7 +97,7 @@
                             </div>
                         @endcan
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                         <div class="flex w-full gap-2">
                             @can('edit_customers')
                                 <a href="{{ route('customers.edit', $customer->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>

@@ -3,88 +3,49 @@
 @section('title', __('quotations.quotation_details'))
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="card">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex flex-wrap align-items-center">
-                        <div>
-                            Reference: <strong>{{ $quotation->reference }}</strong>
-                        </div>
-                        <a target="_blank" class="btn btn-sm btn-secondary mfs-auto mfe-1 d-print-none" href="{{ route('quotations.pdf', $quotation->id) }}">
-                            <i class="bi bi-printer"></i> {{ __('quotations.print') }}
-                        </a>
-                        <a target="_blank" class="btn btn-sm btn-info mfe-1 d-print-none" href="{{ route('quotations.pdf', $quotation->id) }}">
-                            <i class="bi bi-save"></i> {{ __('quotations.save') }}
-                        </a>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row mb-4">
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('quotations.company_info') }}</h5>
-                                <div><strong>{{ settings()->company_name }}</strong></div>
-                                <div>{{ settings()->company_address }}</div>
-                                <div>{{ __('quotations.email') }}: {{ settings()->company_email }}</div>
-                                <div>{{ __('quotations.phone') }}: {{ settings()->company_phone }}</div>
+    <x-report.page class="grid-cols-1">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <h2 class="m-0 me-2 font-mono !text-xl font-semibold">{{ $quotation->reference }}</h2>
+                <x-state-badge :state="$quotation->status" />
                             </div>
-
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('quotations.customer_info') }}</h5>
-                                <div><strong>{{ $customer->customer_name }}</strong></div>
-                                <div>{{ $customer->address }}</div>
-                                <div>{{ __('quotations.email') }}: {{ $customer->customer_email }}</div>
-                                <div>{{ __('quotations.phone') }}: {{ $customer->customer_phone }}</div>
-                            </div>
-
-                            <div class="col-sm-4 mb-3 mb-md-0">
-                                <h5 class="mb-2 border-bottom pb-2">{{ __('quotations.invoice_info') }}</h5>
-                                <div>{{ __('quotations.invoice') }}: <strong>INV/{{ $quotation->reference }}</strong></div>
-                                <div>{{ __('quotations.date') }}: {{ \Carbon\Carbon::parse($quotation->date)->format('d M, Y') }}</div>
-                                <div>
-                                    {{ __('quotations.status') }}: <strong>{{ $quotation->status }}</strong>
-                                </div>
-                                <div>
-                                    {{ __('quotations.payment_status') }}: <strong>{{ $quotation->payment_status }}</strong>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="row">
-                            @foreach($quotation->quotationDetails as $item)
-                                <div class="col-xl-4 col-lg-6 mb-4">
-                                    <div class="card border h-100">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                                            {{ $item->product_name }}
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span>
-                                        </div>
-                                        <div class="flex-auto p-2">
-                                            <ul class="list-group list-group-flush mb-0">
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.net_unit_price') }}</span><span>{{ format_currency($item->unit_price) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.quantity') }}</span><span>{{ $item->quantity }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.discount') }}</span><span>{{ format_currency($item->product_discount_amount) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.tax') }}</span><span>{{ format_currency($item->product_tax_amount) }}</span></li>
-                                                <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.sub_total') }}</span><span class="fw-bold">{{ format_currency($item->sub_total) }}</span></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4 col-sm-5 ml-md-auto">
-                                <ul class="list-group">
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('quotations.discount') }} ({{ $quotation->discount_percentage }}%)</strong><span>{{ format_currency($quotation->discount_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('quotations.tax') }} ({{ $quotation->tax_percentage }}%)</strong><span>{{ format_currency($quotation->tax_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('quotations.shipping') }}</strong><span>{{ format_currency($quotation->shipping_amount) }}</span></li>
-                                    <li class="list-group-item d-flex justify-content-between"><strong>{{ __('quotations.grand_total') }}</strong><strong>{{ format_currency($quotation->total_amount) }}</strong></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-wrap items-center gap-2 print:hidden">
+                <a target="_blank" class="btn btn-secondary" href="{{ route('quotations.pdf', $quotation->id) }}">
+                    <i class="bi bi-printer"></i> {{ __('quotations.print') }}
+                </a>
+                <a target="_blank" class="btn btn-primary" href="{{ route('quotations.pdf', $quotation->id) }}">
+                    <i class="bi bi-save"></i> {{ __('quotations.save') }}
+                </a>
             </div>
         </div>
-    </div>
+        <div class="grid gap-4 md:grid-cols-3">
+            <x-doc.party :title="__('sales.company_info')" :name="settings()->company_name" :address="settings()->company_address" :email="settings()->company_email" :phone="settings()->company_phone" />
+            <x-doc.party :title="__('quotations.customer_info')" :name="$customer->customer_name" :address="$customer->address" :email="$customer->customer_email" :phone="$customer->customer_phone" />
+            <x-report.panel :title="__('quotations.invoice_info')">
+                <dl class="m-0 space-y-1 px-5 py-4 text-sm">
+                    <x-doc.row :label="__('quotations.invoice')"><span class="font-mono font-semibold">{{ 'INV/'.$quotation->reference }}</span></x-doc.row>
+                    <x-doc.row :label="__('common.date')">{{ \Carbon\Carbon::parse($quotation->date)->format('d M, Y') }}</x-doc.row>
+                    <x-doc.row :label="__('quotations.status')">{{ $quotation->status }}</x-doc.row>
+                </dl>
+            </x-report.panel>
+        </div>
+        <x-doc.items :items="$quotation->quotationDetails" />
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div>
+                @if($quotation->note)
+                    <x-report.panel :title="__('sales.note')">
+                        <p class="m-0 whitespace-pre-line px-5 py-4 text-sm text-body">{{ $quotation->note }}</p>
+                    </x-report.panel>
+                @endif
+            </div>
+            <x-report.panel>
+                <dl class="m-0 divide-y divide-hairline text-sm">
+                    <x-doc.row class="px-5 py-3" :label="__('sales.discount').' ('.$quotation->discount_percentage.'%)'"><span class="font-mono">{{ format_currency($quotation->discount_amount) }}</span></x-doc.row>
+                    <x-doc.row class="px-5 py-3" :label="__('sales.tax').' ('.$quotation->tax_percentage.'%)'"><span class="font-mono">{{ format_currency($quotation->tax_amount) }}</span></x-doc.row>
+                    <x-doc.row class="px-5 py-3" :label="__('quotations.shipping')"><span class="font-mono">{{ format_currency($quotation->shipping_amount) }}</span></x-doc.row>
+                    <x-doc.row class="items-center bg-canvas px-5 py-4" :label="__('quotations.grand_total')"><span class="font-mono text-xl font-semibold">{{ format_currency($quotation->total_amount) }}</span></x-doc.row>
+                </dl>
+            </x-report.panel>
+        </div>
+    </x-report.page>
 @endsection
-

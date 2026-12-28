@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <a href="{{ route('old-payments.index') }}" class="btn btn-secondary">
                 <i class="bi bi-arrow-left rtl:rotate-180"></i> {{ __('old_payments.back') }}

@@ -50,4 +50,5 @@ return [
     'total' => 'الإجمالي',
     'update_payment' => 'تحديث الدفعة',
     'update_purchase' => 'تحديث عملية الشراء',
+    'shipping' => 'الشحن',
 ];

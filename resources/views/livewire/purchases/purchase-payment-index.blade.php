@@ -10,7 +10,7 @@
         @forelse($payments as $payment)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="pp-{{ $payment->id }}">
                 <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0">{{ $payment->reference }}</h5>
                     </div>
                     <div class="flex-auto p-2">
@@ -20,7 +20,7 @@
                             <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('purchase.method') }}</span><span>{{ $payment->payment_method }}</span></li>
                         </ul>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                         <div class="flex w-full gap-2">
                             @can('access_purchase_payments')
                                 <a href="{{ route('purchase-payments.edit', [$purchaseId, $payment->id]) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>

@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="flex flex-wrap items-center gap-2 mb-4">
             <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
                 <a href="{{ route('outings.create') }}" class="btn btn-primary">{{ __('finance.add_outing') }} <i class="bi bi-plus"></i></a>
@@ -9,7 +9,7 @@
 
         {{-- Filters container --}}
         <div class="card border-0 shadow-sm mb-4">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+            <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                 <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
             </div>
             <div class="flex-auto p-2">
@@ -41,7 +41,7 @@
             @forelse($outings as $outing)
                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="outing-{{ $outing->id }}">
                     <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                             <span class="fw-bold">{{ $outing->reference }}</span>
                             <span class="text-muted small">{{ $outing->date->format('d/m/Y') }}</span>
                         </div>
@@ -52,7 +52,7 @@
                                 <li class="list-group-item d-flex justify-content-between px-0 fw-semibold"><span>{{ __('finance.total') }}</span><span>{{ number_format($outing->total(), 2) }}</span></li>
                             </ul>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                        <div class="px-4 py-3 bg-canvas border-t border-hairline">
                             <div class="d-flex flex-wrap justify-content-center gap-2">
                                 @if($outing->hasVoucher())
                                     <a href="{{ \Illuminate\Support\Facades\Storage::url($outing->voucher_path) }}" target="_blank" class="btn btn-sm btn-secondary" title="{{ __('finance.voucher') }}">

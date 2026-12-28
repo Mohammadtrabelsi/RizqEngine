@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
+<div class="px-5 pb-12 pt-5 lg:px-8">
     {{-- Page-level actions --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h5 class="mb-0">{{ __('customer.price_list') }} — {{ $customer->customer_name }}</h5>

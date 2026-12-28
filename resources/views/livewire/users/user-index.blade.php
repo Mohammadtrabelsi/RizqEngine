@@ -9,7 +9,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -50,7 +50,7 @@
         @forelse($users as $user)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="user-{{ $user->id }}">
                 <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0">{{ $user->name }}</h5>
                     </div>
                     <div class="flex-auto p-2 text-center">
@@ -61,13 +61,13 @@
                         </div>
                         <div class="mb-3">
                             @if($user->is_active == 1)
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ __('users.active') }}</span>
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">{{ __('users.active') }}</span>
                             @else
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-amber-100 text-amber-700">{{ __('users.deactivated') }}</span>
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-warning-soft text-tone-warning">{{ __('users.deactivated') }}</span>
                             @endif
                         </div>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                         <div class="flex w-full gap-2">
                             <a href="{{ route('users.edit', $user->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
                             <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $user->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>

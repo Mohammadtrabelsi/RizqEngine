@@ -11,7 +11,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -59,7 +59,7 @@
         @forelse($stockExits as $stockExit)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="stock-exit-{{ $stockExit->id }}">
                 <div class="card h-100">
-                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 rounded-t-xl d-flex justify-content-between align-items-center">
+                    <div class="px-4 py-3 bg-canvas border-b border-hairline rounded-t-xl d-flex justify-content-between align-items-center">
                         <span class="fw-bold">{{ $stockExit->reference }}</span>
                         @include('stockexit.partials.status', ['data' => $stockExit])
                     </div>
@@ -68,10 +68,10 @@
                             <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('stockexit.date') }}</span><span>{{ \Illuminate\Support\Carbon::parse($stockExit->date)->format('d M, Y') }}</span></li>
                             <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('stockexit.reason') }}</span><span>{{ $stockExit->reason ?: '—' }}</span></li>
                             <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('stockexit.responsible') }}</span><span>{{ $stockExit->responsible ?: '—' }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('stockexit.products') }}</span><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-info">{{ $stockExit->details_count }}</span></li>
+                            <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('stockexit.products') }}</span><span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-info-soft text-tone-info">{{ $stockExit->details_count }}</span></li>
                         </ul>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline">
                         <div class="d-flex flex-wrap justify-content-center gap-2">
                             @can('show_stock_exits')
                                 <a href="{{ route('stock-exits.show', $stockExit->id) }}" class="btn btn-sm btn-secondary">

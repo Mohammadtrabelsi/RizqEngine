@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         @if (Livewire::isLivewireRequest() && session('success'))
             <div class="mb-4 rounded-control bg-tone-success-soft px-5 py-3 text-tone-success">{{ session('success') }}</div>
         @endif

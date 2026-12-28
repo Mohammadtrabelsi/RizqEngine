@@ -1,6 +1,6 @@
 {{-- Shared full-page Livewire view for CSV imports (products, customers, suppliers). --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row align-items-center mb-3">
             <div class="col">
                 <h4 class="mb-0">{{ $this->title() }}</h4>
@@ -67,8 +67,8 @@
                 <div class="flex-auto p-2">
                     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                         <div>
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('import.valid_rows') }}: {{ $this->validCount }}</span>
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">{{ __('import.invalid_rows') }}: {{ $this->invalidCount }}</span>
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">{{ __('import.valid_rows') }}: {{ $this->validCount }}</span>
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-danger-soft text-tone-danger">{{ __('import.invalid_rows') }}: {{ $this->invalidCount }}</span>
                         </div>
                         @if ($this->validCount > 0)
                             <button type="button" class="btn btn-success" wire:click="import" wire:loading.attr="disabled" wire:target="import"

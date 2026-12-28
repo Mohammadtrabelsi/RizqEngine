@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
+<div class="px-5 pb-12 pt-5 lg:px-8">
     {{-- Page-level actions --}}
     <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
         <a href="{{ route('customers.index') }}" class="btn btn-sm btn-outline-secondary">
@@ -33,19 +33,19 @@
     {{-- Short profile --}}
     <div class="card mb-3">
         <div class="flex flex-wrap items-center gap-4 p-3">
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xl font-bold text-slate-700">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xl font-bold text-ink">
                 {{ mb_strtoupper(mb_substr($customer->customer_name, 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1 basis-48">
                 <div class="fw-bold fs-5">{{ $customer->customer_name }}</div>
-                <div class="text-slate-500 text-sm">
+                <div class="text-body text-sm">
                     {{ __('customer.'.($customer->client_type ?: 'physical_person')) }}
                     @if ($customer->city) · {{ $customer->city }} @endif
                     @if ($profile['first_order']) · {{ __('customer.customer_since', ['date' => $profile['first_order']]) }} @endif
                 </div>
                 <div class="mt-1">
                     @if ($sales->isEmpty())
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-slate-200 text-slate-700">{{ __('customer.no_orders') }}</span>
+                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-surface-2 text-ink">{{ __('customer.no_orders') }}</span>
                     @elseif ($profile['unpaid_orders'] === 0)
                         <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
                     @else
@@ -54,10 +54,10 @@
                 </div>
             </div>
             <dl class="mb-0 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4">
-                <div><dt class="text-slate-500 text-sm">{{ __('customer.paid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['paid_orders'] }} / {{ $sales->count() }}</dd></div>
-                <div><dt class="text-slate-500 text-sm">{{ __('customer.unpaid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['unpaid_orders'] }}</dd></div>
-                <div><dt class="text-slate-500 text-sm">{{ __('customer.last_order') }}</dt><dd class="mb-0 fw-bold">{{ $profile['last_order'] ?? '—' }}</dd></div>
-                <div><dt class="text-slate-500 text-sm">{{ __('customer.top_product') }}</dt><dd class="mb-0 fw-bold">{{ $profile['top_product'] ?? '—' }}</dd></div>
+                <div><dt class="text-body text-sm">{{ __('customer.paid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['paid_orders'] }} / {{ $sales->count() }}</dd></div>
+                <div><dt class="text-body text-sm">{{ __('customer.unpaid_orders') }}</dt><dd class="mb-0 fw-bold">{{ $profile['unpaid_orders'] }}</dd></div>
+                <div><dt class="text-body text-sm">{{ __('customer.last_order') }}</dt><dd class="mb-0 fw-bold">{{ $profile['last_order'] ?? '—' }}</dd></div>
+                <div><dt class="text-body text-sm">{{ __('customer.top_product') }}</dt><dd class="mb-0 fw-bold">{{ $profile['top_product'] ?? '—' }}</dd></div>
             </dl>
         </div>
     </div>
@@ -94,19 +94,19 @@
         <div class="col-lg-8">
             {{-- Account summary --}}
             <div class="card mb-3">
-                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.account_summary') }}</div>
+                <div class="px-3 py-2 bg-canvas border-bottom fw-bold">{{ __('customer.account_summary') }}</div>
                 <div class="flex-auto p-3">
                     <div class="row text-center g-3">
                         <div class="col-4">
-                            <div class="text-slate-500 text-sm">{{ __('customer.total_ordered') }}</div>
+                            <div class="text-body text-sm">{{ __('customer.total_ordered') }}</div>
                             <div class="fw-bold fs-5">{{ format_currency($totals['total']) }}</div>
                         </div>
                         <div class="col-4">
-                            <div class="text-slate-500 text-sm">{{ __('customer.total_paid') }}</div>
+                            <div class="text-body text-sm">{{ __('customer.total_paid') }}</div>
                             <div class="fw-bold fs-5 text-emerald-600">{{ format_currency($totals['paid']) }}</div>
                         </div>
                         <div class="col-4">
-                            <div class="text-slate-500 text-sm">{{ __('customer.total_due') }}</div>
+                            <div class="text-body text-sm">{{ __('customer.total_due') }}</div>
                             <div class="fw-bold fs-5 {{ $totals['due'] > 0 ? 'text-red-600' : '' }}">{{ format_currency($totals['due']) }}</div>
                         </div>
                     </div>
@@ -115,7 +115,7 @@
 
             {{-- Credit details --}}
             <div class="card mb-3">
-                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.credit_details') }}</div>
+                <div class="px-3 py-2 bg-canvas border-bottom fw-bold">{{ __('customer.credit_details') }}</div>
                 <div class="flex-auto p-2">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('customer.credit_allowed') }}</span>
@@ -123,7 +123,7 @@
                                 @if ($credit['allowed'])
                                     <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.allowed') }}</span>
                                 @else
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-slate-200 text-slate-700">{{ __('customer.not_allowed') }}</span>
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-surface-2 text-ink">{{ __('customer.not_allowed') }}</span>
                                 @endif
                             </span>
                         </li>
@@ -143,7 +143,7 @@
 
             {{-- Orders --}}
             <div class="card mb-3">
-                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.orders') }} <span class="text-slate-500">({{ $sales->count() }})</span></div>
+                <div class="px-3 py-2 bg-canvas border-bottom fw-bold">{{ __('customer.orders') }} <span class="text-body">({{ $sales->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
                         <x-ui.view-toggle />
@@ -166,7 +166,7 @@
                                         <div class="dl-td" data-label="{{ __('sales.reference') }}" role="cell">
                                             <span class="fw-semibold">{{ $sale->reference }}</span>
                                             @if ($sale->saleDetails->isNotEmpty())
-                                                <details class="text-sm text-slate-500">
+                                                <details class="text-sm text-body">
                                                     <summary>{{ __('customer.items') }} ({{ $sale->saleDetails->count() }})</summary>
                                                     <ul class="mb-0 ps-3">
                                                         @foreach ($sale->saleDetails as $line)
@@ -207,7 +207,7 @@
 
             {{-- Products bought --}}
             <div class="card mb-3">
-                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.products_bought') }} <span class="text-slate-500">({{ $products->count() }})</span></div>
+                <div class="px-3 py-2 bg-canvas border-bottom fw-bold">{{ __('customer.products_bought') }} <span class="text-body">({{ $products->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
                         <x-ui.view-toggle />
@@ -223,7 +223,7 @@
                             <div class="dl-body" role="rowgroup">
                                 @forelse ($products as $product)
                                     <div class="dl-row" wire:key="cust-product-{{ $loop->index }}" role="row">
-                                        <div class="dl-td" data-label="{{ __('customer.product') }}" role="cell"><span class="fw-semibold">{{ $product['name'] }}</span> <span class="text-slate-500 text-sm">{{ $product['code'] }}</span></div>
+                                        <div class="dl-td" data-label="{{ __('customer.product') }}" role="cell"><span class="fw-semibold">{{ $product['name'] }}</span> <span class="text-body text-sm">{{ $product['code'] }}</span></div>
                                         <div class="dl-td text-end" data-label="{{ __('customer.quantity') }}" role="cell">{{ $product['quantity'] }}</div>
                                         <div class="dl-td text-end" data-label="{{ __('sales.total') }}" role="cell">{{ format_currency($product['amount']) }}</div>
                                         <div class="dl-td" data-label="{{ __('customer.last_bought') }}" role="cell">{{ $product['last_date'] }}</div>
@@ -239,7 +239,7 @@
 
             {{-- Payments --}}
             <div class="card mb-3">
-                <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.payments') }} <span class="text-slate-500">({{ $payments->count() }})</span></div>
+                <div class="px-3 py-2 bg-canvas border-bottom fw-bold">{{ __('customer.payments') }} <span class="text-body">({{ $payments->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
                         <x-ui.view-toggle />

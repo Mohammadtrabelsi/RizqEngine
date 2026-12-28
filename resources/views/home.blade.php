@@ -3,7 +3,7 @@
 @section('title', __('general.dashboard'))
 
 @section('content')
-    <div class="container-fluid pb-5">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
 
         {{-- Aurora welcome hero --}}
         <div class="dash-hero mb-4">
@@ -27,13 +27,13 @@
                     <div class="flex-auto p-2 p-3 p-md-4">
                         <form method="GET" action="{{ route('home') }}" class="row g-3 align-items-end">
                             <div class="col-sm-6 col-md-4 col-lg-3">
-                                <label for="from_date" class="form-label text-slate-600 small mb-1">{{ __('general.from-date') }}</label>
-                                <input type="date" id="from_date" name="from_date" class="form-control input bg-white border-slate-300"
+                                <label for="from_date" class="form-label text-body small mb-1">{{ __('general.from-date') }}</label>
+                                <input type="date" id="from_date" name="from_date" class="form-control input bg-white border-hairline"
                                        value="{{ $from_date }}" max="{{ $to_date }}">
                             </div>
                             <div class="col-sm-6 col-md-4 col-lg-3">
-                                <label for="to_date" class="form-label text-slate-600 small mb-1">{{ __('general.to-date') }}</label>
-                                <input type="date" id="to_date" name="to_date" class="form-control input bg-white border-slate-300"
+                                <label for="to_date" class="form-label text-body small mb-1">{{ __('general.to-date') }}</label>
+                                <input type="date" id="to_date" name="to_date" class="form-control input bg-white border-hairline"
                                        value="{{ $to_date }}" min="{{ $from_date }}">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-6 d-flex gap-2">
@@ -56,13 +56,13 @@
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <div>
                                     <div class="card-kicker dash-kicker text-uppercase font-weight-bold">{{ $kpi['label'] }}</div>
-                                    <div class="n-value dash-value font-weight-bold text-slate-900">{{ $kpi['value'] }}</div>
+                                    <div class="n-value dash-value font-weight-bold text-ink">{{ $kpi['value'] }}</div>
                                 </div>
                                 <div class="p-2 rounded-circle dash-icon-badge">
                                     <i class="bi {{ $kpi['icon'] }} fs-4"></i>
                                 </div>
                             </div>
-                            <div class="card-meta text-slate-500 small mt-2 d-flex align-items-center gap-1">
+                            <div class="card-meta text-body small mt-2 d-flex align-items-center gap-1">
                                 <i class="bi bi-clock-history"></i> {{ $kpi['meta'] }}
                             </div>
                         </div>
@@ -80,11 +80,11 @@
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <div>
                                     <div class="card-kicker dash-kicker dash-kicker--sm text-uppercase font-weight-bold">{{ $item['label'] }}</div>
-                                    <div class="dash-summary-value font-weight-bold text-slate-900 mt-1">{{ $item['value'] }}</div>
+                                    <div class="dash-summary-value font-weight-bold text-ink mt-1">{{ $item['value'] }}</div>
                                 </div>
                                 <i class="bi {{ $item['icon'] }} {{ $item['tone'] }} fs-4"></i>
                             </div>
-                            <div class="card-meta text-slate-500 small mt-2">{{ $item['meta'] }}</div>
+                            <div class="card-meta text-body small mt-2">{{ $item['meta'] }}</div>
                         </div>
                     </div>
                 </div>
@@ -97,13 +97,13 @@
             @can('show_weekly_sales_purchases')
             <div class="col-lg-7">
                 <div class="card bg-white border rounded-lg shadow-sm h-100 p-4">
-                    <div class="card-title font-weight-bold text-slate-900 h5 mb-4">{{ __('general.sales-this-week') }}</div>
+                    <div class="card-title font-weight-bold text-ink h5 mb-4">{{ __('general.sales-this-week') }}</div>
                     <div class="n-bars mt-auto">
                         @foreach($week_bars as $bar)
                             <div class="n-bar-col flex-1 d-flex flex-column align-items-center gap-2">
                                 <div class="n-bar rounded-top w-100" style="height: {{ $bar['pct'] }}%"
                                      title="{{ format_currency($bar['amount']) }}"></div>
-                                <div class="card-meta text-slate-500 small">{{ $bar['label'] }}</div>
+                                <div class="card-meta text-body small">{{ $bar['label'] }}</div>
                             </div>
                         @endforeach
                     </div>
@@ -114,7 +114,7 @@
             @can('show_month_overview')
             <div class="col-lg-5">
                 <div class="card bg-white border rounded-lg shadow-sm h-100 p-4">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-transparent border-0 p-0 mb-3 font-weight-bold text-slate-900 h5">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card bg-transparent border-0 p-0 mb-3 font-weight-bold text-ink h5">
                         {{ __('general.overview') }} this period
                     </div>
                     <div class="flex-auto p-2 p-0 d-flex justify-content-center align-items-center">
@@ -133,10 +133,10 @@
                 <div class="card bg-white border rounded-lg shadow-sm p-4">
                     <div class="d-flex align-items-center justify-content-between mb-4">
                         <div>
-                            <div class="card-title font-weight-bold text-slate-900 h5 mb-1">Recent transactions</div>
-                            <div class="card-meta text-slate-500 small">Latest sales, invoices and payment status at a glance.</div>
+                            <div class="card-title font-weight-bold text-ink h5 mb-1">Recent transactions</div>
+                            <div class="card-meta text-body small">Latest sales, invoices and payment status at a glance.</div>
                         </div>
-                        <span class="tag tag-neutral bg-slate-100 text-slate-700 border-slate-200">{{ $recent_sales->count() }} {{ __('general.recent') }}</span>
+                        <span class="tag tag-neutral bg-canvas text-ink border-hairline">{{ $recent_sales->count() }} {{ __('general.recent') }}</span>
                     </div>
 
                     <x-ui.view-toggle />
@@ -156,14 +156,14 @@
                                                 'tag-muted' => ! in_array($sale->payment_status, ['Paid', 'Unpaid']),
                                             ])>{{ $sale->payment_status }}</span>
                                         </div>
-                                        <div class="d-flex flex-column gap-2 text-slate-600 small">
+                                        <div class="d-flex flex-column gap-2 text-body small">
                                             <div class="d-flex justify-content-between border-bottom pb-1">
                                                 <span>{{ __('general.customer') }}</span>
-                                                <span class="text-slate-900 font-weight-bold">{{ $sale->customer_name }}</span>
+                                                <span class="text-ink font-weight-bold">{{ $sale->customer_name }}</span>
                                             </div>
                                             <div class="d-flex justify-content-between border-bottom pb-1">
                                                 <span>{{ __('general.items') }}</span>
-                                                <span class="text-slate-900">{{ $sale->sale_details_count }}</span>
+                                                <span class="text-ink">{{ $sale->sale_details_count }}</span>
                                             </div>
                                             <div class="d-flex justify-content-between pt-1">
                                                 <span>{{ __('general.total') }}</span>
@@ -174,7 +174,7 @@
                                 </div>
                             </div>
                         @empty
-                            <div class="col-12 text-slate-500 text-center py-4">{{ __('general.no-transactions') }}</div>
+                            <div class="col-12 text-body text-center py-4">{{ __('general.no-transactions') }}</div>
                         @endforelse
                     </div>
                 </div>

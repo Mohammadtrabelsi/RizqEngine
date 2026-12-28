@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <form wire:submit="save">
             <div class="row">
                 <div class="col-12">
@@ -35,7 +35,7 @@
                                                 <option value="{{ $value }}">{{ __($labelKey) }}</option>
                                             @endforeach
                                         </select>
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('withholding.calculation_base_help') }}</small>
+                                        <small class="block mt-1 text-xs text-body text-muted">{{ __('withholding.calculation_base_help') }}</small>
                                         @error('calculation_base') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                                     </div>
                                 </div>

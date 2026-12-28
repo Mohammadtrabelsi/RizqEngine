@@ -3,7 +3,7 @@
 @section('title', __('app.notifications'))
 
 @section('content')
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="mb-3 flex justify-end">
             <form action="{{ route('notifications.read-all') }}" method="POST">
                 @csrf

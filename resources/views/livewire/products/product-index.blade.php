@@ -59,7 +59,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -136,7 +136,7 @@
         @forelse($products as $product)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="product-{{ $product->id }}">
                 <div class="card h-100 border-0 shadow-sm card-lift">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0 text-truncate" title="{{ $product->product_name }}">{{ $product->product_name }}</h5>
                         <small class="text-muted fw-normal"><i class="bi bi-upc-scan"></i> {{ $product->product_code }}</small>
                     </div>
@@ -146,11 +146,11 @@
                              class="w-100 h-100 thumb-cover" alt="{{ $product->product_name }}">
                         <!-- Stock Status Badge -->
                         <div class="position-absolute top-0 end-0 m-2 text-end">
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $product->stock_status->color() }}">
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-{{ $product->stock_status->color() }}">
                                 <i class="bi bi-{{ $product->stock_status->icon() }}"></i> {{ $product->stock_status->label() }}
                             </span>
                             @if($product->is_expired)
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger d-block mt-1">
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-danger-soft text-tone-danger d-block mt-1">
                                     <i class="bi bi-calendar-x"></i> {{ __('product.expired') }}
                                 </span>
                             @endif
@@ -158,18 +158,13 @@
                     </div>
 
                     <div class="flex-auto p-2 d-flex flex-column">
-                        <!-- Category & Supplier -->
+                        <!-- Category & Tags -->
                         <div class="mb-3">
                             <div class="mb-1">
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">
                                     <i class="bi bi-tag"></i> {{ optional($product->category)->category_name }}
                                 </span>
                             </div>
-                            @if($product->supplier)
-                                <p class="text-muted mb-0">
-                                    <small><i class="bi bi-truck"></i> {{ $product->supplier->supplier_name }}</small>
-                                </p>
-                            @endif
                             @if($product->tags->isNotEmpty())
                                 <div class="mt-1 d-flex flex-wrap gap-1">
                                     @foreach($product->tags as $productTag)
@@ -179,42 +174,15 @@
                             @endif
                         </div>
 
-                        <!-- Pricing Section -->
-                        <div class="border-top pt-2 mb-3">
-                            <div class="row g-2">
-                                <div class="col-6">
-                                    <small class="text-muted d-block">Cost</small>
-                                    <span class="fw-bold text-success">{{ format_currency($product->product_cost) }}</span>
-                                </div>
-                                <div class="col-6">
-                                    <small class="text-muted d-block">Price</small>
-                                    <span class="fw-bold text-primary">{{ format_currency($product->product_price) }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Profit Margin -->
-                        @if($product->product_cost > 0)
-                            <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200 py-2 px-3 mb-3">
-                                <small>
-                                    <i class="bi bi-percent"></i> Profit Margin: <strong>{{ number_format((($product->product_price - $product->product_cost) / $product->product_price * 100), 1) }}%</strong>
-                                </small>
-                            </div>
-                        @endif
-
-                        <!-- Stock Information -->
-                        <div class="bg-light rounded p-2 mb-3">
+                        <!-- Price & Stock -->
+                        <div class="border-top pt-2 mt-auto">
                             <div class="d-flex justify-content-between mb-1">
-                                <small class="text-muted">Quantity</small>
-                                <small class="fw-bold">{{ $product->product_quantity }} {{ $product->product_unit }}</small>
-                            </div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <small class="text-muted">Stock Worth</small>
-                                <small class="fw-bold text-primary">{{ format_currency($product->product_price * $product->product_quantity) }}</small>
+                                <small class="text-muted">{{ __('product.price') }}</small>
+                                <span class="fw-bold text-primary">{{ format_currency($product->product_price) }}</span>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <small class="text-muted">Alert Level</small>
-                                <small class="fw-bold">{{ $product->product_stock_alert }}</small>
+                                <small class="text-muted">{{ __('product.quantity') }}</small>
+                                <small class="fw-bold">{{ $product->product_quantity }} {{ $product->product_unit }}</small>
                             </div>
                             @if($product->expiry_date)
                                 <div class="d-flex justify-content-between mt-1">
@@ -226,7 +194,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                         <div class="flex w-full gap-2" role="group">
                             @can('edit_products')
                                 <a href="{{ route('products.edit', $product->id) }}" class="btn btn-outline btn-sm flex-1" title="Edit">
@@ -252,7 +220,7 @@
                 <div class="card border-0 shadow-sm">
                     <div class="flex-auto p-2 text-center py-5">
                         <i class="bi bi-inbox empty-state-icon"></i>
-                        <h6 class="mt-3 mb-0 text-lg font-semibold text-slate-900">{{ __('product.no_products_found') }}</h6>
+                        <h6 class="mt-3 mb-0 text-lg font-semibold text-ink">{{ __('product.no_products_found') }}</h6>
                     </div>
                 </div>
             </div>
