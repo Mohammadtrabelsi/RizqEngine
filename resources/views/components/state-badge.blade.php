@@ -11,6 +11,10 @@
         'Unpaid' => ['bg-tone-danger-soft text-tone-danger ring-tone-danger/25', 'bi-exclamation-circle-fill'],
         'Selling' => ['bg-tone-success-soft text-tone-success ring-tone-success/25', 'bi-bag-check'],
         'Ordering' => ['bg-brand-soft text-brand-text ring-brand-text/25', 'bi-cart-check'],
+        'draft' => ['bg-tone-info-soft text-tone-info ring-tone-info/25', 'bi-pencil-square'],
+        'confirmed' => ['bg-brand-soft text-brand-text ring-brand-text/25', 'bi-check2-circle'],
+        'converted' => ['bg-tone-success-soft text-tone-success ring-tone-success/25', 'bi-arrow-right-circle'],
+        'cancelled' => ['bg-tone-danger-soft text-tone-danger ring-tone-danger/25', 'bi-x-circle'],
         default => ['bg-surface-2 text-muted ring-muted/25', 'bi-question-circle'],
     };
 @endphp
