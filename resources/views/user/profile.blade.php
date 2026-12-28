@@ -7,87 +7,79 @@
 @endsection
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                @include('utils.alerts')
-                <h3>Hello, <span class="text-primary">{{ auth()->user()->name }}</span></h3>
-                <p class="font-italic">{{ __('profile.change_info') }}</p>
-            </div>
-            <div class="col-lg-6">
-                <div class="card">
-                    <div class="flex-auto p-2">
-                        <form action="{{ route('profile.update') }}" method="POST">
-                            @csrf
-                            @method('patch')
+    @php($user = auth()->user())
 
-                            <div class="mb-4">
-                                <label for="image">{{ __('profile.profile_image') }} <span class="text-danger">*</span></label>
-                                <img class="avatar-100 d-block mx-auto img-thumbnail img-fluid rounded-circle mb-2" src="{{ auth()->user()->getFirstMediaUrl('avatars') }}" alt="Profile Image">
-                                <input id="image" type="file" name="image" data-max-file-size="500KB">
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="name">{{ __('profile.name') }} <span class="text-danger">*</span></label>
-                                <input class="form-control" type="text" name="name" required value="{{ auth()->user()->name }}">
-                                @error('name')
-                                <p class="text-danger">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <label for="email">{{ __('profile.email') }} <span class="text-danger">*</span></label>
-                                <input class="form-control" type="email" name="email" required value="{{ auth()->user()->email }}">
-                                @error('email')
-                                <p class="text-danger">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <button type="submit" class="btn btn-primary">{{ __('profile.update_profile') }} <i class="bi bi-check"></i></button>
-                            </div>
-                        </form>
-                    </div>
+    <x-report.page class="grid-cols-1">
+        {{-- Who is signed in --}}
+        <div class="flex min-w-0 flex-wrap items-center gap-4">
+            @if ($user->hasMedia('avatars'))
+                <img src="{{ $user->getFirstMediaUrl('avatars') }}" class="size-16 shrink-0 rounded-full border border-hairline object-cover" alt="">
+            @else
+                <span class="flex size-16 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-lg font-semibold text-white" aria-hidden="true">{{ $user->initials() }}</span>
+            @endif
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="m-0 break-words font-display !text-xl font-bold">{{ $user->name }}</h2>
+                    @foreach ($user->getRoleNames() as $role)
+                        <x-ui.tone-badge tone="brand">{{ $role }}</x-ui.tone-badge>
+                    @endforeach
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card">
-                    <div class="flex-auto p-2">
-                        <form action="{{ route('profile.update.password') }}" method="POST">
-                            @csrf
-                            @method('patch')
-                            <div class="mb-4">
-                                <label for="current_password">{{ __('profile.current_password') }} <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" name="current_password" required>
-                                @error('current_password')
-                                <p class="text-danger">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <label for="password">{{ __('profile.new_password') }} <span class="text-danger">*</span></label>
-                                <input class="form-control" type="password" name="password" required>
-                                @error('password')
-                                <p class="text-danger">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <label for="password_confirmation">{{ __('profile.confirm_password') }} <span class="text-danger">*</span></label>
-                                <input class="form-control" type="password" name="password_confirmation" required>
-                                @error('password_confirmation')
-                                <p class="text-danger">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <button type="submit" class="btn btn-primary">{{ __('profile.update_password') }} <i class="bi bi-check"></i></button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                <p class="m-0 break-words text-sm text-body">{{ $user->email }}</p>
             </div>
         </div>
-    </div>
+
+        <div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
+            {{-- Account details --}}
+            <x-report.panel :title="__('profile.change_info')" class="xl:col-span-2">
+                <form action="{{ route('profile.update') }}" method="POST">
+                    @csrf
+                    @method('patch')
+
+                    <div class="grid grid-cols-1 gap-4 px-5 py-[18px] md:grid-cols-2">
+                        <x-report.field class="!w-full" :label="__('profile.name')" name="name" :required="true">
+                            <input id="name" class="report-input w-full" type="text" name="name" autocomplete="name" required value="{{ old('name', $user->name) }}">
+                        </x-report.field>
+                        <x-report.field class="!w-full" :label="__('profile.email')" name="email" :required="true">
+                            <input id="email" class="report-input w-full" type="email" name="email" autocomplete="email" required value="{{ old('email', $user->email) }}">
+                        </x-report.field>
+                        <x-report.field class="!w-full md:col-span-2" :label="__('profile.profile_image')" name="image">
+                            <input id="image" type="file" name="image" accept="image/*" data-max-file-size="500KB">
+                        </x-report.field>
+                    </div>
+
+                    <div class="flex justify-end border-t border-hairline px-5 py-4">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ __('profile.update_profile') }}</button>
+                    </div>
+                </form>
+            </x-report.panel>
+
+            {{-- Password --}}
+            <x-report.panel :title="__('profile.update_password')">
+                <form action="{{ route('profile.update.password') }}" method="POST">
+                    @csrf
+                    @method('patch')
+
+                    <div class="grid grid-cols-1 gap-4 px-5 py-[18px]">
+                        <x-report.field class="!w-full" :label="__('profile.current_password')" name="current_password" :required="true">
+                            <input id="current_password" type="password" class="report-input w-full" name="current_password" autocomplete="current-password" required>
+                        </x-report.field>
+                        <x-report.field class="!w-full" :label="__('profile.new_password')" name="password" :required="true">
+                            <input id="password" type="password" class="report-input w-full" name="password" autocomplete="new-password" required>
+                        </x-report.field>
+                        <x-report.field class="!w-full" :label="__('profile.confirm_password')" name="password_confirmation" :required="true">
+                            <input id="password_confirmation" type="password" class="report-input w-full" name="password_confirmation" autocomplete="new-password" required>
+                        </x-report.field>
+                    </div>
+
+                    <div class="flex justify-end border-t border-hairline px-5 py-4">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-shield-lock"></i> {{ __('profile.update_password') }}</button>
+                    </div>
+                </form>
+            </x-report.panel>
+        </div>
+    </x-report.page>
 @endsection
 
 @push('page_scripts')
     @include('includes.filepond-js')
 @endpush
-
-
