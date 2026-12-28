@@ -146,4 +146,5 @@ return [
         'bon_commande' => 'طلب شراء',
         'commande' => 'طلبية',
     ],
+    'stock_worth' => 'قيمة المخزون',
 ];

@@ -11,10 +11,13 @@
                 <x-state-badge :state="$purchase->payment_status" />
             </div>
             <div class="flex flex-wrap items-center gap-2 print:hidden">
+                <a href="{{ route('purchases.index') }}" class="btn btn-outline">
+                    <i class="bi bi-arrow-left"></i> {{ __('app.back') }}
+                </a>
                 <a target="_blank" class="btn btn-secondary" href="{{ route('purchases.pdf', $purchase->id) }}">
                     <i class="bi bi-printer"></i> {{ __('common.print') }}
                 </a>
-                <a target="_blank" class="btn btn-primary" href="{{ route('purchases.pdf', $purchase->id) }}">
+                <a target="_blank" class="btn btn-secondary" href="{{ route('purchases.pdf', $purchase->id) }}">
                     <i class="bi bi-save"></i> {{ __('common.save') }}
                 </a>
                 @if($purchase->withholding_amount > 0)
@@ -22,8 +25,28 @@
                         <i class="bi bi-file-earmark-text"></i> {{ __('withholding.certificate') }}
                     </a>
                 @endif
+                @can('edit_purchases')
+                    <a href="{{ route('purchases.edit', $purchase->id) }}" class="btn btn-outline">
+                        <i class="bi bi-pencil"></i> {{ __('purchase.edit_purchase') }}
+                    </a>
+                @endcan
+                @can('access_purchase_payments')
+                    @if($purchase->due_amount > 0)
+                        <a href="{{ route('purchase-payments.create', $purchase->id) }}" class="btn btn-primary">
+                            <i class="bi bi-plus-lg"></i> {{ __('purchase.add_payment') }}
+                        </a>
+                    @endif
+                @endcan
             </div>
         </div>
+
+        {{-- Key figures --}}
+        <div class="grid gap-4 md:grid-cols-3">
+            <x-kpi-card :label="__('purchase.total')" :value="format_currency($purchase->total_amount)" />
+            <x-kpi-card :label="__('purchase.paid')" :value="format_currency($purchase->paid_amount)" />
+            <x-kpi-card :label="__('purchase.due')" :value="format_currency($purchase->due_amount)" :tone="$purchase->due_amount > 0 ? 'warn' : 'default'" />
+        </div>
+
         <div class="grid gap-4 md:grid-cols-3">
             <x-doc.party :title="__('sales.company_info')" :name="settings()->company_name" :address="settings()->company_address" :email="settings()->company_email" :phone="settings()->company_phone" />
             <x-doc.party :title="__('purchase.supplier_info')" :name="$supplier->supplier_name" :address="$supplier->address" :email="$supplier->supplier_email" :phone="$supplier->supplier_phone" />
@@ -41,7 +64,39 @@
         </div>
         <x-doc.items :items="$purchase->purchaseDetails" />
         <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
-            <div>
+            <div class="grid min-w-0 grid-cols-1 gap-4">
+                @can('access_purchase_payments')
+                    <x-report.panel :title="__('purchase.payments').' ('.$purchase->purchasePayments->count().')'">
+                        <div class="overflow-x-auto max-md:p-3">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">{{ __('purchase.date') }}</th>
+                                        <th scope="col">{{ __('purchase.reference') }}</th>
+                                        <th scope="col">{{ __('purchase.payment_method') }}</th>
+                                        <th scope="col" class="!text-end">{{ __('purchase.amount') }}</th>
+                                        <th scope="col" class="print:hidden"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($purchase->purchasePayments as $payment)
+                                        <tr>
+                                            <td data-label="{{ __('purchase.date') }}">{{ $payment->date }}</td>
+                                            <td class="font-mono font-semibold" data-label="{{ __('purchase.reference') }}">{{ $payment->reference }}</td>
+                                            <td data-label="{{ __('purchase.payment_method') }}">{{ $payment->payment_method ?: '—' }}</td>
+                                            <td class="!text-end font-mono" data-label="{{ __('purchase.amount') }}">{{ format_currency($payment->amount) }}</td>
+                                            <td class="!text-end print:hidden">
+                                                <a href="{{ route('purchase-payments.edit', [$purchase->id, $payment->id]) }}" class="btn btn-outline btn-sm" title="{{ __('purchase.edit') }}"><i class="bi bi-pencil"></i></a>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="5" class="report-empty">{{ __('supplier.no_payments') }}</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </x-report.panel>
+                @endcan
                 @if($purchase->note)
                     <x-report.panel :title="__('purchase.note')">
                         <p class="m-0 whitespace-pre-line px-5 py-4 text-sm text-body">{{ $purchase->note }}</p>
