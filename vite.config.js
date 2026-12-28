@@ -26,6 +26,14 @@ export default defineConfig(({ mode }) => {
             noDiscovery: true,
             include: [],
         },
+        // No PostCSS plugins are used (Tailwind runs through its Vite plugin).
+        // The inline config stops Vite searching parent folders for a PostCSS
+        // config, which can hang the dev server on the first CSS request.
+        css: {
+            postcss: {
+                plugins: [],
+            },
+        },
         server: {
             cors: {
                 // Allow the configured app URL (when set) plus common local
