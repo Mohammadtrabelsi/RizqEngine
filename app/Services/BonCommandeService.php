@@ -243,6 +243,8 @@ class BonCommandeService
         $cart = Cart::instance('bon_commande');
 
         foreach ($bonCommande->bonCommandeDetails as $detail) {
+            $product = Product::findOrFail($detail->product_id);
+
             $cart->add([
                 'id' => $detail->product_id,
                 'name' => $detail->product_name,
@@ -254,7 +256,8 @@ class BonCommandeService
                     'product_discount_type' => $detail->product_discount_type,
                     'sub_total' => $detail->sub_total,
                     'code' => $detail->product_code,
-                    'stock' => Product::findOrFail($detail->product_id)->product_quantity,
+                    'stock' => $product->product_quantity,
+                    'unit' => $product->product_unit,
                     'product_tax' => $detail->product_tax_amount,
                     'unit_price' => $detail->unit_price,
                 ],

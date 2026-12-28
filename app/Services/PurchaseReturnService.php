@@ -88,6 +88,8 @@ class PurchaseReturnService
         $cart = Cart::instance('purchase_return');
 
         foreach ($purchase_return->purchaseReturnDetails as $purchase_return_detail) {
+            $product = Product::findOrFail($purchase_return_detail->product_id);
+
             $cart->add([
                 'id' => $purchase_return_detail->product_id,
                 'name' => $purchase_return_detail->product_name,
@@ -99,7 +101,8 @@ class PurchaseReturnService
                     'product_discount_type' => $purchase_return_detail->product_discount_type,
                     'sub_total' => $purchase_return_detail->sub_total,
                     'code' => $purchase_return_detail->product_code,
-                    'stock' => Product::findOrFail($purchase_return_detail->product_id)->product_quantity,
+                    'stock' => $product->product_quantity,
+                    'unit' => $product->product_unit,
                     'product_tax' => $purchase_return_detail->product_tax_amount,
                     'unit_price' => $purchase_return_detail->unit_price,
                 ],
