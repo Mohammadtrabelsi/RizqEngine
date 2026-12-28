@@ -1582,9 +1582,15 @@ h4, .h4 { font-size: 19px; }
 .icon-fs-11px { font-size: 11px; }
 .wire-loading-overlay { top: 0; right: 0; left: 0; bottom: 0; background-color: color-mix(in srgb, var(--color-bg) 55%, transparent); z-index: 99; }
 .pos-stock-badge { left: 10px; top: 10px; }
+.search-product-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+/* Controls sit above the click-away backdrop so they stay usable while results are open. */
+.search-product-controls > * { position: relative; z-index: 2; }
+.search-product-input { flex: 1 1 18rem; }
+.search-product-controls > .search-product-category { flex: 0 1 14rem; width: auto; }
 .search-product-backdrop { left: 0; top: 0; right: 0; bottom: 0; z-index: 1; }
-.search-product-results { left: 0; right: 0; z-index: 1; }
-.search-product-results-front { left: 0; right: 0; z-index: 2; border: 0; }
+.search-product-results { left: 0; right: 0; z-index: 3; }
+.search-product-results-front { left: 0; right: 0; z-index: 3; border: 0; }
+.search-product-scroll { max-height: min(60vh, 28rem); overflow-y: auto; }
 .cart-item-input { min-width: 40px; max-width: 90px; }
 .chart-container-sm { position: relative; height: auto; width: 280px; }
 .verify-wrapper { margin-top: 2%; }
@@ -3086,6 +3092,12 @@ body.app-with-sidebar > div > header .bg-ink {
 /* Cards holding a form stay still: no hover lift while typing. */
 form .card, form .card:hover,
 .card:has(form), .card:has(form):hover { transform: none; box-shadow: none; }
+
+/* The search dropdown must overlap the cards below it. A hover transform would trap it
+   inside its own card (and shrink the fixed backdrop to that card), so keep these still
+   and lift the card that holds the search. */
+.card:has(.search-product), .card:has(.search-product):hover { z-index: 20; transform: none; }
+.search-product .card:hover { transform: none; }
 
 @layer utilities {
     main .container-fluid:has(form) { padding: 0.25rem 1.25rem 1.5rem; }
