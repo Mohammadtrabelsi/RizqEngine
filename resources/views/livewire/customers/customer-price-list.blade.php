@@ -45,28 +45,29 @@
         {{-- Existing negotiated prices --}}
         <x-report.panel :title="__('customer.negotiated_prices')" class="xl:col-span-2">
                     <div class="overflow-x-auto max-md:p-3">
-                        <table class="report-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">{{ __('customer.product') }}</th>
-                                    <th scope="col">{{ __('customer.default_price') }}</th>
-                                    <th scope="col">{{ __('customer.price') }}</th>
-                                    <th scope="col" class="!text-end">{{ __('customer.actions') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('customer.product') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('customer.default_price') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('customer.price') }}</div>
+                                    <div class="dl-th !text-end" role="columnheader">{{ __('customer.actions') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse ($prices as $line)
-                                    <tr wire:key="price-{{ $line->id }}">
-                                        <td data-label="{{ __('customer.product') }}">
+                                    <div class="dl-row" wire:key="price-{{ $line->id }}" role="row">
+                                        <div class="dl-td" data-label="{{ __('customer.product') }}" role="cell">
                                             @if ($line->product)
                                                 {{ translatable_string($line->product->product_name) }}
                                                 <span class="text-ink-3 small">({{ $line->product->product_code }})</span>
                                             @else
                                                 <span class="text-ink-3">—</span>
                                             @endif
-                                        </td>
-                                        <td class="font-mono" data-label="{{ __('customer.default_price') }}">{{ $line->product?->product_price }}</td>
-                                        <td class="font-mono" data-label="{{ __('customer.price') }}">
+                                        </div>
+                                        <div class="dl-td font-mono" data-label="{{ __('customer.default_price') }}" role="cell">{{ $line->product?->product_price }}</div>
+                                        <div class="dl-td font-mono" data-label="{{ __('customer.price') }}" role="cell">
                                             @if ($editing_id === $line->id)
                                                 <div class="flex gap-2">
                                                     <input type="number" min="0" step="1" class="report-input" wire:model="editing_price" style="max-width:120px">
@@ -81,8 +82,8 @@
                                             @else
                                                 <span class="font-semibold">{{ $line->price }}</span>
                                             @endif
-                                        </td>
-                                        <td class="text-end">
+                                        </div>
+                                        <div class="dl-td text-end" data-label="{{ __('customer.actions') }}" role="cell">
                                             @if ($editing_id !== $line->id)
                                                 <button class="btn btn-outline btn-sm" wire:click="edit({{ $line->id }})" title="{{ __('customer.edit') }}">
                                                     <i class="bi bi-pencil"></i>
@@ -92,15 +93,15 @@
                                                     wire:confirm="{{ __('customer.confirm_delete_price') }}" title="{{ __('customer.delete') }}">
                                                 <i class="bi bi-trash"></i>
                                             </button>
-                                        </td>
-                                    </tr>
+                                        </div>
+                                    </div>
                                 @empty
-                                    <tr>
-                                        <td colspan="4" class="report-empty">{{ __('customer.no_negotiated_prices') }}</td>
-                                    </tr>
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td dl-full report-empty" role="cell">{{ __('customer.no_negotiated_prices') }}</div>
+                                    </div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
         </x-report.panel>
     </div>

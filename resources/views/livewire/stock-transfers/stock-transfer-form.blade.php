@@ -35,18 +35,19 @@
             <x-ui.card class="mb-4 [&_h2]:!m-0 [&_h2]:!text-base" :title="__('warehouses.products')">
                 @error('lines') <div class="mb-4 rounded-control bg-tone-danger-soft px-5 py-3 text-tone-danger">{{ $message }}</div> @enderror
                 <div class="mb-3 block w-full overflow-x-auto">
-                    <table class="w-full border-collapse text-sm text-ink [&_td]:py-2 [&_td]:pe-3 [&_th]:py-2 [&_th]:pe-3 align-top">
-                        <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                            <tr>
-                                <th class="text-start" style="width:65%">{{ __('warehouses.product') }}</th>
-                                <th class="text-start" style="width:25%">{{ __('warehouses.quantity') }}</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-line">
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th text-start" style="width:65%" role="columnheader">{{ __('warehouses.product') }}</div>
+                                <div class="dl-th text-start" style="width:25%" role="columnheader">{{ __('warehouses.quantity') }}</div>
+                                <div class="dl-th" role="columnheader"></div>
+                            </div>
+                        </div>
+                        <div class="dl-body divide-y divide-line" role="rowgroup">
                             @foreach($lines as $index => $line)
-                                <tr wire:key="line-{{ $index }}">
-                                    <td>
+                                <div class="dl-row" wire:key="line-{{ $index }}" role="row">
+                                    <div class="dl-td" data-label="{{ __('warehouses.product') }}" role="cell">
                                         <select class="form-control @error('lines.'.$index.'.product_id') !border-red-500 @enderror" wire:model="lines.{{ $index }}.product_id">
                                             <option value="">{{ __('warehouses.select_product') }}</option>
                                             @foreach($products as $product)
@@ -54,18 +55,18 @@
                                             @endforeach
                                         </select>
                                         @error('lines.'.$index.'.product_id') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td>
+                                    </div>
+                                    <div class="dl-td" data-label="{{ __('warehouses.quantity') }}" role="cell">
                                         <input type="number" min="1" class="form-control @error('lines.'.$index.'.quantity') !border-red-500 @enderror" wire:model="lines.{{ $index }}.quantity">
                                         @error('lines.'.$index.'.quantity') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td class="text-end">
+                                    </div>
+                                    <div class="dl-td text-end" role="cell">
                                         <button type="button" class="btn btn-outline-danger btn-sm" wire:click="removeLine({{ $index }})"><i class="bi bi-x"></i></button>
-                                    </td>
-                                </tr>
+                                    </div>
+                                </div>
                             @endforeach
-                        </tbody>
-                    </table>
+                        </div>
+                    </div>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" wire:click="addLine">
                     {{ __('warehouses.add_line') }} <i class="bi bi-plus"></i>

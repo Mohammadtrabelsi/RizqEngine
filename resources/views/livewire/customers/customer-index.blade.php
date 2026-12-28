@@ -53,24 +53,25 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('customer.customer_name') }}</th>
-                            <th scope="col">{{ __('customer.customer_email') }}</th>
-                            <th scope="col">{{ __('customer.customer_phone') }}</th>
-                            <th scope="col">{{ __('customer.tax_identification_number') }}</th>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('customer.customer_name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('customer.customer_email') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('customer.customer_phone') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('customer.tax_identification_number') }}</div>
                             @can('show_customers')
-                                <th scope="col" class="!text-end">{{ __('customer.orders') }}</th>
-                                <th scope="col">{{ __('customer.total_due') }}</th>
+                                <div class="dl-th !text-end" role="columnheader">{{ __('customer.orders') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('customer.total_due') }}</div>
                             @endcan
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($customers as $customer)
-                            <tr wire:key="customer-{{ $customer->id }}">
-                                <td class="font-semibold" data-label="{{ __('customer.customer_name') }}">
+                            <div class="dl-row" wire:key="customer-{{ $customer->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('customer.customer_name') }}" role="cell">
                                     <div class="flex items-center gap-3">
                                         @if ($customer->image_url)
                                             <img src="{{ $customer->image_url }}" class="size-9 shrink-0 rounded-full border border-hairline object-cover" alt="">
@@ -79,15 +80,15 @@
                                         @endif
                                         <span>{{ $customer->customer_name }}</span>
                                     </div>
-                                </td>
-                                <td class="break-all" data-label="{{ __('customer.customer_email') }}">{{ $customer->customer_email }}</td>
-                                <td class="font-mono" data-label="{{ __('customer.customer_phone') }}">{{ $customer->customer_phone }}</td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('customer.tax_identification_number') }}">{{ $customer->tax_identification_number ?: '—' }}</td>
+                                </div>
+                                <div class="dl-td break-all" data-label="{{ __('customer.customer_email') }}" role="cell">{{ $customer->customer_email }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('customer.customer_phone') }}" role="cell">{{ $customer->customer_phone }}</div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('customer.tax_identification_number') }}" role="cell">{{ $customer->tax_identification_number ?: '—' }}</div>
                                 @can('show_customers')
-                                    <td class="text-end font-mono" data-label="{{ __('customer.orders') }}">
+                                    <div class="dl-td text-end font-mono" data-label="{{ __('customer.orders') }}" role="cell">
                                         {{ $customer->sales_count }} · {{ format_currency($customer->sales_total_cents / 100) }}
-                                    </td>
-                                    <td data-label="{{ __('customer.total_due') }}">
+                                    </div>
+                                    <div class="dl-td" data-label="{{ __('customer.total_due') }}" role="cell">
                                         @if ($customer->sales_due_cents > 0)
                                             <span class="inline-block rounded-md bg-red-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-red-700">{{ format_currency($customer->sales_due_cents / 100) }}</span>
                                         @elseif ($customer->sales_count > 0)
@@ -95,9 +96,9 @@
                                         @else
                                             <span class="text-ink-3">—</span>
                                         @endif
-                                    </td>
+                                    </div>
                                 @endcan
-                                <td class="text-end">
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         @can('show_customers')
                                             <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('customer.details') }}"><i class="bi bi-eye"></i></a>
@@ -109,13 +110,13 @@
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $customer->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="{{ auth()->user()->can('show_customers') ? 7 : 5 }}" class="report-empty">{{ __('customer.no_customers_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('customer.no_customers_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

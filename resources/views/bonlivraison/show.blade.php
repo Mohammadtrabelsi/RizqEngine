@@ -51,24 +51,25 @@
         </div>
         <x-report.panel :title="__('general.products')">
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('bonlivraison.product') }}</th>
-                            <th scope="col">{{ __('bonlivraison.code') }}</th>
-                            <th scope="col" class="!text-end">{{ __('bonlivraison.quantity') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('bonlivraison.product') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('bonlivraison.code') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('bonlivraison.quantity') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @foreach($bonLivraison->bonLivraisonDetails as $item)
-                            <tr>
-                                <td class="font-semibold" data-label="{{ __('bonlivraison.product') }}">{{ $item->product_name }}</td>
-                                <td class="font-mono" data-label="{{ __('bonlivraison.code') }}">{{ $item->product_code }}</td>
-                                <td class="!text-end font-mono font-semibold" data-label="{{ __('bonlivraison.quantity') }}">{{ $item->quantity }}</td>
-                            </tr>
+                            <div class="dl-row" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('bonlivraison.product') }}" role="cell">{{ $item->product_name }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('bonlivraison.code') }}" role="cell">{{ $item->product_code }}</div>
+                                <div class="dl-td !text-end font-mono font-semibold" data-label="{{ __('bonlivraison.quantity') }}" role="cell">{{ $item->quantity }}</div>
+                            </div>
                         @endforeach
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
 

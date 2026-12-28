@@ -22,34 +22,35 @@
 
     <x-report.panel :paginator="$products">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.product') }}</th>
-                        <th scope="col">{{ __('report.reference') }}</th>
-                        <th scope="col">{{ __('report.category') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.quantity') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.unit-cost') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.stock-value-cost') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.stock-value-retail') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('report.product') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.category') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.quantity') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.unit-cost') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.stock-value-cost') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.stock-value-retail') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($products as $product)
-                        <tr>
-                            <td class="font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
-                            <td class="font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
-                            <td data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.quantity') }}">{{ $product->product_quantity }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.unit-cost') }}">{{ format_currency($product->product_cost) }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('report.stock-value-cost') }}">{{ format_currency($product->product_quantity * $product->product_cost) }}</td>
-                            <td class="text-end font-mono font-semibold text-ok" data-label="{{ __('report.stock-value-retail') }}">{{ format_currency($product->product_quantity * $product->product_price) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-semibold" data-label="{{ __('report.product') }}" role="cell">{{ $product->product_name }}</div>
+                            <div class="dl-td font-mono text-body" data-label="{{ __('report.reference') }}" role="cell">{{ $product->product_code }}</div>
+                            <div class="dl-td" data-label="{{ __('report.category') }}" role="cell">{{ optional($product->category)->category_name }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.quantity') }}" role="cell">{{ $product->product_quantity }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.unit-cost') }}" role="cell">{{ format_currency($product->product_cost) }}</div>
+                            <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('report.stock-value-cost') }}" role="cell">{{ format_currency($product->product_quantity * $product->product_cost) }}</div>
+                            <div class="dl-td text-end font-mono font-semibold text-ok" data-label="{{ __('report.stock-value-retail') }}" role="cell">{{ format_currency($product->product_quantity * $product->product_price) }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="7" class="report-empty">{{ __('report.no-products-found') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-products-found') }}</div></div>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

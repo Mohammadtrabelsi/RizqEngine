@@ -8,57 +8,58 @@
 
         <x-report.panel :title="__('general.products')">
             <div class="overflow-x-auto">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th>{{ __('general.product') }}</th>
-                            <th class="!text-end">{{ __('general.net-unit-price') }}</th>
-                            <th class="!text-center">{{ __('general.stock') }}</th>
-                            <th class="!text-center">{{ __('general.quantity') }}</th>
-                            <th class="!text-end">{{ __('general.discount') }}</th>
-                            <th class="!text-end">{{ __('general.tax') }}</th>
-                            <th class="!text-end">{{ __('general.sub-total') }}</th>
-                            <th><span class="sr-only">{{ __('general.action') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('general.product') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('general.net-unit-price') }}</div>
+                            <div class="dl-th !text-center" role="columnheader">{{ __('general.stock') }}</div>
+                            <div class="dl-th !text-center" role="columnheader">{{ __('general.quantity') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('general.discount') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('general.tax') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('general.sub-total') }}</div>
+                            <div class="dl-th" role="columnheader"><span class="sr-only">{{ __('general.action') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($cart_items as $cart_item)
-                            <tr wire:key="cart-{{ $cart_item->rowId }}">
-                                <td data-label="{{ __('general.product') }}">
+                            <div class="dl-row" wire:key="cart-{{ $cart_item->rowId }}" role="row">
+                                <div class="dl-td" data-label="{{ __('general.product') }}" role="cell">
                                     <div>
                                         <div class="font-semibold">{{ $cart_item->name }}</div>
                                         <span class="font-mono text-[11px] text-body">{{ $cart_item->options->code }}</span>
                                         @include('livewire.includes.product-cart-modal')
                                     </div>
-                                </td>
-                                <td class="!text-end font-mono" data-label="{{ __('general.net-unit-price') }}">
+                                </div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('general.net-unit-price') }}" role="cell">
                                     <span>
                                         <span class="js-price-summary cursor-pointer underline decoration-dotted underline-offset-4" data-toggle="price-detail" role="button" tabindex="0">{{ format_currency($cart_item->price) }}</span>
                                         <div class="js-price-detail min-w-[140px]" hidden>
                                             @include('livewire.includes.product-cart-price')
                                         </div>
                                     </span>
-                                </td>
-                                <td class="!text-center" data-label="{{ __('general.stock') }}">
+                                </div>
+                                <div class="dl-td !text-center" data-label="{{ __('general.stock') }}" role="cell">
                                     <x-report.badge tone="accent">{{ $cart_item->options->stock . ' ' . $cart_item->options->unit }}</x-report.badge>
-                                </td>
-                                <td data-label="{{ __('general.quantity') }}">
+                                </div>
+                                <div class="dl-td" data-label="{{ __('general.quantity') }}" role="cell">
                                     <div class="mx-auto w-[130px]">@include('livewire.includes.product-cart-quantity')</div>
-                                </td>
-                                <td class="!text-end font-mono" data-label="{{ __('general.discount') }}">{{ format_currency($cart_item->options->product_discount) }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('general.tax') }}">{{ format_currency($cart_item->options->product_tax) }}</td>
-                                <td class="!text-end font-mono font-semibold" data-label="{{ __('general.sub-total') }}">{{ format_currency($cart_item->options->sub_total) }}</td>
-                                <td class="!text-end" data-label="{{ __('general.action') }}">
+                                </div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('general.discount') }}" role="cell">{{ format_currency($cart_item->options->product_discount) }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('general.tax') }}" role="cell">{{ format_currency($cart_item->options->product_tax) }}</div>
+                                <div class="dl-td !text-end font-mono font-semibold" data-label="{{ __('general.sub-total') }}" role="cell">{{ format_currency($cart_item->options->sub_total) }}</div>
+                                <div class="dl-td !text-end" data-label="{{ __('general.action') }}" role="cell">
                                     <button type="button" class="btn btn-ghost btn-sm !text-danger" wire:click="removeItem('{{ $cart_item->rowId }}', {{ $cart_item->id }})" aria-label="{{ __('app.delete') }}">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="8" class="report-empty">{{ __('general.please-search-and-select-products') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('general.please-search-and-select-products') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </div>

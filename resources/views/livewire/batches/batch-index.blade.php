@@ -17,31 +17,32 @@
             </x-slot:header>
 
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('batches.batch_number') }}</th>
-                            <th class="text-start">{{ __('batches.product') }}</th>
-                            <th class="text-end">{{ __('batches.quantity') }}</th>
-                            <th class="text-start">{{ __('batches.manufactured_date') }}</th>
-                            <th class="text-start">{{ __('batches.expiry_date') }}</th>
-                            <th class="text-end"></th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.batch_number') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.product') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('batches.quantity') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.manufactured_date') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.expiry_date') }}</div>
+                            <div class="dl-th text-end" role="columnheader"></div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($batches as $batch)
-                            <tr wire:key="batch-{{ $batch->id }}" class="{{ $batch->is_expired ? 'bg-tone-danger-soft' : 'hover:bg-surface-2' }}">
-                                <td class="font-mono font-semibold whitespace-nowrap">{{ $batch->batch_number }}</td>
-                                <td class="font-medium">{{ $batch->product?->product_name }} <span class="font-mono text-xs text-muted">{{ $batch->product?->product_code }}</span></td>
-                                <td class="text-end font-mono font-semibold">{{ $batch->quantity }}</td>
-                                <td class="whitespace-nowrap text-muted">{{ $batch->manufactured_date?->format('Y-m-d') ?: '—' }}</td>
-                                <td class="whitespace-nowrap">
+                            <div wire:key="batch-{{ $batch->id }}" class="dl-row {{ $batch->is_expired ? 'bg-tone-danger-soft' : 'hover:bg-surface-2' }}" role="row">
+                                <div class="dl-td font-mono font-semibold whitespace-nowrap" data-label="{{ __('batches.batch_number') }}" role="cell">{{ $batch->batch_number }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('batches.product') }}" role="cell">{{ $batch->product?->product_name }} <span class="font-mono text-xs text-muted">{{ $batch->product?->product_code }}</span></div>
+                                <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('batches.quantity') }}" role="cell">{{ $batch->quantity }}</div>
+                                <div class="dl-td whitespace-nowrap text-muted" data-label="{{ __('batches.manufactured_date') }}" role="cell">{{ $batch->manufactured_date?->format('Y-m-d') ?: '—' }}</div>
+                                <div class="dl-td whitespace-nowrap" data-label="{{ __('batches.expiry_date') }}" role="cell">
                                     {{ $batch->expiry_date?->format('Y-m-d') ?: '—' }}
                                     @if($batch->is_expired)
                                         <x-ui.tone-badge tone="danger" class="!bg-surface">{{ __('batches.expired') }}</x-ui.tone-badge>
                                     @endif
-                                </td>
-                                <td class="text-end whitespace-nowrap">
+                                </div>
+                                <div class="dl-td text-end whitespace-nowrap" role="cell">
                                     <div class="btn-group">
                                         @can('edit_batches')
                                             <a href="{{ route('batches.edit', $batch) }}" class="btn btn-outline btn-sm" aria-label="{{ __('batches.edit_batch') }}"><i class="bi bi-pencil"></i></a>
@@ -50,18 +51,18 @@
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $batch->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="6" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-box-seam block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('batches.no_batches_found') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
 

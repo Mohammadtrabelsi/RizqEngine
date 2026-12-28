@@ -17,8 +17,9 @@
 
     <x-report.panel :title="__('report.recap')">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-body" role="rowgroup">
                     @foreach ([
                         ['paid-sales', 'sales', ' ('.$recap['sales_count'].')', false],
                         ['sale-returns', 'sale_returns', '', false],
@@ -31,44 +32,45 @@
                         ['periodic-charges', 'charges', '', true],
                         ['benefit', 'benefit', '', true],
                     ] as [$label, $key, $suffix, $strong])
-                        <tr @class(['font-semibold' => $strong])>
-                            <td>{{ __('report.'.$label) }}{{ $suffix }}</td>
-                            <td @class(['text-end font-mono', 'text-danger' => $key === 'benefit' && $recap[$key] < 0, 'text-ok' => $key === 'benefit' && $recap[$key] >= 0])>{{ format_currency($recap[$key]) }}</td>
-                        </tr>
+                        <div class="dl-row" @class(['font-semibold' => $strong]) role="row">
+                            <div class="dl-td" role="cell">{{ __('report.'.$label) }}{{ $suffix }}</div>
+                            <div class="dl-td" @class(['text-end font-mono', 'text-danger' => $key === 'benefit' && $recap[$key] < 0, 'text-ok' => $key === 'benefit' && $recap[$key] >= 0]) role="cell">{{ format_currency($recap[$key]) }}</div>
+                        </div>
                     @endforeach
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 
     <x-report.panel :title="__('report.excluded-sales').' ('.$recap['incomplete_count'].')'">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.date') }}</th>
-                        <th scope="col">{{ __('report.reference') }}</th>
-                        <th scope="col">{{ __('report.customer') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.paid') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.due') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('report.date') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.customer') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.total') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.paid') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.due') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($incompleteSales as $sale)
-                        <tr>
-                            <td data-label="{{ __('report.date') }}">{{ \Illuminate\Support\Carbon::parse($sale->date)->format('d M, Y') }}</td>
-                            <td data-label="{{ __('report.reference') }}">{{ $sale->reference }}</td>
-                            <td data-label="{{ __('report.customer') }}">{{ $sale->customer_name }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.total') }}">{{ format_currency($sale->total_amount) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.paid') }}">{{ format_currency($sale->paid_amount) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.due') }}">{{ format_currency($sale->due_amount) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td" data-label="{{ __('report.date') }}" role="cell">{{ \Illuminate\Support\Carbon::parse($sale->date)->format('d M, Y') }}</div>
+                            <div class="dl-td" data-label="{{ __('report.reference') }}" role="cell">{{ $sale->reference }}</div>
+                            <div class="dl-td" data-label="{{ __('report.customer') }}" role="cell">{{ $sale->customer_name }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.total') }}" role="cell">{{ format_currency($sale->total_amount) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.paid') }}" role="cell">{{ format_currency($sale->paid_amount) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.due') }}" role="cell">{{ format_currency($sale->due_amount) }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="6" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-data-available') }}</div></div>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

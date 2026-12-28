@@ -28,24 +28,25 @@
                 <p class="mb-0 px-5 py-6 text-center text-[13px] text-body">{{ __('system.no_results') }}</p>
             @else
                 <div class="overflow-x-auto max-md:p-3">
-                    <table class="report-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">{{ __('system.check') }}</th>
-                                <th scope="col">{{ __('system.status') }}</th>
-                                <th scope="col">{{ __('system.details') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th" role="columnheader">{{ __('system.check') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('system.status') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('system.details') }}</div>
+                            </div>
+                        </div>
+                        <div class="dl-body" role="rowgroup">
                             @foreach ($health['checks'] as $check)
-                                <tr wire:key="check-{{ $loop->index }}">
-                                    <td class="font-semibold" data-label="{{ __('system.check') }}">{{ $check['label'] }}</td>
-                                    <td data-label="{{ __('system.status') }}"><x-health-status :status="$check['status']" /></td>
-                                    <td class="text-body" data-label="{{ __('system.details') }}">{{ $check['message'] ?: $check['summary'] }}</td>
-                                </tr>
+                                <div class="dl-row" wire:key="check-{{ $loop->index }}" role="row">
+                                    <div class="dl-td font-semibold" data-label="{{ __('system.check') }}" role="cell">{{ $check['label'] }}</div>
+                                    <div class="dl-td" data-label="{{ __('system.status') }}" role="cell"><x-health-status :status="$check['status']" /></div>
+                                    <div class="dl-td text-body" data-label="{{ __('system.details') }}" role="cell">{{ $check['message'] ?: $check['summary'] }}</div>
+                                </div>
                             @endforeach
-                        </tbody>
-                    </table>
+                        </div>
+                    </div>
                 </div>
             @endif
         </x-report.panel>
@@ -67,33 +68,34 @@
                 <p class="mb-0 px-5 py-6 text-center text-[13px] text-body">{{ __('system.no_backup_destinations') }}</p>
             @else
                 <div class="overflow-x-auto max-md:p-3">
-                    <table class="report-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">{{ __('system.destination') }}</th>
-                                <th scope="col">{{ __('system.status') }}</th>
-                                <th scope="col" class="text-end">{{ __('system.backup_count') }}</th>
-                                <th scope="col">{{ __('system.newest_backup') }}</th>
-                                <th scope="col" class="text-end">{{ __('system.used_storage') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th" role="columnheader">{{ __('system.destination') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('system.status') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('system.backup_count') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('system.newest_backup') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('system.used_storage') }}</div>
+                            </div>
+                        </div>
+                        <div class="dl-body" role="rowgroup">
                             @foreach ($backups as $backup)
-                                <tr wire:key="backup-{{ $backup['disk'] }}">
-                                    <td class="font-semibold" data-label="{{ __('system.destination') }}">{{ $backup['name'] }} <span class="font-normal text-body">({{ $backup['disk'] }})</span></td>
-                                    <td data-label="{{ __('system.status') }}">
+                                <div class="dl-row" wire:key="backup-{{ $backup['disk'] }}" role="row">
+                                    <div class="dl-td font-semibold" data-label="{{ __('system.destination') }}" role="cell">{{ $backup['name'] }} <span class="font-normal text-body">({{ $backup['disk'] }})</span></div>
+                                    <div class="dl-td" data-label="{{ __('system.status') }}" role="cell">
                                         <x-health-status :status="! $backup['reachable'] ? 'crashed' : ($backup['healthy'] ? 'ok' : 'failed')" />
                                         @if ($backup['problem'])
                                             <div class="mt-1 text-[12.5px] text-body">{{ $backup['problem'] }}</div>
                                         @endif
-                                    </td>
-                                    <td class="text-end font-mono" data-label="{{ __('system.backup_count') }}">{{ $backup['count'] }}</td>
-                                    <td class="font-mono" data-label="{{ __('system.newest_backup') }}">{{ $backup['newest'] ?? '—' }}</td>
-                                    <td class="text-end font-mono" data-label="{{ __('system.used_storage') }}">{{ number_format($backup['used_storage_mb'], 2) }} MB</td>
-                                </tr>
+                                    </div>
+                                    <div class="dl-td text-end font-mono" data-label="{{ __('system.backup_count') }}" role="cell">{{ $backup['count'] }}</div>
+                                    <div class="dl-td font-mono" data-label="{{ __('system.newest_backup') }}" role="cell">{{ $backup['newest'] ?? '—' }}</div>
+                                    <div class="dl-td text-end font-mono" data-label="{{ __('system.used_storage') }}" role="cell">{{ number_format($backup['used_storage_mb'], 2) }} MB</div>
+                                </div>
                             @endforeach
-                        </tbody>
-                    </table>
+                        </div>
+                    </div>
                 </div>
             @endif
 

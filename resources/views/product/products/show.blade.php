@@ -140,78 +140,80 @@
                 {{-- Orders --}}
                 <x-report.panel :title="__('product.orders').' ('.$orders->count().')'">
                     <div class="overflow-x-auto max-md:p-3">
-                        <table class="report-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">{{ __('product.date') }}</th>
-                                    <th scope="col">{{ __('product.type') }}</th>
-                                    <th scope="col">{{ __('product.reference') }}</th>
-                                    <th scope="col">{{ __('product.customer') }}</th>
-                                    <th scope="col">{{ __('product.status') }}</th>
-                                    <th scope="col" class="!text-end">{{ __('product.quantity') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('product.date') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.type') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.reference') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.customer') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.status') }}</div>
+                                    <div class="dl-th !text-end" role="columnheader">{{ __('product.quantity') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse($orders as $order)
-                                    <tr>
-                                        <td data-label="{{ __('product.date') }}">{{ optional($order['date'])->format('d M Y H:i') }}</td>
-                                        <td data-label="{{ __('product.type') }}"><x-report.badge :tone="$tones[$order['badge']] ?? 'neutral'">{{ __('product.types.'.$order['type']) }}</x-report.badge></td>
-                                        <td class="font-mono font-semibold" data-label="{{ __('product.reference') }}">
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td" data-label="{{ __('product.date') }}" role="cell">{{ optional($order['date'])->format('d M Y H:i') }}</div>
+                                        <div class="dl-td" data-label="{{ __('product.type') }}" role="cell"><x-report.badge :tone="$tones[$order['badge']] ?? 'neutral'">{{ __('product.types.'.$order['type']) }}</x-report.badge></div>
+                                        <div class="dl-td font-mono font-semibold" data-label="{{ __('product.reference') }}" role="cell">
                                             @if($order['route'])
                                                 <a href="{{ $order['route'] }}">{{ $order['reference'] ?? '—' }}</a>
                                             @else
                                                 {{ $order['reference'] ?? '—' }}
                                             @endif
-                                        </td>
-                                        <td data-label="{{ __('product.customer') }}">{{ $order['party'] ?? '—' }}</td>
-                                        <td data-label="{{ __('product.status') }}"><x-report.badge><span class="capitalize">{{ $order['status'] ?? '—' }}</span></x-report.badge></td>
-                                        <td class="text-end font-mono" data-label="{{ __('product.quantity') }}">{{ $order['quantity'] }}</td>
-                                    </tr>
+                                        </div>
+                                        <div class="dl-td" data-label="{{ __('product.customer') }}" role="cell">{{ $order['party'] ?? '—' }}</div>
+                                        <div class="dl-td" data-label="{{ __('product.status') }}" role="cell"><x-report.badge><span class="capitalize">{{ $order['status'] ?? '—' }}</span></x-report.badge></div>
+                                        <div class="dl-td text-end font-mono" data-label="{{ __('product.quantity') }}" role="cell">{{ $order['quantity'] }}</div>
+                                    </div>
                                 @empty
-                                    <tr><td colspan="6" class="report-empty">{{ __('product.no_orders') }}</td></tr>
+                                    <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('product.no_orders') }}</div></div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </x-report.panel>
 
                 {{-- Transaction history --}}
                 <x-report.panel :title="__('product.transaction_history').' ('.$transactions->count().')'">
                     <div class="overflow-x-auto max-md:p-3">
-                        <table class="report-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">{{ __('product.date') }}</th>
-                                    <th scope="col">{{ __('product.type') }}</th>
-                                    <th scope="col">{{ __('product.reference') }}</th>
-                                    <th scope="col">{{ __('product.party') }}</th>
-                                    <th scope="col" class="!text-end">{{ __('product.quantity') }}</th>
-                                    <th scope="col" class="!text-end">{{ __('product.unit_price') }}</th>
-                                    <th scope="col" class="!text-end">{{ __('product.subtotal') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('product.date') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.type') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.reference') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.party') }}</div>
+                                    <div class="dl-th !text-end" role="columnheader">{{ __('product.quantity') }}</div>
+                                    <div class="dl-th !text-end" role="columnheader">{{ __('product.unit_price') }}</div>
+                                    <div class="dl-th !text-end" role="columnheader">{{ __('product.subtotal') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse($transactions as $transaction)
-                                    <tr>
-                                        <td data-label="{{ __('product.date') }}">{{ optional($transaction['date'])->format('d M Y H:i') }}</td>
-                                        <td data-label="{{ __('product.type') }}"><x-report.badge :tone="$tones[$transaction['badge']] ?? 'neutral'">{{ __('product.types.'.$transaction['type']) }}</x-report.badge></td>
-                                        <td class="font-mono font-semibold" data-label="{{ __('product.reference') }}">
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td" data-label="{{ __('product.date') }}" role="cell">{{ optional($transaction['date'])->format('d M Y H:i') }}</div>
+                                        <div class="dl-td" data-label="{{ __('product.type') }}" role="cell"><x-report.badge :tone="$tones[$transaction['badge']] ?? 'neutral'">{{ __('product.types.'.$transaction['type']) }}</x-report.badge></div>
+                                        <div class="dl-td font-mono font-semibold" data-label="{{ __('product.reference') }}" role="cell">
                                             @if($transaction['route'])
                                                 <a href="{{ $transaction['route'] }}">{{ $transaction['reference'] ?? '—' }}</a>
                                             @else
                                                 {{ $transaction['reference'] ?? '—' }}
                                             @endif
-                                        </td>
-                                        <td data-label="{{ __('product.party') }}">{{ $transaction['party'] ?? '—' }}</td>
-                                        <td class="text-end font-mono" data-label="{{ __('product.quantity') }}">{{ $transaction['quantity'] }}</td>
-                                        <td class="text-end font-mono" data-label="{{ __('product.unit_price') }}">{{ format_currency($transaction['unit_price']) }}</td>
-                                        <td class="text-end font-mono font-semibold" data-label="{{ __('product.subtotal') }}">{{ format_currency($transaction['sub_total']) }}</td>
-                                    </tr>
+                                        </div>
+                                        <div class="dl-td" data-label="{{ __('product.party') }}" role="cell">{{ $transaction['party'] ?? '—' }}</div>
+                                        <div class="dl-td text-end font-mono" data-label="{{ __('product.quantity') }}" role="cell">{{ $transaction['quantity'] }}</div>
+                                        <div class="dl-td text-end font-mono" data-label="{{ __('product.unit_price') }}" role="cell">{{ format_currency($transaction['unit_price']) }}</div>
+                                        <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('product.subtotal') }}" role="cell">{{ format_currency($transaction['sub_total']) }}</div>
+                                    </div>
                                 @empty
-                                    <tr><td colspan="7" class="report-empty">{{ __('product.no_transactions') }}</td></tr>
+                                    <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('product.no_transactions') }}</div></div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </x-report.panel>
             </div>

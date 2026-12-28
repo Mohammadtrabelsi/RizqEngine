@@ -23,32 +23,33 @@
         </x-report.panel>
         <x-report.panel :title="__('general.products')">
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('general.product') }}</th>
-                            <th scope="col">{{ __('product.product_code') }}</th>
-                            <th scope="col" class="!text-end">{{ __('adjustment.quantity') }}</th>
-                            <th scope="col">{{ __('adjustment.type') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('general.product') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('product.product_code') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('adjustment.quantity') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('adjustment.type') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @foreach($adjustment->adjustedProducts as $adjustedProduct)
-                            <tr>
-                                <td class="font-semibold" data-label="{{ __('general.product') }}">{{ translatable_string($adjustedProduct->product->product_name) }}</td>
-                                <td class="font-mono" data-label="{{ __('product.product_code') }}">{{ $adjustedProduct->product->product_code }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('adjustment.quantity') }}">{{ $adjustedProduct->quantity }}</td>
-                                <td data-label="{{ __('adjustment.type') }}">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('general.product') }}" role="cell">{{ translatable_string($adjustedProduct->product->product_name) }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('product.product_code') }}" role="cell">{{ $adjustedProduct->product->product_code }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('adjustment.quantity') }}" role="cell">{{ $adjustedProduct->quantity }}</div>
+                                <div class="dl-td" data-label="{{ __('adjustment.type') }}" role="cell">
                                     @if($adjustedProduct->type == 'add')
                                         <x-report.badge tone="ok">(+) {{ __('adjustment.addition') }}</x-report.badge>
                                     @else
                                         <x-report.badge tone="danger">(-) {{ __('adjustment.subtraction') }}</x-report.badge>
                                     @endif
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforeach
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

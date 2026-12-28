@@ -139,7 +139,8 @@
                         <span class="tag tag-neutral bg-canvas text-ink border-hairline">{{ $recent_sales->count() }} {{ __('general.recent') }}</span>
                     </div>
 
-                    <div class="row g-4">
+                    <x-ui.view-toggle />
+                    <div class="data-grid row g-4">
                         @forelse($recent_sales as $sale)
                             <div class="col-xl-4 col-lg-6">
                                 <div class="card bg-white border rounded-lg shadow-sm h-100 p-3">

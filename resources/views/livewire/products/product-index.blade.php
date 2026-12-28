@@ -131,7 +131,8 @@
     </div>
 
     <div class="d-flex justify-content-center mb-3">{{ $products->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
+    <x-ui.view-toggle />
+    <div class="data-grid row">
         @forelse($products as $product)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="product-{{ $product->id }}">
                 <div class="card h-100 border-0 shadow-sm card-lift">

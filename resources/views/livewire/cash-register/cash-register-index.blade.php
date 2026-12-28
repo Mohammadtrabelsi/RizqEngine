@@ -124,37 +124,32 @@
                         {{-- Ledger --}}
                         {{-- Stacked cards on small screens, aligned columns from md up. --}}
                         <div>
-                            <div class="hidden md:grid md:grid-cols-5 md:gap-3 rounded-md bg-surface-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted">
-                                <div>{{ __('cash_register.date') }}</div>
-                                <div>{{ __('cash_register.type') }}</div>
-                                <div>{{ __('cash_register.reference') }}</div>
-                                <div>{{ __('cash_register.customer') }}</div>
-                                <div class="text-end">{{ __('cash_register.amount') }}</div>
-                            </div>
-
+                            <x-ui.view-toggle />
+                            <div class="data-list">
+                            <div class="dl-body" role="list">
                             @forelse($transactions as $operation)
-                                <div wire:key="op-{{ $operation->type }}-{{ $operation->id }}" class="grid grid-cols-2 items-center gap-x-3 gap-y-2 border-b border-hairline px-3 py-3 hover:bg-surface-2 md:grid-cols-5">
-                                    <div>{{ \Illuminate\Support\Carbon::parse($operation->date)->format('Y-m-d') }}</div>
-                                    <div class="text-end md:text-start">
+                                <div wire:key="op-{{ $operation->type }}-{{ $operation->id }}" class="dl-row" role="listitem">
+                                    <div class="dl-td" data-label="{{ __('cash_register.date') }}">{{ \Illuminate\Support\Carbon::parse($operation->date)->format('Y-m-d') }}</div>
+                                    <div class="dl-td" data-label="{{ __('cash_register.type') }}">
                                         @if($operation->type === 'sale')
                                             <x-state-badge state="Selling" :label="__('cash_register.selling')" />
                                         @else
                                             <x-state-badge state="Ordering" :label="__('cash_register.ordering')" />
                                         @endif
                                     </div>
-                                    <div class="break-words">
-                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.reference') }}</span>
+                                    <div class="dl-td break-words" data-label="{{ __('cash_register.reference') }}">
                                         {{ $operation->reference ?: '—' }}
                                     </div>
-                                    <div class="break-words text-end md:text-start">
-                                        <span class="block text-xs text-muted md:hidden">{{ __('cash_register.customer') }}</span>
+                                    <div class="dl-td break-words" data-label="{{ __('cash_register.customer') }}">
                                         {{ $operation->customer_name }}
                                     </div>
-                                    <div class="col-span-2 text-end font-semibold md:col-span-1 md:font-normal">{{ number_format($operation->total_amount / 100, 2) }}</div>
+                                    <div class="dl-td font-semibold" data-label="{{ __('cash_register.amount') }}">{{ number_format($operation->total_amount / 100, 2) }}</div>
                                 </div>
                             @empty
-                                <div class="py-3 text-center text-muted">{{ __('cash_register.no_transactions') }}</div>
+                                <div class="dl-full py-3 text-center text-muted">{{ __('cash_register.no_transactions') }}</div>
                             @endforelse
+                            </div>
+                            </div>
                         </div>
                         <div class="d-flex justify-content-center mt-3">{{ $transactions->links('pagination::bootstrap-5') }}</div>
                     </div>
@@ -167,7 +162,8 @@
                         <h5 class="mb-0"><i class="bi bi-clock-history text-primary"></i> {{ __('cash_register.history') }}</h5>
                     </div>
                     <div class="flex-auto p-2">
-                        <div class="row">
+                        <x-ui.view-toggle />
+                        <div class="data-grid row">
                             @forelse($sessions as $session)
                                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="session-{{ $session->id }}">
                                     <div class="card h-100">

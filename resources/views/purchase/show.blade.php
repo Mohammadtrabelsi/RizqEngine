@@ -68,32 +68,33 @@
                 @can('access_purchase_payments')
                     <x-report.panel :title="__('purchase.payments').' ('.$purchase->purchasePayments->count().')'">
                         <div class="overflow-x-auto max-md:p-3">
-                            <table class="report-table">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">{{ __('purchase.date') }}</th>
-                                        <th scope="col">{{ __('purchase.reference') }}</th>
-                                        <th scope="col">{{ __('purchase.payment_method') }}</th>
-                                        <th scope="col" class="!text-end">{{ __('purchase.amount') }}</th>
-                                        <th scope="col" class="print:hidden"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
+                            <x-ui.view-toggle />
+                            <div class="data-list" role="table">
+                                <div class="dl-head" role="rowgroup">
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-th" role="columnheader">{{ __('purchase.date') }}</div>
+                                        <div class="dl-th" role="columnheader">{{ __('purchase.reference') }}</div>
+                                        <div class="dl-th" role="columnheader">{{ __('purchase.payment_method') }}</div>
+                                        <div class="dl-th !text-end" role="columnheader">{{ __('purchase.amount') }}</div>
+                                        <div class="dl-th print:hidden" role="columnheader"></div>
+                                    </div>
+                                </div>
+                                <div class="dl-body" role="rowgroup">
                                     @forelse($purchase->purchasePayments as $payment)
-                                        <tr>
-                                            <td data-label="{{ __('purchase.date') }}">{{ $payment->date }}</td>
-                                            <td class="font-mono font-semibold" data-label="{{ __('purchase.reference') }}">{{ $payment->reference }}</td>
-                                            <td data-label="{{ __('purchase.payment_method') }}">{{ $payment->payment_method ?: '—' }}</td>
-                                            <td class="!text-end font-mono" data-label="{{ __('purchase.amount') }}">{{ format_currency($payment->amount) }}</td>
-                                            <td class="!text-end print:hidden">
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-td" data-label="{{ __('purchase.date') }}" role="cell">{{ $payment->date }}</div>
+                                            <div class="dl-td font-mono font-semibold" data-label="{{ __('purchase.reference') }}" role="cell">{{ $payment->reference }}</div>
+                                            <div class="dl-td" data-label="{{ __('purchase.payment_method') }}" role="cell">{{ $payment->payment_method ?: '—' }}</div>
+                                            <div class="dl-td !text-end font-mono" data-label="{{ __('purchase.amount') }}" role="cell">{{ format_currency($payment->amount) }}</div>
+                                            <div class="dl-td !text-end print:hidden" role="cell">
                                                 <a href="{{ route('purchase-payments.edit', [$purchase->id, $payment->id]) }}" class="btn btn-outline btn-sm" title="{{ __('purchase.edit') }}"><i class="bi bi-pencil"></i></a>
-                                            </td>
-                                        </tr>
+                                            </div>
+                                        </div>
                                     @empty
-                                        <tr><td colspan="5" class="report-empty">{{ __('supplier.no_payments') }}</td></tr>
+                                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('supplier.no_payments') }}</div></div>
                                     @endforelse
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
                         </div>
                     </x-report.panel>
                 @endcan

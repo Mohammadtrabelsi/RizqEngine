@@ -43,7 +43,8 @@
             </div>
         </div>
 
-        <div class="row">
+        <x-ui.view-toggle />
+        <div class="data-grid row">
             @forelse($budgets as $budget)
                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="budget-{{ $budget->id }}">
                     <div class="card h-100">

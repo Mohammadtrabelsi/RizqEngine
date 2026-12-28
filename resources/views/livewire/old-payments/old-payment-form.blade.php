@@ -57,36 +57,37 @@
                     @if($customer_id !== '')
                         <x-ui.card class="[&_h2]:!m-0 [&_h2]:!text-base" :padding="false" :title="__('old_payments.outstanding')">
                             <div class="block w-full overflow-x-auto">
-                                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                                        <tr>
-                                            <th class="text-start">{{ __('old_payments.sale') }}</th>
-                                            <th class="text-start">{{ __('old_payments.date') }}</th>
-                                            <th class="text-end">{{ __('old_payments.due') }}</th>
-                                            <th class="text-end">{{ __('old_payments.will_pay') }}</th>
-                                            <th class="text-end">{{ __('old_payments.remaining') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-line">
+                                <x-ui.view-toggle />
+                                <div class="data-list" role="table">
+                                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-th text-start" role="columnheader">{{ __('old_payments.sale') }}</div>
+                                            <div class="dl-th text-start" role="columnheader">{{ __('old_payments.date') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('old_payments.due') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('old_payments.will_pay') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('old_payments.remaining') }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="dl-body divide-y divide-line" role="rowgroup">
                                         @forelse($allocation as $row)
-                                            <tr class="{{ $row['paid'] > 0 ? 'bg-tone-success-soft' : '' }}" wire:key="sale-{{ $row['sale']->id }}">
-                                                <td class="font-mono font-semibold whitespace-nowrap">{{ $row['sale']->reference }}</td>
-                                                <td class="whitespace-nowrap text-muted">{{ \Illuminate\Support\Carbon::parse($row['sale']->date)->format('Y-m-d') }}</td>
-                                                <td class="text-end font-mono whitespace-nowrap">{{ format_currency($row['due'] / 100) }}</td>
-                                                <td class="text-end font-mono whitespace-nowrap {{ $row['paid'] > 0 ? 'text-tone-success font-semibold' : 'text-muted' }}">{{ format_currency($row['paid'] / 100) }}</td>
-                                                <td class="text-end font-mono whitespace-nowrap">
+                                            <div class="dl-row {{ $row['paid'] > 0 ? 'bg-tone-success-soft' : '' }}" wire:key="sale-{{ $row['sale']->id }}" role="row">
+                                                <div class="dl-td font-mono font-semibold whitespace-nowrap" data-label="{{ __('old_payments.sale') }}" role="cell">{{ $row['sale']->reference }}</div>
+                                                <div class="dl-td whitespace-nowrap text-muted" data-label="{{ __('old_payments.date') }}" role="cell">{{ \Illuminate\Support\Carbon::parse($row['sale']->date)->format('Y-m-d') }}</div>
+                                                <div class="dl-td text-end font-mono whitespace-nowrap" data-label="{{ __('old_payments.due') }}" role="cell">{{ format_currency($row['due'] / 100) }}</div>
+                                                <div class="dl-td text-end font-mono whitespace-nowrap {{ $row['paid'] > 0 ? 'text-tone-success font-semibold' : 'text-muted' }}" data-label="{{ __('old_payments.will_pay') }}" role="cell">{{ format_currency($row['paid'] / 100) }}</div>
+                                                <div class="dl-td text-end font-mono whitespace-nowrap" data-label="{{ __('old_payments.remaining') }}" role="cell">
                                                     @if($row['remaining'] > 0)
                                                         <span class="text-tone-danger">{{ format_currency($row['remaining'] / 100) }}</span>
                                                     @else
                                                         <span class="inline-flex rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold text-tone-success">{{ __('old_payments.settled') }}</span>
                                                     @endif
-                                                </td>
-                                            </tr>
+                                                </div>
+                                            </div>
                                         @empty
-                                            <tr><td colspan="5" class="!py-10 text-center text-muted">{{ __('old_payments.nothing_due') }}</td></tr>
+                                            <div class="dl-row" role="row"><div class="dl-td dl-full !py-10 text-center text-muted" role="cell">{{ __('old_payments.nothing_due') }}</div></div>
                                         @endforelse
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
                             </div>
                         </x-ui.card>
                     @endif

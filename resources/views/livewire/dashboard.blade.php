@@ -101,23 +101,23 @@
                         @endif
                     </div>
 
-                    <div class="grid grid-cols-[1fr_1.2fr_0.8fr_0.9fr] gap-3 bg-canvas px-5 py-[11px] font-mono text-[10.5px] font-semibold tracking-[0.1em] text-body">
-                        <span>{{ __('dash.col.ref') }}</span><span>{{ __('dash.col.customer') }}</span>
-                        <span>{{ __('dash.col.status') }}</span><span class="text-right">{{ __('dash.col.total') }}</span>
-                    </div>
-
+                    <x-ui.view-toggle />
+                    <div class="data-list">
+                    <div class="dl-body" role="list">
                     @forelse ($this->recentTransactions as $tx)
-                        <div class="grid grid-cols-[1fr_1.2fr_0.8fr_0.9fr] items-center gap-3 border-t border-hairline px-5 py-3.5 text-[13.5px]">
-                            <span class="font-mono text-ink-3">{{ $tx['reference'] }}</span>
-                            <span class="truncate font-semibold">{{ $tx['customer'] }}</span>
-                            <span><x-status-pill :status="$tx['status']" /></span>
-                            <span @class(['text-right font-mono font-semibold', 'text-danger' => $tx['total'] < 0])>
+                        <div class="dl-row text-[13.5px]" role="listitem">
+                            <span class="dl-td font-mono text-ink-3" data-label="{{ __('dash.col.ref') }}">{{ $tx['reference'] }}</span>
+                            <span class="dl-td truncate font-semibold" data-label="{{ __('dash.col.customer') }}">{{ $tx['customer'] }}</span>
+                            <span class="dl-td" data-label="{{ __('dash.col.status') }}"><x-status-pill :status="$tx['status']" /></span>
+                            <span data-label="{{ __('dash.col.total') }}" @class(['dl-td font-mono font-semibold', 'text-danger' => $tx['total'] < 0])>
                                 {{ $this->money($tx['total']) }}
                             </span>
                         </div>
                     @empty
-                        <p class="border-t border-hairline px-5 py-6 text-center text-[13px] text-muted">{{ __('dash.walk_in') }}</p>
+                        <p class="dl-full border-t border-hairline px-5 py-6 text-center text-[13px] text-muted">{{ __('dash.walk_in') }}</p>
                     @endforelse
+                    </div>
+                    </div>
                 </section>
 
                 <section class="overflow-hidden rounded-card border border-hairline bg-white">
@@ -128,6 +128,8 @@
                         @endif
                     </div>
 
+                    <x-ui.view-toggle />
+                    <div class="data-grid">
                     @foreach ($this->restockQueue as $item)
                         <div class="flex items-center justify-between gap-3 border-b border-hairline px-5 py-3.5">
                             <div class="min-w-0">
@@ -141,6 +143,7 @@
                             ])>{{ $item['stock'] }}</span>
                         </div>
                     @endforeach
+                    </div>
 
                     @if (\Illuminate\Support\Facades\Route::has('purchases.create'))
                         <div class="px-5 py-4">

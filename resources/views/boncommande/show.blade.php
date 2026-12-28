@@ -76,37 +76,38 @@
 
         <x-report.panel :title="__('general.products')">
             <div class="overflow-x-auto">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>{{ __('general.product') }}</th>
-                            <th class="!text-end">{{ __('boncommande.net_unit_price') }}</th>
-                            <th class="!text-center">{{ __('boncommande.quantity') }}</th>
-                            <th class="!text-end">{{ __('boncommande.discount') }}</th>
-                            <th class="!text-end">{{ __('boncommande.tax') }}</th>
-                            <th class="!text-end">{{ __('boncommande.sub_total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">#</div>
+                            <div class="dl-th" role="columnheader">{{ __('general.product') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('boncommande.net_unit_price') }}</div>
+                            <div class="dl-th !text-center" role="columnheader">{{ __('boncommande.quantity') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('boncommande.discount') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('boncommande.tax') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('boncommande.sub_total') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @foreach($bonCommande->bonCommandeDetails as $item)
-                            <tr>
-                                <td data-label="#">{{ $loop->iteration }}</td>
-                                <td data-label="{{ __('general.product') }}">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td" data-label="#" role="cell">{{ $loop->iteration }}</div>
+                                <div class="dl-td" data-label="{{ __('general.product') }}" role="cell">
                                     <div>
                                         <div class="font-semibold">{{ $item->product_name }}</div>
                                         <span class="font-mono text-[11px] text-body">{{ $item->product_code }}</span>
                                     </div>
-                                </td>
-                                <td class="!text-end font-mono" data-label="{{ __('boncommande.net_unit_price') }}">{{ format_currency($item->unit_price) }}</td>
-                                <td class="!text-center font-mono" data-label="{{ __('boncommande.quantity') }}">{{ $item->quantity }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('boncommande.discount') }}">{{ format_currency($item->product_discount_amount) }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('boncommande.tax') }}">{{ format_currency($item->product_tax_amount) }}</td>
-                                <td class="!text-end font-mono font-semibold" data-label="{{ __('boncommande.sub_total') }}">{{ format_currency($item->sub_total) }}</td>
-                            </tr>
+                                </div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('boncommande.net_unit_price') }}" role="cell">{{ format_currency($item->unit_price) }}</div>
+                                <div class="dl-td !text-center font-mono" data-label="{{ __('boncommande.quantity') }}" role="cell">{{ $item->quantity }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('boncommande.discount') }}" role="cell">{{ format_currency($item->product_discount_amount) }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('boncommande.tax') }}" role="cell">{{ format_currency($item->product_tax_amount) }}</div>
+                                <div class="dl-td !text-end font-mono font-semibold" data-label="{{ __('boncommande.sub_total') }}" role="cell">{{ format_currency($item->sub_total) }}</div>
+                            </div>
                         @endforeach
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
 

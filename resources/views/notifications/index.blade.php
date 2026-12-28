@@ -11,7 +11,8 @@
             </form>
         </div>
 
-        <div class="overflow-hidden rounded-card border border-hairline bg-white">
+        <x-ui.view-toggle />
+        <div class="data-grid overflow-hidden rounded-card border border-hairline bg-white">
             @forelse ($notifications as $notification)
                 @include('notifications._item')
             @empty

@@ -56,37 +56,38 @@
 
         <x-report.panel :title="__('general.products')">
             <div class="overflow-x-auto">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>{{ __('general.product') }}</th>
-                            <th class="!text-end">{{ __('sales.net_unit_price') }}</th>
-                            <th class="!text-center">{{ __('sales.quantity') }}</th>
-                            <th class="!text-end">{{ __('sales.discount') }}</th>
-                            <th class="!text-end">{{ __('sales.tax') }}</th>
-                            <th class="!text-end">{{ __('sales.sub_total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">#</div>
+                            <div class="dl-th" role="columnheader">{{ __('general.product') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('sales.net_unit_price') }}</div>
+                            <div class="dl-th !text-center" role="columnheader">{{ __('sales.quantity') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('sales.discount') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('sales.tax') }}</div>
+                            <div class="dl-th !text-end" role="columnheader">{{ __('sales.sub_total') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @foreach($sale->saleDetails as $item)
-                            <tr>
-                                <td data-label="#">{{ $loop->iteration }}</td>
-                                <td data-label="{{ __('general.product') }}">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td" data-label="#" role="cell">{{ $loop->iteration }}</div>
+                                <div class="dl-td" data-label="{{ __('general.product') }}" role="cell">
                                     <div>
                                         <div class="font-semibold">{{ $item->product_name }}</div>
                                         <span class="font-mono text-[11px] text-body">{{ $item->product_code }}</span>
                                     </div>
-                                </td>
-                                <td class="!text-end font-mono" data-label="{{ __('sales.net_unit_price') }}">{{ format_currency($item->unit_price) }}</td>
-                                <td class="!text-center font-mono" data-label="{{ __('sales.quantity') }}">{{ $item->quantity }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('sales.discount') }}">{{ format_currency($item->product_discount_amount) }}</td>
-                                <td class="!text-end font-mono" data-label="{{ __('sales.tax') }}">{{ format_currency($item->product_tax_amount) }}</td>
-                                <td class="!text-end font-mono font-semibold" data-label="{{ __('sales.sub_total') }}">{{ format_currency($item->sub_total) }}</td>
-                            </tr>
+                                </div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('sales.net_unit_price') }}" role="cell">{{ format_currency($item->unit_price) }}</div>
+                                <div class="dl-td !text-center font-mono" data-label="{{ __('sales.quantity') }}" role="cell">{{ $item->quantity }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('sales.discount') }}" role="cell">{{ format_currency($item->product_discount_amount) }}</div>
+                                <div class="dl-td !text-end font-mono" data-label="{{ __('sales.tax') }}" role="cell">{{ format_currency($item->product_tax_amount) }}</div>
+                                <div class="dl-td !text-end font-mono font-semibold" data-label="{{ __('sales.sub_total') }}" role="cell">{{ format_currency($item->sub_total) }}</div>
+                            </div>
                         @endforeach
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
 

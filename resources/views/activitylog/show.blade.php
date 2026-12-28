@@ -25,24 +25,25 @@
             <x-report.panel :title="__('activitylog.attribute_changes')">
                 @if(count($changeSet['keys']))
                     <div class="overflow-x-auto max-md:p-3">
-                        <table class="report-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col"></th>
-                                    <th scope="col">{{ __('activitylog.old_value') }}</th>
-                                    <th scope="col">{{ __('activitylog.new_value') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader"></div>
+                                    <div class="dl-th" role="columnheader">{{ __('activitylog.old_value') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('activitylog.new_value') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @foreach($changeSet['keys'] as $key)
-                                    <tr>
-                                        <td class="font-semibold">{{ \Illuminate\Support\Str::headline($key) }}</td>
-                                        <td class="break-all text-danger" data-label="{{ __('activitylog.old_value') }}">{{ is_array($changeSet['old'][$key] ?? null) ? json_encode($changeSet['old'][$key]) : ($changeSet['old'][$key] ?? '—') }}</td>
-                                        <td class="break-all text-ok" data-label="{{ __('activitylog.new_value') }}">{{ is_array($changeSet['new'][$key] ?? null) ? json_encode($changeSet['new'][$key]) : ($changeSet['new'][$key] ?? '—') }}</td>
-                                    </tr>
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td font-semibold" role="cell">{{ \Illuminate\Support\Str::headline($key) }}</div>
+                                        <div class="dl-td break-all text-danger" data-label="{{ __('activitylog.old_value') }}" role="cell">{{ is_array($changeSet['old'][$key] ?? null) ? json_encode($changeSet['old'][$key]) : ($changeSet['old'][$key] ?? '—') }}</div>
+                                        <div class="dl-td break-all text-ok" data-label="{{ __('activitylog.new_value') }}" role="cell">{{ is_array($changeSet['new'][$key] ?? null) ? json_encode($changeSet['new'][$key]) : ($changeSet['new'][$key] ?? '—') }}</div>
+                                    </div>
                                 @endforeach
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 @else
                     <p class="m-0 px-5 py-4 text-sm text-body">{{ __('activitylog.no_attribute_changes') }}</p>

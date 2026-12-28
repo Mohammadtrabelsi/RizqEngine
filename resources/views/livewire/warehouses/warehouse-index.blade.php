@@ -40,7 +40,8 @@
             </div>
         </x-ui.card>
 
-        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <x-ui.view-toggle />
+        <div class="data-grid grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             @forelse($warehouses as $warehouse)
                 <x-ui.card class="flex h-full flex-col [&>div]:flex-1 [&_h2]:!m-0 [&_h2]:!text-base" wire:key="warehouse-{{ $warehouse->id }}">
                     <x-slot:header>

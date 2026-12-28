@@ -36,7 +36,8 @@
     </div>
 
     <div class="d-flex justify-content-center mb-3">{{ $adjustments->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
+    <x-ui.view-toggle />
+    <div class="data-grid row">
         @forelse($adjustments as $adjustment)
             <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="adjustment-{{ $adjustment->id }}">
                 <div class="card h-100">

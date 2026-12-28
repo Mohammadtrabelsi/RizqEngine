@@ -36,30 +36,31 @@
                     <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card bg-transparent fw-semibold">{{ __('finance.fixed_payments') }}</div>
                     <div class="flex-auto p-2">
                         <div class="block w-full overflow-x-auto mb-3">
-                            <table class="report-table">
-                                <thead><tr>
-                                    <th>{{ __('finance.label') }}</th>
-                                    <th>{{ __('finance.category') }}</th>
-                                    <th class="text-end">{{ __('finance.amount') }}</th>
-                                    <th></th>
-                                </tr></thead>
-                                <tbody>
+                            <x-ui.view-toggle />
+                            <div class="data-list" role="table">
+                                <div class="dl-head" role="rowgroup"><div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('finance.label') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('finance.category') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('finance.amount') }}</div>
+                                    <div class="dl-th" role="columnheader"></div>
+                                </div></div>
+                                <div class="dl-body" role="rowgroup">
                                     @forelse($fixedPayments as $payment)
-                                        <tr wire:key="fp-{{ $payment->id }}">
-                                            <td>{{ $payment->label }}
+                                        <div class="dl-row" wire:key="fp-{{ $payment->id }}" role="row">
+                                            <div class="dl-td" data-label="{{ __('finance.label') }}" role="cell">{{ $payment->label }}
                                                 @if($payment->hasInvoice)
                                                     <a href="{{ \Illuminate\Support\Facades\Storage::url($payment->invoice_path) }}" target="_blank" title="{{ __('finance.invoice') }}"><i class="bi bi-paperclip"></i></a>
                                                 @endif
-                                            </td>
-                                            <td><span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ __('finance.cat_'.$payment->category) }}</span></td>
-                                            <td class="text-end">{{ number_format($payment->amount, 2) }}</td>
-                                            <td class="text-end"><button class="btn btn-sm btn-outline-danger" wire:click="deleteFixedPayment({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button></td>
-                                        </tr>
+                                            </div>
+                                            <div class="dl-td" data-label="{{ __('finance.category') }}" role="cell"><span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ __('finance.cat_'.$payment->category) }}</span></div>
+                                            <div class="dl-td text-end" data-label="{{ __('finance.amount') }}" role="cell">{{ number_format($payment->amount, 2) }}</div>
+                                            <div class="dl-td text-end" role="cell"><button class="btn btn-sm btn-outline-danger" wire:click="deleteFixedPayment({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button></div>
+                                        </div>
                                     @empty
-                                        <tr><td colspan="4" class="text-center text-muted">{{ __('finance.no_payments') }}</td></tr>
+                                        <div class="dl-row" role="row"><div class="dl-td dl-full text-center text-muted" role="cell">{{ __('finance.no_payments') }}</div></div>
                                     @endforelse
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
                         </div>
 
                         {{-- Inline add --}}
@@ -104,33 +105,34 @@
                     </div>
                     <div class="flex-auto p-2">
                         <div class="block w-full overflow-x-auto">
-                            <table class="report-table">
-                                <thead><tr>
-                                    <th>{{ __('finance.reference') }}</th>
-                                    <th>{{ __('finance.date') }}</th>
-                                    <th>{{ __('finance.location') }}</th>
-                                    <th class="text-end">{{ __('finance.total') }}</th>
-                                    <th></th>
-                                </tr></thead>
-                                <tbody>
+                            <x-ui.view-toggle />
+                            <div class="data-list" role="table">
+                                <div class="dl-head" role="rowgroup"><div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('finance.reference') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('finance.date') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('finance.location') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('finance.total') }}</div>
+                                    <div class="dl-th" role="columnheader"></div>
+                                </div></div>
+                                <div class="dl-body" role="rowgroup">
                                     @forelse($outings as $outing)
-                                        <tr wire:key="out-{{ $outing->id }}">
-                                            <td>{{ $outing->reference }}</td>
-                                            <td>{{ $outing->date->format('d/m') }}</td>
-                                            <td>{{ $outing->location }}</td>
-                                            <td class="text-end">{{ number_format($outing->total(), 2) }}</td>
-                                            <td class="text-end">
+                                        <div class="dl-row" wire:key="out-{{ $outing->id }}" role="row">
+                                            <div class="dl-td" data-label="{{ __('finance.reference') }}" role="cell">{{ $outing->reference }}</div>
+                                            <div class="dl-td" data-label="{{ __('finance.date') }}" role="cell">{{ $outing->date->format('d/m') }}</div>
+                                            <div class="dl-td" data-label="{{ __('finance.location') }}" role="cell">{{ $outing->location }}</div>
+                                            <div class="dl-td text-end" data-label="{{ __('finance.total') }}" role="cell">{{ number_format($outing->total(), 2) }}</div>
+                                            <div class="dl-td text-end" role="cell">
                                                 @if($outing->hasVoucher())
                                                     <a href="{{ \Illuminate\Support\Facades\Storage::url($outing->voucher_path) }}" target="_blank" class="btn btn-sm btn-secondary"><i class="bi bi-file-earmark-pdf"></i></a>
                                                 @endif
                                                 <a href="{{ route('outings.edit', $outing) }}" class="btn btn-sm btn-outline"><i class="bi bi-pencil"></i></a>
-                                            </td>
-                                        </tr>
+                                            </div>
+                                        </div>
                                     @empty
-                                        <tr><td colspan="5" class="text-center text-muted">{{ __('finance.no_outings') }}</td></tr>
+                                        <div class="dl-row" role="row"><div class="dl-td dl-full text-center text-muted" role="cell">{{ __('finance.no_outings') }}</div></div>
                                     @endforelse
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

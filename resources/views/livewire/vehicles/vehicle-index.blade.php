@@ -33,22 +33,23 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('vehicles.registration') }}</th>
-                            <th scope="col">{{ __('vehicles.brand') }}</th>
-                            <th scope="col">{{ __('vehicles.model') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('vehicles.registration') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('vehicles.brand') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('vehicles.model') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($vehicles as $vehicle)
-                            <tr wire:key="vehicle-{{ $vehicle->id }}">
-                                <td class="font-mono font-semibold" data-label="{{ __('vehicles.registration') }}">{{ $vehicle->registration }}</td>
-                                <td data-label="{{ __('vehicles.brand') }}">{{ $vehicle->brand ?: '—' }}</td>
-                                <td data-label="{{ __('vehicles.model') }}">{{ $vehicle->model ?: '—' }}</td>
-                                <td class="text-end">
+                            <div class="dl-row" wire:key="vehicle-{{ $vehicle->id }}" role="row">
+                                <div class="dl-td font-mono font-semibold" data-label="{{ __('vehicles.registration') }}" role="cell">{{ $vehicle->registration }}</div>
+                                <div class="dl-td" data-label="{{ __('vehicles.brand') }}" role="cell">{{ $vehicle->brand ?: '—' }}</div>
+                                <div class="dl-td" data-label="{{ __('vehicles.model') }}" role="cell">{{ $vehicle->model ?: '—' }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         @can('edit_vehicles')
                                             <a href="{{ route('vehicles.edit', $vehicle) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
@@ -57,13 +58,13 @@
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $vehicle->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="4" class="report-empty">{{ __('vehicles.no_vehicles_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('vehicles.no_vehicles_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

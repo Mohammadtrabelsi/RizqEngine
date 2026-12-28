@@ -36,30 +36,31 @@
 
         <x-report.panel :paginator="$information">
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('report.reference') }}</th>
-                            <th scope="col">{{ __('report.date') }}</th>
-                            <th scope="col">{{ ucwords(str_replace('_', ' ', $payments)) }}</th>
-                            <th scope="col">{{ __('reports.payment_method') }}</th>
-                            <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('report.date') }}</div>
+                            <div class="dl-th" role="columnheader">{{ ucwords(str_replace('_', ' ', $payments)) }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('reports.payment_method') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('report.total') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($information as $data)
-                            <tr>
-                                <td class="font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $data->reference }}</td>
-                                <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</td>
-                                <td class="font-semibold" data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}">@if($payments == 'sale') {{ $data->sale->reference }} @elseif($payments == 'purchase') {{ $data->purchase->reference }} @elseif($payments == 'sale_return') {{ $data->saleReturn->reference }} @elseif($payments == 'purchase_return') {{ $data->purchaseReturn->reference }} @endif</td>
-                                <td data-label="{{ __('reports.payment_method') }}">{{ $data->payment_method }}</td>
-                                <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($data->amount) }}</td>
-                            </tr>
+                            <div class="dl-row" role="row">
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('report.reference') }}" role="cell">{{ $data->reference }}</div>
+                                <div class="dl-td" data-label="{{ __('report.date') }}" role="cell">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</div>
+                                <div class="dl-td font-semibold" data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}" role="cell">@if($payments == 'sale') {{ $data->sale->reference }} @elseif($payments == 'purchase') {{ $data->purchase->reference }} @elseif($payments == 'sale_return') {{ $data->saleReturn->reference }} @elseif($payments == 'purchase_return') {{ $data->purchaseReturn->reference }} @endif</div>
+                                <div class="dl-td" data-label="{{ __('reports.payment_method') }}" role="cell">{{ $data->payment_method }}</div>
+                                <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('report.total') }}" role="cell">{{ format_currency($data->amount) }}</div>
+                            </div>
                         @empty
-                            <tr><td colspan="5" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-data-available') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
         </div>

@@ -261,3 +261,34 @@ document.addEventListener('click', (event) => {
     }
     input.value = current.join(', ');
 });
+
+// --- List / card view (x-ui.view-toggle) -----------------------------------
+// One preference for every list, remembered in this browser. The attribute on
+// <html> is set before first paint by includes/view-mode.blade.php.
+function applyView(view) {
+    document.documentElement.dataset.view = view;
+    document.querySelectorAll('[data-view-set]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.viewSet === view));
+    });
+}
+
+function savedView() {
+    try {
+        return localStorage.getItem('view') === 'list' ? 'list' : 'card';
+    } catch (e) {
+        return document.documentElement.dataset.view || 'card';
+    }
+}
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-view-set]');
+    if (!button) return;
+    try {
+        localStorage.setItem('view', button.dataset.viewSet);
+    } catch (e) {
+        // Storage blocked: the choice lasts for this page only.
+    }
+    applyView(button.dataset.viewSet);
+});
+document.addEventListener('DOMContentLoaded', () => applyView(savedView()));
+document.addEventListener('livewire:navigated', () => applyView(savedView()));

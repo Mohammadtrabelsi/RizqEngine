@@ -54,4 +54,7 @@ return [
     'view-all-products' => 'عرض جميع المنتجات',
     'yes' => 'نعم',
     'general_information' => 'معلومات عامة',
+    'view_mode' => 'طريقة العرض',
+    'view_list' => 'قائمة',
+    'view_card' => 'بطاقات',
 ];

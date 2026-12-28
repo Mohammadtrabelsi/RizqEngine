@@ -36,7 +36,8 @@
         </button>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <x-ui.view-toggle />
+    <div class="data-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         @forelse($sale_returns as $sale_return)
             <div class="min-w-0" wire:key="sale-return-{{ $sale_return->id }}">
                 <div class="group relative flex h-full flex-col overflow-hidden rounded-card border border-hairline bg-white transition hover:border-accent-soft hover:shadow-md">
