@@ -1,125 +1,122 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
-            @can('create_customers')
-                <a href="{{ route('customers.create') }}" class="btn btn-primary">
-                    {{ __('customer.add_customer') }} <i class="bi bi-plus"></i>
-                </a>
-                <a href="{{ route('customers.import') }}" class="btn btn-outline">
-                    {{ __('nav.import_customers') }} <i class="bi bi-upload"></i>
-                </a>
-            @endcan
-        </div>
-    </div>
-
-    {{-- Filters container --}}
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-            <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
-        </div>
-        <div class="flex-auto p-2">
-            <div class="row align-items-end">
-                <div class="col-12 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
-                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+    <x-report.page>
+        <x-report.panel :paginator="$customers">
+            <div class="flex flex-wrap items-center gap-3 border-b border-hairline px-5 py-[18px]">
+                <div class="min-w-0 max-w-xl flex-1 basis-56">
+                    <input type="search" wire:model.live.debounce.300ms="search" class="report-input w-full"
+                           placeholder="{{ __('app.search') }}" aria-label="{{ __('app.search') }}">
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('customer.city') }}</label>
-                    <select wire:model.live="city" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
+                <div class="ms-auto flex flex-wrap items-center gap-2">
+                    @can('create_customers')
+                        <a href="{{ route('customers.import') }}" class="btn btn-outline">
+                            <i class="bi bi-upload"></i> {{ __('nav.import_customers') }}
+                        </a>
+                    @endcan
+                    @can('create_customers')
+                        <a href="{{ route('customers.create') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-lg"></i> {{ __('customer.add_customer') }}
+                        </a>
+                    @endcan
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 border-b border-hairline px-5 py-3">
+                <div class="basis-48">
+                    <select wire:model.live="city" class="report-input" aria-label="{{ __('customer.city') }}">
+                        <option value="">{{ __('customer.city') }}: {{ __('app.all') }}</option>
                         @foreach($cities as $c)
                             <option value="{{ $c }}">{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('customer.country') }}</label>
-                    <select wire:model.live="country" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
+                <div class="basis-48">
+                    <select wire:model.live="country" class="report-input" aria-label="{{ __('customer.country') }}">
+                        <option value="">{{ __('customer.country') }}: {{ __('app.all') }}</option>
                         @foreach($countries as $c)
                             <option value="{{ $c }}">{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('customer.tax_identification_number') }}</label>
-                    <select wire:model.live="hasTaxId" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
-                        <option value="yes">{{ __('app.yes') }}</option>
-                        <option value="no">{{ __('app.no') }}</option>
+                <div class="basis-96 max-w-full">
+                    <select wire:model.live="hasTaxId" class="report-input" aria-label="{{ __('customer.tax_identification_number') }}">
+                        <option value="">{{ __('customer.tax_identification_number') }}: {{ __('app.all') }}</option>
+                        <option value="yes">{{ __('customer.tax_identification_number') }}: {{ __('app.yes') }}</option>
+                        <option value="no">{{ __('customer.tax_identification_number') }}: {{ __('app.no') }}</option>
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <button type="button" wire:click="resetFilters" class="btn btn-secondary w-100">
+                @if ($search !== '' || $city !== '' || $country !== '' || $hasTaxId !== '')
+                    <button type="button" wire:click="resetFilters" class="btn btn-outline">
                         <i class="bi bi-x-circle"></i> {{ __('app.reset') }}
                     </button>
-                </div>
+                @endif
             </div>
-        </div>
-    </div>
 
-    <div class="d-flex justify-content-center mb-3">{{ $customers->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
-        @forelse($customers as $customer)
-            <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="customer-{{ $customer->id }}">
-                <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                        <h5 class="mb-0">{{ $customer->customer_name }}</h5>
-                    </div>
-                    <div class="position-relative overflow-hidden media-thumb">
-                        @if ($customer->image_url)
-                            <img src="{{ $customer->image_url }}" class="w-100 h-100 thumb-cover" alt="{{ $customer->customer_name }}">
-                        @else
-                            <div class="d-flex align-items-center justify-content-center w-100 h-100 text-muted">
-                                <i class="bi bi-person-circle thumb-placeholder-icon"></i>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="flex-auto p-2">
-                        <ul class="list-group list-group-flush mb-3">
-                            <li class="list-group-item px-0"><i class="bi bi-envelope"></i> {{ $customer->customer_email }}</li>
-                            <li class="list-group-item px-0"><i class="bi bi-telephone"></i> {{ $customer->customer_phone }}</li>
-                            @if ($customer->tax_identification_number)
-                                <li class="list-group-item px-0"><i class="bi bi-receipt"></i> {{ $customer->tax_identification_number }}</li>
-                            @endif
-                        </ul>
-                        @can('show_customers')
-                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-sm">
-                                <span>{{ __('customer.orders') }}: <strong>{{ $customer->sales_count }}</strong> · {{ format_currency($customer->sales_total_cents / 100) }}</span>
-                                @if ($customer->sales_due_cents > 0)
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-red-100 text-red-700">{{ __('customer.total_due') }}: {{ format_currency($customer->sales_due_cents / 100) }}</span>
-                                @elseif ($customer->sales_count > 0)
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
-                                @endif
-                            </div>
-                        @endcan
-                    </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="flex w-full gap-2">
-                            @can('edit_customers')
-                                <a href="{{ route('customers.edit', $customer->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
-                            @endcan
+            <div class="overflow-x-auto max-md:p-3">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ __('customer.customer_name') }}</th>
+                            <th scope="col">{{ __('customer.customer_email') }}</th>
+                            <th scope="col">{{ __('customer.customer_phone') }}</th>
+                            <th scope="col">{{ __('customer.tax_identification_number') }}</th>
                             @can('show_customers')
-                                <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
+                                <th scope="col" class="!text-end">{{ __('customer.orders') }}</th>
+                                <th scope="col">{{ __('customer.total_due') }}</th>
                             @endcan
-                            @can('delete_customers')
-                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $customer->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
-                            @endcan
-                        </div>
-                    </div>
-                </div>
+                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($customers as $customer)
+                            <tr wire:key="customer-{{ $customer->id }}">
+                                <td class="font-semibold" data-label="{{ __('customer.customer_name') }}">
+                                    <div class="flex items-center gap-3">
+                                        @if ($customer->image_url)
+                                            <img src="{{ $customer->image_url }}" class="size-9 shrink-0 rounded-full border border-hairline object-cover" alt="">
+                                        @else
+                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                        @endif
+                                        <span>{{ $customer->customer_name }}</span>
+                                    </div>
+                                </td>
+                                <td class="break-all" data-label="{{ __('customer.customer_email') }}">{{ $customer->customer_email }}</td>
+                                <td class="font-mono" data-label="{{ __('customer.customer_phone') }}">{{ $customer->customer_phone }}</td>
+                                <td class="font-mono text-ink-3" data-label="{{ __('customer.tax_identification_number') }}">{{ $customer->tax_identification_number ?: '—' }}</td>
+                                @can('show_customers')
+                                    <td class="text-end font-mono" data-label="{{ __('customer.orders') }}">
+                                        {{ $customer->sales_count }} · {{ format_currency($customer->sales_total_cents / 100) }}
+                                    </td>
+                                    <td data-label="{{ __('customer.total_due') }}">
+                                        @if ($customer->sales_due_cents > 0)
+                                            <span class="inline-block rounded-md bg-red-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-red-700">{{ format_currency($customer->sales_due_cents / 100) }}</span>
+                                        @elseif ($customer->sales_count > 0)
+                                            <span class="inline-block rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">{{ __('customer.payment_completed') }}</span>
+                                        @else
+                                            <span class="text-ink-3">—</span>
+                                        @endif
+                                    </td>
+                                @endcan
+                                <td class="text-end">
+                                    <div class="inline-flex gap-2">
+                                        @can('show_customers')
+                                            <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('customer.details') }}"><i class="bi bi-eye"></i></a>
+                                        @endcan
+                                        @can('edit_customers')
+                                            <a href="{{ route('customers.edit', $customer->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
+                                        @endcan
+                                        @can('delete_customers')
+                                            <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $customer->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="{{ auth()->user()->can('show_customers') ? 7 : 5 }}" class="report-empty">{{ __('customer.no_customers_found') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        @empty
-            <div class="col-12">
-                <div class="card"><div class="flex-auto p-2 text-center text-muted">{{ __('customer.no_customers_found') }}</div></div>
-            </div>
-        @endforelse
-    </div>
-
-    <div class="d-flex justify-content-center">
-        {{ $customers->links('pagination::bootstrap-5') }}
-    </div>
-</div>
+        </x-report.panel>
+    </x-report.page>
 </div>
