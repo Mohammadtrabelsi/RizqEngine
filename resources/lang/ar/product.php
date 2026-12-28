@@ -132,4 +132,18 @@ return [
     'uploading_image' => '[TODO] Uploading image...',
     'pricing_and_stock' => 'السعر والمخزون',
     'additional_details' => 'تفاصيل إضافية',
+    'back_to_list' => 'العودة إلى القائمة',
+    'in_stock' => 'متوفر',
+    'low_stock' => 'مخزون منخفض',
+    'out_of_stock' => 'نفد المخزون',
+    'profit_margin' => 'هامش الربح',
+    'stock_information' => 'معلومات المخزون',
+    'types' => [
+        'sale' => 'بيع',
+        'purchase' => 'شراء',
+        'sale_return' => 'مرتجع بيع',
+        'purchase_return' => 'مرتجع شراء',
+        'bon_commande' => 'طلب شراء',
+        'commande' => 'طلبية',
+    ],
 ];
