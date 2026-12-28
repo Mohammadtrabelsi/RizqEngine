@@ -10,33 +10,21 @@
     </label>
 
     <x-report.panel :paginator="$products">
-        <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.product') }}</th>
-                        <th scope="col">{{ __('report.reference') }}</th>
-                        <th scope="col">{{ __('report.category') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.in-stock') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.alert-level') }}</th>
-                        <th scope="col" class="text-center">{{ __('report.status') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($products as $product)
-                        <tr>
-                            <td class="font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
-                            <td class="font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
-                            <td data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</td>
-                            <td class="text-end font-mono {{ $product->product_quantity <= 0 ? 'text-danger font-semibold' : '' }}" data-label="{{ __('report.in-stock') }}">{{ $product->product_quantity }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.alert-level') }}">{{ $product->product_stock_alert }}</td>
-                            <td class="text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="$product->product_quantity <= 0 ? 'danger' : 'warn'">{{ $product->product_quantity <= 0 ? __('report.out-of-stock') : __('report.low-stock') }}</x-report.badge></td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="report-empty">{{ __('report.all-products-above-alert-level') }}</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+        <div>
+            <div class="report-cards">
+                @forelse($products as $product)
+                    <div class="report-card">
+                        <div class="report-field font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</div>
+                        <div class="report-field font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</div>
+                        <div class="report-field" data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</div>
+                        <div class="report-field text-end font-mono {{ $product->product_quantity <= 0 ? 'text-danger font-semibold' : '' }}" data-label="{{ __('report.in-stock') }}">{{ $product->product_quantity }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.alert-level') }}">{{ $product->product_stock_alert }}</div>
+                        <div class="report-field text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="$product->product_quantity <= 0 ? 'danger' : 'warn'">{{ $product->product_quantity <= 0 ? __('report.out-of-stock') : __('report.low-stock') }}</x-report.badge></div>
+                    </div>
+                @empty
+                    <div class="report-empty">{{ __('report.all-products-above-alert-level') }}</div>
+                @endforelse
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

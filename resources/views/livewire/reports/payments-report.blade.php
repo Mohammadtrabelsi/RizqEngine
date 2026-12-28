@@ -35,31 +35,20 @@
         </div>
 
         <x-report.panel :paginator="$information">
-            <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('report.reference') }}</th>
-                            <th scope="col">{{ __('report.date') }}</th>
-                            <th scope="col">{{ ucwords(str_replace('_', ' ', $payments)) }}</th>
-                            <th scope="col">{{ __('reports.payment_method') }}</th>
-                            <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($information as $data)
-                            <tr>
-                                <td class="font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $data->reference }}</td>
-                                <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</td>
-                                <td class="font-semibold" data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}">@if($payments == 'sale') {{ $data->sale->reference }} @elseif($payments == 'purchase') {{ $data->purchase->reference }} @elseif($payments == 'sale_return') {{ $data->saleReturn->reference }} @elseif($payments == 'purchase_return') {{ $data->purchaseReturn->reference }} @endif</td>
-                                <td data-label="{{ __('reports.payment_method') }}">{{ $data->payment_method }}</td>
-                                <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($data->amount) }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="5" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
+            <div>
+                <div class="report-cards">
+                    @forelse($information as $data)
+                        <div class="report-card">
+                            <div class="report-field font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $data->reference }}</div>
+                            <div class="report-field" data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($data->date)->format('d M, Y') }}</div>
+                            <div class="report-field font-semibold" data-label="{{ ucwords(str_replace('_', ' ', $payments)) }}">@if($payments == 'sale') {{ $data->sale->reference }} @elseif($payments == 'purchase') {{ $data->purchase->reference }} @elseif($payments == 'sale_return') {{ $data->saleReturn->reference }} @elseif($payments == 'purchase_return') {{ $data->purchaseReturn->reference }} @endif</div>
+                            <div class="report-field" data-label="{{ __('reports.payment_method') }}">{{ $data->payment_method }}</div>
+                            <div class="report-field text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($data->amount) }}</div>
+                        </div>
+                    @empty
+                        <div class="report-empty">{{ __('report.no-data-available') }}</div>
+                    @endforelse
+                </div>
             </div>
         </x-report.panel>
         </div>

@@ -23,45 +23,31 @@
     </div>
 
     <x-report.panel :title="__('report.breakdown-by-period')">
-        <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.period') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.sales') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.purchases') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.outings') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.expenses') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.balance') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($rows as $row)
-                        <tr>
-                            <td class="font-semibold" data-label="{{ __('report.period') }}">{{ $row['label'] }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($row['sales']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($row['purchases']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($row['outings']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($row['expenses']) }}</td>
-                            <td class="text-end font-mono font-semibold {{ $row['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($row['balance']) }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
-                    @endforelse
-                </tbody>
-                <tfoot>
-                    @if (! empty($rows))
-                        <tr>
-                            <td data-label="{{ __('report.total') }}">{{ __('report.total') }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($totals['sales']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($totals['purchases']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($totals['outings']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($totals['expenses']) }}</td>
-                            <td class="text-end font-mono {{ $totals['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($totals['balance']) }}</td>
-                        </tr>
-                    @endif
-                </tfoot>
-            </table>
+        <div>
+            <div class="report-cards">
+                @forelse($rows as $row)
+                    <div class="report-card">
+                        <div class="report-field font-semibold" data-label="{{ __('report.period') }}">{{ $row['label'] }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($row['sales']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($row['purchases']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($row['outings']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($row['expenses']) }}</div>
+                        <div class="report-field text-end font-mono font-semibold {{ $row['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($row['balance']) }}</div>
+                    </div>
+                @empty
+                    <div class="report-empty">{{ __('report.no-data-available') }}</div>
+                @endforelse
+                @if (! empty($rows))
+                    <div class="report-card report-card--total">
+                        <div class="report-field" data-label="{{ __('report.total') }}">{{ __('report.total') }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($totals['sales']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($totals['purchases']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($totals['outings']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($totals['expenses']) }}</div>
+                        <div class="report-field text-end font-mono {{ $totals['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($totals['balance']) }}</div>
+                    </div>
+                @endif
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

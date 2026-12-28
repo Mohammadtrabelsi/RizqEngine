@@ -2663,6 +2663,14 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
     .report-table tbody tr:hover { @apply bg-canvas; }
     .report-table tfoot td { @apply bg-canvas font-semibold; }
     .report-table .report-empty { @apply py-6 text-center text-[13px] text-body; }
+    .report-cards { @apply grid gap-3 p-4 text-[13.5px] text-ink; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+    .report-card { @apply min-w-0 rounded-card border border-hairline bg-white px-4 py-2; }
+    .report-card:hover { @apply bg-canvas; }
+    .report-card--total { @apply col-span-full bg-canvas font-semibold; }
+    .report-field { @apply flex items-center justify-between gap-4 py-1.5 text-end; }
+    .report-field[data-label]::before { content: attr(data-label); @apply me-auto text-start font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-body; }
+    .report-field:not([data-label]):first-child { @apply text-start; }
+    .report-cards .report-empty { @apply col-span-full py-6 text-center text-[13px] text-body; }
 }
 
 /* -------------------------------------------------------------------------

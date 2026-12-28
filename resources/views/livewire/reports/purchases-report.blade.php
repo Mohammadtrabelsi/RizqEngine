@@ -35,37 +35,23 @@
     @include('livewire.reports.partials.summary-cards', ['countLabel' => __('report.purchases')])
 
     <x-report.panel :paginator="$purchases">
-        <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                    <th scope="col">{{ __('report.reference') }}</th>
-                    <th scope="col">{{ __('report.supplier') }}</th>
-                    <th scope="col">{{ __('report.date') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.paid') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.due') }}</th>
-                    <th scope="col" class="text-center">{{ __('report.status') }}</th>
-                    <th scope="col" class="text-center">{{ __('report.payment-status') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($purchases as $purchase)
-                        <tr>
-                            <td class="font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $purchase->reference }}</td>
-                            <td class="font-semibold" data-label="{{ __('report.supplier') }}">{{ $purchase->supplier_name }}</td>
-                            <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($purchase->date)->format('d M, Y') }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($purchase->total_amount) }}</td>
-                            <td class="text-end font-mono text-ok" data-label="{{ __('report.paid') }}">{{ format_currency($purchase->paid_amount) }}</td>
-                            <td class="text-end font-mono {{ $purchase->due_amount > 0 ? 'text-danger font-semibold' : 'text-body' }}" data-label="{{ __('report.due') }}">{{ format_currency($purchase->due_amount) }}</td>
-                            <td class="text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="match($purchase->status) { 'Pending' => 'warn', 'Shipped', 'Ordered' => 'accent', default => 'ok' }">{{ $purchase->status }}</x-report.badge></td>
-                            <td class="text-center" data-label="{{ __('report.payment-status') }}"><x-report.badge :tone="match($purchase->payment_status) { 'Partial' => 'warn', 'Paid' => 'ok', default => 'danger' }">{{ $purchase->payment_status }}</x-report.badge></td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="8" class="report-empty">{{ __('report.no-purchases-data') }}</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+        <div>
+            <div class="report-cards">
+                @forelse($purchases as $purchase)
+                    <div class="report-card">
+                        <div class="report-field font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $purchase->reference }}</div>
+                        <div class="report-field font-semibold" data-label="{{ __('report.supplier') }}">{{ $purchase->supplier_name }}</div>
+                        <div class="report-field" data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($purchase->date)->format('d M, Y') }}</div>
+                        <div class="report-field text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($purchase->total_amount) }}</div>
+                        <div class="report-field text-end font-mono text-ok" data-label="{{ __('report.paid') }}">{{ format_currency($purchase->paid_amount) }}</div>
+                        <div class="report-field text-end font-mono {{ $purchase->due_amount > 0 ? 'text-danger font-semibold' : 'text-body' }}" data-label="{{ __('report.due') }}">{{ format_currency($purchase->due_amount) }}</div>
+                        <div class="report-field text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="match($purchase->status) { 'Pending' => 'warn', 'Shipped', 'Ordered' => 'accent', default => 'ok' }">{{ $purchase->status }}</x-report.badge></div>
+                        <div class="report-field text-center" data-label="{{ __('report.payment-status') }}"><x-report.badge :tone="match($purchase->payment_status) { 'Partial' => 'warn', 'Paid' => 'ok', default => 'danger' }">{{ $purchase->payment_status }}</x-report.badge></div>
+                    </div>
+                @empty
+                    <div class="report-empty">{{ __('report.no-purchases-data') }}</div>
+                @endforelse
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

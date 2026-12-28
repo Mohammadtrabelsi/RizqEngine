@@ -16,32 +16,21 @@
         </div>
 
         <x-report.panel>
-            <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('expense.vehicle') }}</th>
-                            <th scope="col" class="text-end">{{ __('expense.expenses') }}</th>
-                            <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($rows as $row)
-                            <tr>
-                                <td class="font-semibold" data-label="{{ __('expense.vehicle') }}">{{ $row->label }}</td>
-                                <td class="text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($row->count) }}</td>
-                                <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($row->total_amount) }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td data-label="{{ __('report.total') }}">{{ __('report.total') }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($summary['count']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.total') }}">{{ format_currency($summary['total_amount']) }}</td>
-                        </tr>
-                    </tfoot>
-                </table>
+            <div>
+                <div class="report-cards">
+                    @foreach($rows as $row)
+                        <div class="report-card">
+                            <div class="report-field font-semibold" data-label="{{ __('expense.vehicle') }}">{{ $row->label }}</div>
+                            <div class="report-field text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($row->count) }}</div>
+                            <div class="report-field text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($row->total_amount) }}</div>
+                        </div>
+                    @endforeach
+                    <div class="report-card report-card--total">
+                        <div class="report-field" data-label="{{ __('report.total') }}">{{ __('report.total') }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($summary['count']) }}</div>
+                        <div class="report-field text-end font-mono" data-label="{{ __('report.total') }}">{{ format_currency($summary['total_amount']) }}</div>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
         </div>
