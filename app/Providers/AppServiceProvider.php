@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts.header', function ($view) {
             $view->with(
                 'low_quantity_products',
-                Product::select('id', 'product_quantity', 'product_stock_alert', 'product_code')
+                Product::select('id', 'product_name', 'product_unit', 'product_quantity', 'product_stock_alert', 'product_code')
                     ->whereColumn('product_quantity', '<=', 'product_stock_alert')
                     ->get()
             );
@@ -59,8 +59,9 @@ class AppServiceProvider extends ServiceProvider
             $isAdmin = $user !== null && $user->hasAnyRole(AdminNotifier::ROLES);
 
             $view->with([
-                'admin_notifications' => $isAdmin ? $user->notifications()->limit(5)->get() : collect(),
+                'admin_notifications' => $isAdmin ? $user->unreadNotifications()->limit(5)->get() : collect(),
                 'unread_notifications_count' => $isAdmin ? $user->unreadNotifications()->count() : 0,
+                'has_activity' => $isAdmin && $user->notifications()->exists(),
             ]);
         });
 
