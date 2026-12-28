@@ -39,7 +39,8 @@
 
     <div class="d-flex justify-content-center mb-3">{{ $activities->links('pagination::bootstrap-5') }}</div>
     <div class="card border-0 shadow-sm mb-4">
-        <ul class="list-group list-group-flush">
+        <x-ui.view-toggle />
+        <ul class="data-grid list-group list-group-flush">
             @forelse($activities as $activity)
                 <li class="list-group-item py-3" wire:key="activity-{{ $activity->id }}">
                     <div class="d-flex justify-content-between align-items-start gap-2">

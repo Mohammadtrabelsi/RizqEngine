@@ -30,40 +30,41 @@
                     </div>
 
                     <div class="block w-full overflow-x-auto">
-                        <table class="w-full mb-4 text-slate-900 border-collapse table-bordered align-middle">
-                            <thead>
-                                <tr>
-                                    <th>{{ __('product.code') }}</th>
-                                    <th>{{ __('product.name') }}</th>
-                                    <th class="text-end">{{ __('stockexit.quantity_out') }}</th>
-                                    <th class="text-end">{{ __('stockexit.quantity_outstanding') }}</th>
-                                    <th class="img-w-180">{{ __('stockexit.quantity_received') }}</th>
-                                    <th class="img-w-180">{{ __('stockexit.quantity_lost') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('product.code') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('product.name') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_out') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_outstanding') }}</div>
+                                    <div class="dl-th img-w-180" role="columnheader">{{ __('stockexit.quantity_received') }}</div>
+                                    <div class="dl-th img-w-180" role="columnheader">{{ __('stockexit.quantity_lost') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @foreach($stockExit->details as $detail)
                                     @continue($detail->outstanding_quantity <= 0)
-                                    <tr>
-                                        <td>{{ $detail->product->product_code }}</td>
-                                        <td>{{ translatable_string($detail->product->product_name) }}</td>
-                                        <td class="text-end">{{ $detail->quantity }}</td>
-                                        <td class="text-end">{{ $detail->outstanding_quantity }}</td>
-                                        <td>
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td" data-label="{{ __('product.code') }}" role="cell">{{ $detail->product->product_code }}</div>
+                                        <div class="dl-td" data-label="{{ __('product.name') }}" role="cell">{{ translatable_string($detail->product->product_name) }}</div>
+                                        <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_out') }}" role="cell">{{ $detail->quantity }}</div>
+                                        <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_outstanding') }}" role="cell">{{ $detail->outstanding_quantity }}</div>
+                                        <div class="dl-td" data-label="{{ __('stockexit.quantity_received') }}" role="cell">
                                             <input type="hidden" name="detail_ids[]" value="{{ $detail->id }}">
                                             <input type="number" name="returned[]" class="form-control"
                                                    min="0" max="{{ $detail->outstanding_quantity }}"
                                                    value="{{ $detail->outstanding_quantity }}" required>
-                                        </td>
-                                        <td>
+                                        </div>
+                                        <div class="dl-td" data-label="{{ __('stockexit.quantity_lost') }}" role="cell">
                                             <input type="number" name="lost[]" class="form-control"
                                                    min="0" max="{{ $detail->outstanding_quantity }}"
                                                    value="0">
-                                        </td>
-                                    </tr>
+                                        </div>
+                                    </div>
                                 @endforeach
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mb-4">

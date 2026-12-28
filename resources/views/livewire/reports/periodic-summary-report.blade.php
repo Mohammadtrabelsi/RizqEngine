@@ -24,44 +24,45 @@
 
     <x-report.panel :title="__('report.breakdown-by-period')">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.period') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.sales') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.purchases') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.outings') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.expenses') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.balance') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('report.period') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.sales') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.purchases') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.outings') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.expenses') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.balance') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($rows as $row)
-                        <tr>
-                            <td class="font-semibold" data-label="{{ __('report.period') }}">{{ $row['label'] }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($row['sales']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($row['purchases']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($row['outings']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($row['expenses']) }}</td>
-                            <td class="text-end font-mono font-semibold {{ $row['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($row['balance']) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-semibold" data-label="{{ __('report.period') }}" role="cell">{{ $row['label'] }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.sales') }}" role="cell">{{ format_currency($row['sales']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.purchases') }}" role="cell">{{ format_currency($row['purchases']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.outings') }}" role="cell">{{ format_currency($row['outings']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.expenses') }}" role="cell">{{ format_currency($row['expenses']) }}</div>
+                            <div class="dl-td text-end font-mono font-semibold {{ $row['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}" role="cell">{{ format_currency($row['balance']) }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="6" class="report-empty">{{ __('report.no-data-available') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-data-available') }}</div></div>
                     @endforelse
-                </tbody>
-                <tfoot>
+                </div>
+                <div class="dl-foot" role="rowgroup">
                     @if (! empty($rows))
-                        <tr>
-                            <td data-label="{{ __('report.total') }}">{{ __('report.total') }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.sales') }}">{{ format_currency($totals['sales']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.purchases') }}">{{ format_currency($totals['purchases']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.outings') }}">{{ format_currency($totals['outings']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.expenses') }}">{{ format_currency($totals['expenses']) }}</td>
-                            <td class="text-end font-mono {{ $totals['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}">{{ format_currency($totals['balance']) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td" data-label="{{ __('report.total') }}" role="cell">{{ __('report.total') }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.sales') }}" role="cell">{{ format_currency($totals['sales']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.purchases') }}" role="cell">{{ format_currency($totals['purchases']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.outings') }}" role="cell">{{ format_currency($totals['outings']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.expenses') }}" role="cell">{{ format_currency($totals['expenses']) }}</div>
+                            <div class="dl-td text-end font-mono {{ $totals['balance'] >= 0 ? 'text-ok' : 'text-danger' }}" data-label="{{ __('report.balance') }}" role="cell">{{ format_currency($totals['balance']) }}</div>
+                        </div>
                     @endif
-                </tfoot>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

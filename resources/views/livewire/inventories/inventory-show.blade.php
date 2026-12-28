@@ -57,21 +57,22 @@
             </x-slot:header>
 
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('inventories.product') }}</th>
-                            <th class="text-end">{{ __('inventories.expected') }}</th>
-                            <th class="text-start w-48">{{ __('inventories.counted_quantity') }}</th>
-                            <th class="text-end">{{ __('inventories.difference') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('inventories.product') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('inventories.expected') }}</div>
+                            <div class="dl-th text-start w-48" role="columnheader">{{ __('inventories.counted_quantity') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('inventories.difference') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($lines as $line)
-                            <tr class="hover:bg-surface-2" wire:key="line-{{ $line->id }}">
-                                <td class="font-medium">{{ $line->product->product_name }} <span class="font-mono text-xs text-muted">{{ $line->product->product_code }}</span></td>
-                                <td class="text-end font-mono">{{ $line->expected_quantity }}</td>
-                                <td class="font-mono">
+                            <div class="dl-row hover:bg-surface-2" wire:key="line-{{ $line->id }}" role="row">
+                                <div class="dl-td font-medium" data-label="{{ __('inventories.product') }}" role="cell">{{ $line->product->product_name }} <span class="font-mono text-xs text-muted">{{ $line->product->product_code }}</span></div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('inventories.expected') }}" role="cell">{{ $line->expected_quantity }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('inventories.counted_quantity') }}" role="cell">
                                     @if ($inventory->isDraft() && auth()->user()->can('create_inventories'))
                                         <input type="number" min="0" step="1" inputmode="numeric" class="form-control font-mono" value="{{ $line->counted_quantity }}"
                                                aria-label="{{ __('inventories.counted_quantity') }} — {{ $line->product->product_name }}"
@@ -80,21 +81,21 @@
                                     @else
                                         {{ $line->counted_quantity ?? '—' }}
                                     @endif
-                                </td>
-                                <td @class(['text-end font-mono font-semibold', 'text-tone-danger' => $line->difference() < 0, 'text-tone-success' => $line->difference() > 0])>
+                                </div>
+                                <div class="dl-td" @class(['text-end font-mono font-semibold', 'text-tone-danger' => $line->difference() < 0, 'text-tone-success' => $line->difference() > 0]) data-label="{{ __('inventories.difference') }}" role="cell">
                                     {{ $line->difference() === null ? '—' : ($line->difference() > 0 ? '+' : '').$line->difference() }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="4" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-clipboard-data block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('inventories.no_lines') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
 

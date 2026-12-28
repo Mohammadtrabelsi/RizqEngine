@@ -35,74 +35,76 @@
         {{-- Detailed stock table --}}
         <x-ui.card class="mb-4 [&_h2]:!m-0 [&_h2]:!text-base" :padding="false" :title="__('warehouses.stock_state')">
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('warehouses.warehouse') }}</th>
-                            <th class="text-start">{{ __('warehouses.product') }}</th>
-                            <th class="text-start">{{ __('warehouses.code') }}</th>
-                            <th class="text-end">{{ __('warehouses.quantity') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.warehouse') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.product') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.code') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('warehouses.quantity') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($rows as $row)
-                            <tr class="hover:bg-surface-2" wire:key="row-{{ $row->warehouse_id }}-{{ $row->product_id }}">
-                                <td>{{ $row->warehouse_name }}</td>
-                                <td class="font-medium">{{ $row->product_name }}</td>
-                                <td class="font-mono text-muted whitespace-nowrap">{{ $row->product_code }}</td>
-                                <td class="text-end font-mono">
+                            <div class="dl-row hover:bg-surface-2" wire:key="row-{{ $row->warehouse_id }}-{{ $row->product_id }}" role="row">
+                                <div class="dl-td" data-label="{{ __('warehouses.warehouse') }}" role="cell">{{ $row->warehouse_name }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('warehouses.product') }}" role="cell">{{ $row->product_name }}</div>
+                                <div class="dl-td font-mono text-muted whitespace-nowrap" data-label="{{ __('warehouses.code') }}" role="cell">{{ $row->product_code }}</div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('warehouses.quantity') }}" role="cell">
                                     <x-ui.tone-badge :tone="$row->quantity <= $row->product_stock_alert ? 'warning' : 'success'">{{ number_format((int) $row->quantity) }}</x-ui.tone-badge>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="4" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-box-seam block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('warehouses.no_stock') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
 
         {{-- Outstanding Bons de Sortie --}}
         <x-ui.card class="[&_h2]:!m-0 [&_h2]:!text-base" :padding="false" :title="__('warehouses.outstanding_exits')">
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('stockexit.reference') }}</th>
-                            <th class="text-start">{{ __('stockexit.kind') }}</th>
-                            <th class="text-start">{{ __('warehouses.customer') }}</th>
-                            <th class="text-end">{{ __('warehouses.outstanding_qty') }}</th>
-                            <th class="text-end"></th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('stockexit.reference') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('stockexit.kind') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.customer') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('warehouses.outstanding_qty') }}</div>
+                            <div class="dl-th text-end" role="columnheader"></div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($outstandingExits as $exit)
-                            <tr class="hover:bg-surface-2" wire:key="exit-{{ $exit->id }}">
-                                <td class="font-mono font-semibold whitespace-nowrap">{{ $exit->reference }}</td>
-                                <td>{{ __('stockexit.kind_'.$exit->kind) }}</td>
-                                <td class="font-medium">{{ $exit->customer->customer_name ?? '—' }}</td>
-                                <td class="text-end font-mono font-semibold">{{ number_format((int) $exit->outstanding_quantity) }}</td>
-                                <td class="text-end">
+                            <div class="dl-row hover:bg-surface-2" wire:key="exit-{{ $exit->id }}" role="row">
+                                <div class="dl-td font-mono font-semibold whitespace-nowrap" data-label="{{ __('stockexit.reference') }}" role="cell">{{ $exit->reference }}</div>
+                                <div class="dl-td" data-label="{{ __('stockexit.kind') }}" role="cell">{{ __('stockexit.kind_'.$exit->kind) }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('warehouses.customer') }}" role="cell">{{ $exit->customer->customer_name ?? '—' }}</div>
+                                <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('warehouses.outstanding_qty') }}" role="cell">{{ number_format((int) $exit->outstanding_quantity) }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     @can('access_stock_exits')
                                         <a href="{{ route('stock-exits.show', $exit) }}" class="btn btn-sm btn-outline"><i class="bi bi-eye"></i></a>
                                     @endcan
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="5" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-truck block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('warehouses.no_outstanding_exits') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
     </div>

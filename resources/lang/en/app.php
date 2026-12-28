@@ -54,4 +54,7 @@ return [
     'view-all-products' => 'View all products',
     'yes' => 'Yes',
     'general_information' => 'General information',
+    'view_mode' => 'View mode',
+    'view_list' => 'List',
+    'view_card' => 'Card',
 ];

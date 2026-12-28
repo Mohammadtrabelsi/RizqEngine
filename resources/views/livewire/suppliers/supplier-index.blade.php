@@ -51,20 +51,21 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('supplier.supplier_name') }}</th>
-                            <th scope="col">{{ __('supplier.supplier_email') }}</th>
-                            <th scope="col">{{ __('supplier.supplier_phone') }}</th>
-                            <th scope="col">{{ __('supplier.tax_identification_number') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('supplier.supplier_name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('supplier.supplier_email') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('supplier.supplier_phone') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('supplier.tax_identification_number') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($suppliers as $supplier)
-                            <tr wire:key="supplier-{{ $supplier->id }}">
-                                <td class="font-semibold" data-label="{{ __('supplier.supplier_name') }}">
+                            <div class="dl-row" wire:key="supplier-{{ $supplier->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('supplier.supplier_name') }}" role="cell">
                                     <div class="flex items-center gap-3">
                                         @if ($supplier->image_url)
                                             <img src="{{ $supplier->image_url }}" class="size-9 shrink-0 rounded-full border border-hairline object-cover" alt="">
@@ -73,11 +74,11 @@
                                         @endif
                                         <span>{{ $supplier->supplier_name }}</span>
                                     </div>
-                                </td>
-                                <td class="break-all" data-label="{{ __('supplier.supplier_email') }}">{{ $supplier->supplier_email }}</td>
-                                <td class="font-mono" data-label="{{ __('supplier.supplier_phone') }}">{{ $supplier->supplier_phone }}</td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('supplier.tax_identification_number') }}">{{ $supplier->tax_identification_number ?: '—' }}</td>
-                                <td class="text-end">
+                                </div>
+                                <div class="dl-td break-all" data-label="{{ __('supplier.supplier_email') }}" role="cell">{{ $supplier->supplier_email }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('supplier.supplier_phone') }}" role="cell">{{ $supplier->supplier_phone }}</div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('supplier.tax_identification_number') }}" role="cell">{{ $supplier->tax_identification_number ?: '—' }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         @can('show_suppliers')
                                             <a href="{{ route('suppliers.show', $supplier->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('supplier.details') }}"><i class="bi bi-eye"></i></a>
@@ -89,13 +90,13 @@
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $supplier->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="5" class="report-empty">{{ __('supplier.no_suppliers_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('supplier.no_suppliers_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

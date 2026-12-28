@@ -49,37 +49,38 @@
             </div>
 
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('warehouses.reference') }}</th>
-                            <th class="text-start">{{ __('warehouses.date') }}</th>
-                            <th class="text-start">{{ __('warehouses.from') }}</th>
-                            <th class="text-start">{{ __('warehouses.to') }}</th>
-                            <th class="text-end">{{ __('warehouses.lines') }}</th>
-                            <th class="text-start">{{ __('warehouses.status') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.reference') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.date') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.from') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.to') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('warehouses.lines') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('warehouses.status') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($transfers as $transfer)
-                            <tr class="hover:bg-surface-2" wire:key="transfer-{{ $transfer->id }}">
-                                <td class="font-mono font-semibold whitespace-nowrap">{{ $transfer->reference }}</td>
-                                <td class="whitespace-nowrap text-muted">{{ $transfer->date?->format('Y-m-d') }}</td>
-                                <td class="font-medium">{{ $transfer->fromWarehouse?->name }}</td>
-                                <td class="font-medium">{{ $transfer->toWarehouse?->name }}</td>
-                                <td class="text-end font-mono">{{ $transfer->lines->count() }}</td>
-                                <td><x-ui.tone-badge :tone="$transfer->status->color()">{{ $transfer->status->label() }}</x-ui.tone-badge></td>
-                            </tr>
+                            <div class="dl-row hover:bg-surface-2" wire:key="transfer-{{ $transfer->id }}" role="row">
+                                <div class="dl-td font-mono font-semibold whitespace-nowrap" data-label="{{ __('warehouses.reference') }}" role="cell">{{ $transfer->reference }}</div>
+                                <div class="dl-td whitespace-nowrap text-muted" data-label="{{ __('warehouses.date') }}" role="cell">{{ $transfer->date?->format('Y-m-d') }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('warehouses.from') }}" role="cell">{{ $transfer->fromWarehouse?->name }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('warehouses.to') }}" role="cell">{{ $transfer->toWarehouse?->name }}</div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('warehouses.lines') }}" role="cell">{{ $transfer->lines->count() }}</div>
+                                <div class="dl-td" data-label="{{ __('warehouses.status') }}" role="cell"><x-ui.tone-badge :tone="$transfer->status->color()">{{ $transfer->status->label() }}</x-ui.tone-badge></div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="6" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-arrow-left-right block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('warehouses.no_transfers_found') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
 

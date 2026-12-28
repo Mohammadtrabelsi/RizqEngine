@@ -39,51 +39,52 @@
                 </div>
 
                 <div class="block w-full overflow-x-auto">
-                    <table class="w-full mb-4 text-slate-900 border-collapse table-bordered">
-                        <thead>
-                            <tr>
-                                <th>{{ __('product.code') }}</th>
-                                <th>{{ __('product.name') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_out') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_returned') }}</th>
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th" role="columnheader">{{ __('product.code') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('product.name') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_out') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_returned') }}</div>
                                 @if($stockExit->isConsignment())
-                                    <th class="text-end">{{ __('stockexit.quantity_sold') }}</th>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_sold') }}</div>
                                 @else
-                                    <th class="text-end">{{ __('stockexit.quantity_lost') }}</th>
-                                    <th class="text-end">{{ __('stockexit.quantity_outstanding') }}</th>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_lost') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_outstanding') }}</div>
                                 @endif
-                            </tr>
-                        </thead>
-                        <tbody>
+                            </div>
+                        </div>
+                        <div class="dl-body" role="rowgroup">
                             @foreach($stockExit->details as $detail)
-                                <tr>
-                                    <td>{{ $detail->product->product_code }}</td>
-                                    <td>{{ translatable_string($detail->product->product_name) }}</td>
-                                    <td class="text-end">{{ $detail->quantity }}</td>
-                                    <td class="text-end">{{ $detail->returned_quantity }}</td>
+                                <div class="dl-row" role="row">
+                                    <div class="dl-td" data-label="{{ __('product.code') }}" role="cell">{{ $detail->product->product_code }}</div>
+                                    <div class="dl-td" data-label="{{ __('product.name') }}" role="cell">{{ translatable_string($detail->product->product_name) }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_out') }}" role="cell">{{ $detail->quantity }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_returned') }}" role="cell">{{ $detail->returned_quantity }}</div>
                                     @if($stockExit->isConsignment())
-                                        <td class="text-end">{{ $detail->sold_quantity }}</td>
+                                        <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_sold') }}" role="cell">{{ $detail->sold_quantity }}</div>
                                     @else
-                                        <td class="text-end">{{ $detail->lost_quantity }}</td>
-                                        <td class="text-end">{{ $detail->outstanding_quantity }}</td>
+                                        <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_lost') }}" role="cell">{{ $detail->lost_quantity }}</div>
+                                        <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_outstanding') }}" role="cell">{{ $detail->outstanding_quantity }}</div>
                                     @endif
-                                </tr>
+                                </div>
                             @endforeach
-                        </tbody>
-                        <tfoot>
-                            <tr class="fw-bold border-t-2 border-slate-300">
-                                <td colspan="2" class="text-end">{{ __('stockexit.total') }}</td>
-                                <td class="text-end">{{ $stockExit->details->sum('quantity') }}</td>
-                                <td class="text-end">{{ $stockExit->details->sum('returned_quantity') }}</td>
+                        </div>
+                        <div class="dl-foot" role="rowgroup">
+                            <div class="dl-row fw-bold border-t-2 border-slate-300" role="row">
+                                <div class="dl-td dl-full text-end" role="cell">{{ __('stockexit.total') }}</div>
+                                <div class="dl-td text-end" data-label="{{ __('product.name') }}" role="cell">{{ $stockExit->details->sum('quantity') }}</div>
+                                <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_out') }}" role="cell">{{ $stockExit->details->sum('returned_quantity') }}</div>
                                 @if($stockExit->isConsignment())
-                                    <td class="text-end">{{ $stockExit->details->sum('sold_quantity') }}</td>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_returned') }}" role="cell">{{ $stockExit->details->sum('sold_quantity') }}</div>
                                 @else
-                                    <td class="text-end">{{ $stockExit->details->sum('lost_quantity') }}</td>
-                                    <td class="text-end">{{ $stockExit->details->sum('outstanding_quantity') }}</td>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_sold') }}" role="cell">{{ $stockExit->details->sum('lost_quantity') }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_lost') }}" role="cell">{{ $stockExit->details->sum('outstanding_quantity') }}</div>
                                 @endif
-                            </tr>
-                        </tfoot>
-                    </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 @if($stockExit->note)

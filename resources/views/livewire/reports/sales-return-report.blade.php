@@ -36,36 +36,37 @@
 
     <x-report.panel :paginator="$sale_returns">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                    <th scope="col">{{ __('report.reference') }}</th>
-                    <th scope="col">{{ __('report.customer') }}</th>
-                    <th scope="col">{{ __('report.date') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.paid') }}</th>
-                    <th scope="col" class="text-end">{{ __('report.due') }}</th>
-                    <th scope="col" class="text-center">{{ __('report.status') }}</th>
-                    <th scope="col" class="text-center">{{ __('report.payment-status') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                    <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                    <div class="dl-th" role="columnheader">{{ __('report.customer') }}</div>
+                    <div class="dl-th" role="columnheader">{{ __('report.date') }}</div>
+                    <div class="dl-th text-end" role="columnheader">{{ __('report.total') }}</div>
+                    <div class="dl-th text-end" role="columnheader">{{ __('report.paid') }}</div>
+                    <div class="dl-th text-end" role="columnheader">{{ __('report.due') }}</div>
+                    <div class="dl-th text-center" role="columnheader">{{ __('report.status') }}</div>
+                    <div class="dl-th text-center" role="columnheader">{{ __('report.payment-status') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($sale_returns as $sale_return)
-                        <tr>
-                            <td class="font-mono text-ink-3" data-label="{{ __('report.reference') }}">{{ $sale_return->reference }}</td>
-                            <td class="font-semibold" data-label="{{ __('report.customer') }}">{{ $sale_return->customer_name }}</td>
-                            <td data-label="{{ __('report.date') }}">{{ \Carbon\Carbon::parse($sale_return->date)->format('d M, Y') }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($sale_return->total_amount) }}</td>
-                            <td class="text-end font-mono text-ok" data-label="{{ __('report.paid') }}">{{ format_currency($sale_return->paid_amount) }}</td>
-                            <td class="text-end font-mono {{ $sale_return->due_amount > 0 ? 'text-danger font-semibold' : 'text-body' }}" data-label="{{ __('report.due') }}">{{ format_currency($sale_return->due_amount) }}</td>
-                            <td class="text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="match($sale_return->status) { 'Pending' => 'warn', 'Shipped', 'Ordered' => 'accent', default => 'ok' }">{{ $sale_return->status }}</x-report.badge></td>
-                            <td class="text-center" data-label="{{ __('report.payment-status') }}"><x-report.badge :tone="match($sale_return->payment_status) { 'Partial' => 'warn', 'Paid' => 'ok', default => 'danger' }">{{ $sale_return->payment_status }}</x-report.badge></td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-mono text-ink-3" data-label="{{ __('report.reference') }}" role="cell">{{ $sale_return->reference }}</div>
+                            <div class="dl-td font-semibold" data-label="{{ __('report.customer') }}" role="cell">{{ $sale_return->customer_name }}</div>
+                            <div class="dl-td" data-label="{{ __('report.date') }}" role="cell">{{ \Carbon\Carbon::parse($sale_return->date)->format('d M, Y') }}</div>
+                            <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('report.total') }}" role="cell">{{ format_currency($sale_return->total_amount) }}</div>
+                            <div class="dl-td text-end font-mono text-ok" data-label="{{ __('report.paid') }}" role="cell">{{ format_currency($sale_return->paid_amount) }}</div>
+                            <div class="dl-td text-end font-mono {{ $sale_return->due_amount > 0 ? 'text-danger font-semibold' : 'text-body' }}" data-label="{{ __('report.due') }}" role="cell">{{ format_currency($sale_return->due_amount) }}</div>
+                            <div class="dl-td text-center" data-label="{{ __('report.status') }}" role="cell"><x-report.badge :tone="match($sale_return->status) { 'Pending' => 'warn', 'Shipped', 'Ordered' => 'accent', default => 'ok' }">{{ $sale_return->status }}</x-report.badge></div>
+                            <div class="dl-td text-center" data-label="{{ __('report.payment-status') }}" role="cell"><x-report.badge :tone="match($sale_return->payment_status) { 'Partial' => 'warn', 'Paid' => 'ok', default => 'danger' }">{{ $sale_return->payment_status }}</x-report.badge></div>
+                        </div>
                     @empty
-                        <tr><td colspan="8" class="report-empty">{{ __('report.no-sale-returns-data') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-sale-returns-data') }}</div></div>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

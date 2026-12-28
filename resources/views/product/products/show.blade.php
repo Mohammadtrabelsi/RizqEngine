@@ -194,41 +194,42 @@
                             </div>
                         @else
                             <div class="block w-full overflow-x-auto">
-                                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ __('product.date') }}</th>
-                                            <th>{{ __('product.type') }}</th>
-                                            <th>{{ __('product.reference') }}</th>
-                                            <th>{{ __('product.customer') }}</th>
-                                            <th>{{ __('product.status') }}</th>
-                                            <th class="text-end">{{ __('product.quantity') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                <x-ui.view-toggle />
+                                <div class="data-list" role="table">
+                                    <div class="dl-head table-light" role="rowgroup">
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-th" role="columnheader">{{ __('product.date') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.type') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.reference') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.customer') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.status') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('product.quantity') }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="dl-body" role="rowgroup">
                                         @foreach($orders as $order)
-                                            <tr>
-                                                <td>
+                                            <div class="dl-row" role="row">
+                                                <div class="dl-td" data-label="{{ __('product.date') }}" role="cell">
                                                     <span class="d-block">{{ optional($order['date'])->format('d M Y') }}</span>
                                                     <small class="text-muted">{{ optional($order['date'])->format('H:i') }}</small>
-                                                </td>
-                                                <td>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.type') }}" role="cell">
                                                     <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $order['badge'] }}">{{ $order['label'] }}</span>
-                                                </td>
-                                                <td>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.reference') }}" role="cell">
                                                     @if($order['route'])
                                                         <a href="{{ $order['route'] }}">{{ $order['reference'] ?? '—' }}</a>
                                                     @else
                                                         {{ $order['reference'] ?? '—' }}
                                                     @endif
-                                                </td>
-                                                <td>{{ $order['party'] ?? '—' }}</td>
-                                                <td><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-light text-dark text-capitalize">{{ $order['status'] ?? '—' }}</span></td>
-                                                <td class="text-end">{{ $order['quantity'] }}</td>
-                                            </tr>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.customer') }}" role="cell">{{ $order['party'] ?? '—' }}</div>
+                                                <div class="dl-td" data-label="{{ __('product.status') }}" role="cell"><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-light text-dark text-capitalize">{{ $order['status'] ?? '—' }}</span></div>
+                                                <div class="dl-td text-end" data-label="{{ __('product.quantity') }}" role="cell">{{ $order['quantity'] }}</div>
+                                            </div>
                                         @endforeach
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
                             </div>
                         @endif
                     </div>
@@ -248,43 +249,44 @@
                             </div>
                         @else
                             <div class="block w-full overflow-x-auto">
-                                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ __('product.date') }}</th>
-                                            <th>{{ __('product.type') }}</th>
-                                            <th>{{ __('product.reference') }}</th>
-                                            <th>{{ __('product.party') }}</th>
-                                            <th class="text-end">{{ __('product.quantity') }}</th>
-                                            <th class="text-end">{{ __('product.unit_price') }}</th>
-                                            <th class="text-end">{{ __('product.subtotal') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                <x-ui.view-toggle />
+                                <div class="data-list" role="table">
+                                    <div class="dl-head table-light" role="rowgroup">
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-th" role="columnheader">{{ __('product.date') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.type') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.reference') }}</div>
+                                            <div class="dl-th" role="columnheader">{{ __('product.party') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('product.quantity') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('product.unit_price') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('product.subtotal') }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="dl-body" role="rowgroup">
                                         @foreach($transactions as $transaction)
-                                            <tr>
-                                                <td>
+                                            <div class="dl-row" role="row">
+                                                <div class="dl-td" data-label="{{ __('product.date') }}" role="cell">
                                                     <span class="d-block">{{ optional($transaction['date'])->format('d M Y') }}</span>
                                                     <small class="text-muted">{{ optional($transaction['date'])->format('H:i') }}</small>
-                                                </td>
-                                                <td>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.type') }}" role="cell">
                                                     <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $transaction['badge'] }}">{{ $transaction['label'] }}</span>
-                                                </td>
-                                                <td>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.reference') }}" role="cell">
                                                     @if($transaction['route'])
                                                         <a href="{{ $transaction['route'] }}">{{ $transaction['reference'] ?? '—' }}</a>
                                                     @else
                                                         {{ $transaction['reference'] ?? '—' }}
                                                     @endif
-                                                </td>
-                                                <td>{{ $transaction['party'] ?? '—' }}</td>
-                                                <td class="text-end">{{ $transaction['quantity'] }}</td>
-                                                <td class="text-end">{{ format_currency($transaction['unit_price']) }}</td>
-                                                <td class="text-end fw-bold">{{ format_currency($transaction['sub_total']) }}</td>
-                                            </tr>
+                                                </div>
+                                                <div class="dl-td" data-label="{{ __('product.party') }}" role="cell">{{ $transaction['party'] ?? '—' }}</div>
+                                                <div class="dl-td text-end" data-label="{{ __('product.quantity') }}" role="cell">{{ $transaction['quantity'] }}</div>
+                                                <div class="dl-td text-end" data-label="{{ __('product.unit_price') }}" role="cell">{{ format_currency($transaction['unit_price']) }}</div>
+                                                <div class="dl-td text-end fw-bold" data-label="{{ __('product.subtotal') }}" role="cell">{{ format_currency($transaction['sub_total']) }}</div>
+                                            </div>
                                         @endforeach
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
                             </div>
                         @endif
                     </div>

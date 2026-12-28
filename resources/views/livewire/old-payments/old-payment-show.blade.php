@@ -43,38 +43,39 @@
 
         <x-ui.card class="[&_h2]:!m-0 [&_h2]:!text-base" :padding="false" :title="__('old_payments.sales_paid')">
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('old_payments.sale') }}</th>
-                            <th class="text-end">{{ __('old_payments.paid') }}</th>
-                            <th class="text-end">{{ __('old_payments.current_due') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('old_payments.sale') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('old_payments.paid') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('old_payments.current_due') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($payments as $payment)
-                            <tr class="hover:bg-surface-2" wire:key="payment-{{ $payment->id }}">
-                                <td class="font-mono font-semibold">
+                            <div class="dl-row hover:bg-surface-2" wire:key="payment-{{ $payment->id }}" role="row">
+                                <div class="dl-td font-mono font-semibold" data-label="{{ __('old_payments.sale') }}" role="cell">
                                     @can('access_sale_payments')
                                         <a href="{{ route('sale-payments.index', $payment->sale_id) }}">{{ $payment->sale->reference }}</a>
                                     @else
                                         {{ $payment->sale->reference }}
                                     @endcan
-                                </td>
-                                <td class="text-end font-mono font-semibold text-tone-success">{{ format_currency($payment->amount) }}</td>
-                                <td class="text-end font-mono">
+                                </div>
+                                <div class="dl-td text-end font-mono font-semibold text-tone-success" data-label="{{ __('old_payments.paid') }}" role="cell">{{ format_currency($payment->amount) }}</div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('old_payments.current_due') }}" role="cell">
                                     @if($payment->sale->due_amount > 0)
                                         <span class="text-tone-danger">{{ format_currency($payment->sale->due_amount) }}</span>
                                     @else
                                         <span class="inline-flex rounded-full bg-tone-success-soft px-2.5 py-0.5 text-xs font-semibold text-tone-success">{{ __('old_payments.settled') }}</span>
                                     @endif
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="3" class="!py-10 text-center text-muted">{{ __('old_payments.no_payments') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full !py-10 text-center text-muted" role="cell">{{ __('old_payments.no_payments') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
     </div>

@@ -15,33 +15,34 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('withholding.name') }}</th>
-                            <th scope="col">{{ __('withholding.code') }}</th>
-                            <th scope="col" class="text-end">{{ __('withholding.rate') }}</th>
-                            <th scope="col">{{ __('withholding.calculation_base') }}</th>
-                            <th scope="col">{{ __('withholding.scope') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('withholding.name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('withholding.code') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('withholding.rate') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('withholding.calculation_base') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('withholding.scope') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($withholdingTaxes as $withholding)
-                            <tr wire:key="wht-{{ $withholding->id }}">
-                                <td class="font-semibold" data-label="{{ __('withholding.name') }}">{{ $withholding->name }}
+                            <div class="dl-row" wire:key="wht-{{ $withholding->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('withholding.name') }}" role="cell">{{ $withholding->name }}
                                     @unless($withholding->active)
                                         <x-report.badge tone="warn">{{ __('withholding.inactive') }}</x-report.badge>
                                     @endunless
-                                </td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('withholding.code') }}">{{ $withholding->code }}</td>
-                                <td class="text-end font-mono font-semibold" data-label="{{ __('withholding.rate') }}">{{ rtrim(rtrim(number_format($withholding->rate, 3), '0'), '.') }}%</td>
-                                <td data-label="{{ __('withholding.calculation_base') }}">{{ __($withholding->calculation_base->label()) }}</td>
-                                <td data-label="{{ __('withholding.scope') }}">
+                                </div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('withholding.code') }}" role="cell">{{ $withholding->code }}</div>
+                                <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('withholding.rate') }}" role="cell">{{ rtrim(rtrim(number_format($withholding->rate, 3), '0'), '.') }}%</div>
+                                <div class="dl-td" data-label="{{ __('withholding.calculation_base') }}" role="cell">{{ __($withholding->calculation_base->label()) }}</div>
+                                <div class="dl-td" data-label="{{ __('withholding.scope') }}" role="cell">
                                     @if($withholding->applicable_to_purchases) {{ __('withholding.purchases') }} @endif
                                     @if($withholding->applicable_to_sales) {{ __('withholding.sales') }} @endif
-                                </td>
-                                <td class="text-end">
+                                </div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         @can('edit_withholding_taxes')
                                         <a href="{{ route('withholding-taxes.edit', $withholding) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
@@ -50,13 +51,13 @@
                                         <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $withholding->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="6" class="report-empty">{{ __('withholding.no_withholding_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('withholding.no_withholding_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

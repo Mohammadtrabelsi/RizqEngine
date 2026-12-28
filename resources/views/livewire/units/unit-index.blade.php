@@ -13,35 +13,36 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('units.name') }}</th>
-                            <th scope="col">{{ __('units.short_name') }}</th>
-                            <th scope="col" class="text-center">{{ __('units.operator') }}</th>
-                            <th scope="col" class="text-end">{{ __('units.operation_value') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('units.name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('units.short_name') }}</div>
+                            <div class="dl-th text-center" role="columnheader">{{ __('units.operator') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('units.operation_value') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($units as $unit)
-                            <tr wire:key="unit-{{ $unit->id }}">
-                                <td class="font-semibold" data-label="{{ __('units.name') }}">{{ $unit->name }}</td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('units.short_name') }}">{{ $unit->short_name }}</td>
-                                <td class="text-center font-mono" data-label="{{ __('units.operator') }}">{{ $unit->operator }}</td>
-                                <td class="text-end font-mono" data-label="{{ __('units.operation_value') }}">{{ $unit->operation_value }}</td>
-                                <td class="text-end">
+                            <div class="dl-row" wire:key="unit-{{ $unit->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('units.name') }}" role="cell">{{ $unit->name }}</div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('units.short_name') }}" role="cell">{{ $unit->short_name }}</div>
+                                <div class="dl-td text-center font-mono" data-label="{{ __('units.operator') }}" role="cell">{{ $unit->operator }}</div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('units.operation_value') }}" role="cell">{{ $unit->operation_value }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         <a href="{{ route('units.edit', $unit) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
                                         <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $unit->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="5" class="report-empty">{{ __('units.no_units_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('units.no_units_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

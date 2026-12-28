@@ -14,36 +14,37 @@
         {{-- Products queued for printing --}}
         <x-report.panel :title="__('product.selected_products')">
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('product.product_name') }}</th>
-                            <th scope="col">{{ __('product.product_code') }}</th>
-                            <th scope="col" class="!text-center">{{ __('product.quantity') }}</th>
-                            <th scope="col"><span class="sr-only">{{ __('general.action') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('product.product_name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('product.product_code') }}</div>
+                            <div class="dl-th !text-center" role="columnheader">{{ __('product.quantity') }}</div>
+                            <div class="dl-th" role="columnheader"><span class="sr-only">{{ __('general.action') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($items as $productId => $item)
-                            <tr wire:key="barcode-item-{{ $productId }}">
-                                <td class="font-semibold" data-label="{{ __('product.product_name') }}">{{ $item['product']->product_name }}</td>
-                                <td class="font-mono text-body" data-label="{{ __('product.product_code') }}">{{ $item['product']->product_code }}</td>
-                                <td class="!text-center" data-label="{{ __('product.quantity') }}">
+                            <div class="dl-row" wire:key="barcode-item-{{ $productId }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('product.product_name') }}" role="cell">{{ $item['product']->product_name }}</div>
+                                <div class="dl-td font-mono text-body" data-label="{{ __('product.product_code') }}" role="cell">{{ $item['product']->product_code }}</div>
+                                <div class="dl-td !text-center" data-label="{{ __('product.quantity') }}" role="cell">
                                     <input wire:model.live="items.{{ $productId }}.quantity"
                                            class="form-control mx-auto !w-[90px] text-center font-mono" type="number" min="1" max="100"
                                            aria-label="{{ __('product.quantity') }}">
-                                </td>
-                                <td class="!text-end" data-label="{{ __('general.action') }}">
+                                </div>
+                                <div class="dl-td !text-end" data-label="{{ __('general.action') }}" role="cell">
                                     <button wire:click="removeItem('{{ $productId }}')" type="button" class="btn btn-ghost btn-sm !text-danger" aria-label="{{ __('app.delete') }}">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="4" class="report-empty">{{ __('general.please-search-and-select-products') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('general.please-search-and-select-products') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
 
             @if(!empty($items))

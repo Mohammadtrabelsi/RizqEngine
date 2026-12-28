@@ -91,26 +91,27 @@
                         <div class="col-12">
                             <h5 class="mb-2 border-bottom pb-2">{{ __('commande.delivery_progress') }}</h5>
                             <div class="table-responsive">
-                                <table class="table table-sm mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>{{ __('commande.product') }}</th>
-                                            <th class="text-end">{{ __('commande.ordered_quantity') }}</th>
-                                            <th class="text-end">{{ __('commande.delivered_quantity') }}</th>
-                                            <th class="text-end">{{ __('commande.remaining_quantity') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                <x-ui.view-toggle />
+                                <div class="data-list" role="table">
+                                    <div class="dl-head" role="rowgroup">
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-th" role="columnheader">{{ __('commande.product') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('commande.ordered_quantity') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('commande.delivered_quantity') }}</div>
+                                            <div class="dl-th text-end" role="columnheader">{{ __('commande.remaining_quantity') }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="dl-body" role="rowgroup">
                                         @foreach($commande->commandeDetails as $item)
-                                            <tr>
-                                                <td>{{ $item->product_name }}</td>
-                                                <td class="text-end">{{ $item->quantity }}</td>
-                                                <td class="text-end">{{ $deliveredQuantities[$item->id] ?? 0 }}</td>
-                                                <td class="text-end fw-bold">{{ $remainingQuantities[$item->id] ?? 0 }}</td>
-                                            </tr>
+                                            <div class="dl-row" role="row">
+                                                <div class="dl-td" data-label="{{ __('commande.product') }}" role="cell">{{ $item->product_name }}</div>
+                                                <div class="dl-td text-end" data-label="{{ __('commande.ordered_quantity') }}" role="cell">{{ $item->quantity }}</div>
+                                                <div class="dl-td text-end" data-label="{{ __('commande.delivered_quantity') }}" role="cell">{{ $deliveredQuantities[$item->id] ?? 0 }}</div>
+                                                <div class="dl-td text-end fw-bold" data-label="{{ __('commande.remaining_quantity') }}" role="cell">{{ $remainingQuantities[$item->id] ?? 0 }}</div>
+                                            </div>
                                         @endforeach
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -128,30 +129,31 @@
                                     <form action="{{ route('commandes.convert-bon-livraison', $commande->id) }}" method="POST">
                                         @csrf
                                         <div class="table-responsive">
-                                            <table class="table table-sm align-middle">
-                                                <thead>
-                                                    <tr>
-                                                        <th>{{ __('commande.product') }}</th>
-                                                        <th class="text-end">{{ __('commande.remaining_quantity') }}</th>
-                                                        <th class="text-end" style="width: 140px;">{{ __('commande.to_deliver') }}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
+                                            <x-ui.view-toggle />
+                                            <div class="data-list" role="table">
+                                                <div class="dl-head" role="rowgroup">
+                                                    <div class="dl-row" role="row">
+                                                        <div class="dl-th" role="columnheader">{{ __('commande.product') }}</div>
+                                                        <div class="dl-th text-end" role="columnheader">{{ __('commande.remaining_quantity') }}</div>
+                                                        <div class="dl-th text-end" style="width: 140px;" role="columnheader">{{ __('commande.to_deliver') }}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="dl-body" role="rowgroup">
                                                     @foreach($commande->commandeDetails as $item)
                                                         @php($lineRemaining = $remainingQuantities[$item->id] ?? 0)
-                                                        <tr>
-                                                            <td>{{ $item->product_name }} <span class="text-muted">({{ $item->product_code }})</span></td>
-                                                            <td class="text-end">{{ $lineRemaining }}</td>
-                                                            <td class="text-end">
+                                                        <div class="dl-row" role="row">
+                                                            <div class="dl-td" data-label="{{ __('commande.product') }}" role="cell">{{ $item->product_name }} <span class="text-muted">({{ $item->product_code }})</span></div>
+                                                            <div class="dl-td text-end" data-label="{{ __('commande.remaining_quantity') }}" role="cell">{{ $lineRemaining }}</div>
+                                                            <div class="dl-td text-end" data-label="{{ __('commande.to_deliver') }}" role="cell">
                                                                 <input type="number" name="quantities[{{ $item->id }}]"
                                                                     class="form-control form-control-sm text-end"
                                                                     min="0" max="{{ $lineRemaining }}" value="0"
                                                                     @disabled($lineRemaining === 0)>
-                                                            </td>
-                                                        </tr>
+                                                            </div>
+                                                        </div>
                                                     @endforeach
-                                                </tbody>
-                                            </table>
+                                                </div>
+                                            </div>
                                         </div>
                                         <button type="submit" class="btn btn-sm btn-info"><i class="bi bi-truck"></i> {{ __('commande.ship') }}</button>
                                     </form>

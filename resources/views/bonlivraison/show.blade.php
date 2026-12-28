@@ -64,24 +64,25 @@
                 </div>
 
                 <div class="block w-full overflow-x-auto">
-                    <table class="w-full mb-4 text-slate-900 border-collapse table-bordered">
-                        <thead>
-                            <tr>
-                                <th>{{ __('bonlivraison.product') }}</th>
-                                <th>{{ __('bonlivraison.code') }}</th>
-                                <th class="text-end">{{ __('bonlivraison.quantity') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th" role="columnheader">{{ __('bonlivraison.product') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('bonlivraison.code') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('bonlivraison.quantity') }}</div>
+                            </div>
+                        </div>
+                        <div class="dl-body" role="rowgroup">
                             @foreach($bonLivraison->bonLivraisonDetails as $item)
-                                <tr>
-                                    <td>{{ $item->product_name }}</td>
-                                    <td><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span></td>
-                                    <td class="text-end fw-bold">{{ $item->quantity }}</td>
-                                </tr>
+                                <div class="dl-row" role="row">
+                                    <div class="dl-td" data-label="{{ __('bonlivraison.product') }}" role="cell">{{ $item->product_name }}</div>
+                                    <div class="dl-td" data-label="{{ __('bonlivraison.code') }}" role="cell"><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span></div>
+                                    <div class="dl-td text-end fw-bold" data-label="{{ __('bonlivraison.quantity') }}" role="cell">{{ $item->quantity }}</div>
+                                </div>
                             @endforeach
-                        </tbody>
-                    </table>
+                        </div>
+                    </div>
                 </div>
 
                 @if($bonLivraison->note)

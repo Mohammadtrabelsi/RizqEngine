@@ -11,32 +11,33 @@
 
     <x-report.panel :paginator="$products">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('report.product') }}</th>
-                        <th scope="col">{{ __('report.reference') }}</th>
-                        <th scope="col">{{ __('report.category') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.in-stock') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.alert-level') }}</th>
-                        <th scope="col" class="text-center">{{ __('report.status') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('report.product') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.category') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.in-stock') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.alert-level') }}</div>
+                        <div class="dl-th text-center" role="columnheader">{{ __('report.status') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($products as $product)
-                        <tr>
-                            <td class="font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
-                            <td class="font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
-                            <td data-label="{{ __('report.category') }}">{{ optional($product->category)->category_name }}</td>
-                            <td class="text-end font-mono {{ $product->product_quantity <= 0 ? 'text-danger font-semibold' : '' }}" data-label="{{ __('report.in-stock') }}">{{ $product->product_quantity }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.alert-level') }}">{{ $product->product_stock_alert }}</td>
-                            <td class="text-center" data-label="{{ __('report.status') }}"><x-report.badge :tone="$product->product_quantity <= 0 ? 'danger' : 'warn'">{{ $product->product_quantity <= 0 ? __('report.out-of-stock') : __('report.low-stock') }}</x-report.badge></td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-semibold" data-label="{{ __('report.product') }}" role="cell">{{ $product->product_name }}</div>
+                            <div class="dl-td font-mono text-body" data-label="{{ __('report.reference') }}" role="cell">{{ $product->product_code }}</div>
+                            <div class="dl-td" data-label="{{ __('report.category') }}" role="cell">{{ optional($product->category)->category_name }}</div>
+                            <div class="dl-td text-end font-mono {{ $product->product_quantity <= 0 ? 'text-danger font-semibold' : '' }}" data-label="{{ __('report.in-stock') }}" role="cell">{{ $product->product_quantity }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.alert-level') }}" role="cell">{{ $product->product_stock_alert }}</div>
+                            <div class="dl-td text-center" data-label="{{ __('report.status') }}" role="cell"><x-report.badge :tone="$product->product_quantity <= 0 ? 'danger' : 'warn'">{{ $product->product_quantity <= 0 ? __('report.out-of-stock') : __('report.low-stock') }}</x-report.badge></div>
+                        </div>
                     @empty
-                        <tr><td colspan="6" class="report-empty">{{ __('report.all-products-above-alert-level') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.all-products-above-alert-level') }}</div></div>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

@@ -17,31 +17,32 @@
 
         <x-report.panel>
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('expense.driver') }}</th>
-                            <th scope="col" class="text-end">{{ __('expense.expenses') }}</th>
-                            <th scope="col" class="text-end">{{ __('report.total') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('expense.driver') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('expense.expenses') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('report.total') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @foreach($rows as $row)
-                            <tr>
-                                <td class="font-semibold" data-label="{{ __('expense.driver') }}">{{ $row->name }}{{ $row->phone ? ' — '.$row->phone : '' }}</td>
-                                <td class="text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($row->count) }}</td>
-                                <td class="text-end font-mono font-semibold" data-label="{{ __('report.total') }}">{{ format_currency($row->total_amount) }}</td>
-                            </tr>
+                            <div class="dl-row" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('expense.driver') }}" role="cell">{{ $row->name }}{{ $row->phone ? ' — '.$row->phone : '' }}</div>
+                                <div class="dl-td text-end font-mono" data-label="{{ __('expense.expenses') }}" role="cell">{{ number_format($row->count) }}</div>
+                                <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('report.total') }}" role="cell">{{ format_currency($row->total_amount) }}</div>
+                            </div>
                         @endforeach
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td data-label="{{ __('report.total') }}">{{ __('report.total') }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('expense.expenses') }}">{{ number_format($summary['count']) }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.total') }}">{{ format_currency($summary['total_amount']) }}</td>
-                        </tr>
-                    </tfoot>
-                </table>
+                    </div>
+                    <div class="dl-foot" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-td" data-label="{{ __('report.total') }}" role="cell">{{ __('report.total') }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('expense.expenses') }}" role="cell">{{ number_format($summary['count']) }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.total') }}" role="cell">{{ format_currency($summary['total_amount']) }}</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
         </div>

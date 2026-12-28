@@ -11,62 +11,64 @@
     <div class="grid items-start gap-4 xl:grid-cols-2">
     <x-report.panel :title="__('reports.vat_collected')">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('reports.vat_rate') }}</th>
-                        <th scope="col" class="text-end">{{ __('reports.vat_base') }}</th>
-                        <th scope="col" class="text-end">{{ __('reports.vat_amount') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('reports.vat_rate') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('reports.vat_base') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('reports.vat_amount') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($report['collected'] as $line)
-                        <tr>
-                            <td class="font-mono" data-label="{{ __('reports.vat_rate') }}">{{ rtrim(rtrim(number_format($line['rate'], 2), '0'), '.') }}%</td>
-                            <td class="text-end font-mono" data-label="{{ __('reports.vat_base') }}">{{ format_currency($line['base']) }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('reports.vat_amount') }}">{{ format_currency($line['vat']) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-mono" data-label="{{ __('reports.vat_rate') }}" role="cell">{{ rtrim(rtrim(number_format($line['rate'], 2), '0'), '.') }}%</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('reports.vat_base') }}" role="cell">{{ format_currency($line['base']) }}</div>
+                            <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('reports.vat_amount') }}" role="cell">{{ format_currency($line['vat']) }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="3" class="report-empty">{{ __('reports.vat_no_data') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('reports.vat_no_data') }}</div></div>
                     @endforelse
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2">{{ __('reports.vat_total') }}</td>
-                        <td class="text-end font-mono">{{ format_currency($report['collected_total']) }}</td>
-                    </tr>
-                </tfoot>
-            </table>
+                </div>
+                <div class="dl-foot" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-td dl-full" role="cell">{{ __('reports.vat_total') }}</div>
+                        <div class="dl-td text-end font-mono" data-label="{{ __('reports.vat_base') }}" role="cell">{{ format_currency($report['collected_total']) }}</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </x-report.panel>
     <x-report.panel :title="__('reports.vat_deductible')">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('reports.vat_rate') }}</th>
-                        <th scope="col" class="text-end">{{ __('reports.vat_base') }}</th>
-                        <th scope="col" class="text-end">{{ __('reports.vat_amount') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th" role="columnheader">{{ __('reports.vat_rate') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('reports.vat_base') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('reports.vat_amount') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($report['deductible'] as $line)
-                        <tr>
-                            <td class="font-mono" data-label="{{ __('reports.vat_rate') }}">{{ rtrim(rtrim(number_format($line['rate'], 2), '0'), '.') }}%</td>
-                            <td class="text-end font-mono" data-label="{{ __('reports.vat_base') }}">{{ format_currency($line['base']) }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('reports.vat_amount') }}">{{ format_currency($line['vat']) }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td font-mono" data-label="{{ __('reports.vat_rate') }}" role="cell">{{ rtrim(rtrim(number_format($line['rate'], 2), '0'), '.') }}%</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('reports.vat_base') }}" role="cell">{{ format_currency($line['base']) }}</div>
+                            <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('reports.vat_amount') }}" role="cell">{{ format_currency($line['vat']) }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="3" class="report-empty">{{ __('reports.vat_no_data') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('reports.vat_no_data') }}</div></div>
                     @endforelse
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2">{{ __('reports.vat_total') }}</td>
-                        <td class="text-end font-mono">{{ format_currency($report['deductible_total']) }}</td>
-                    </tr>
-                </tfoot>
-            </table>
+                </div>
+                <div class="dl-foot" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-td dl-full" role="cell">{{ __('reports.vat_total') }}</div>
+                        <div class="dl-td text-end font-mono" data-label="{{ __('reports.vat_base') }}" role="cell">{{ format_currency($report['deductible_total']) }}</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </x-report.panel>
     </div>

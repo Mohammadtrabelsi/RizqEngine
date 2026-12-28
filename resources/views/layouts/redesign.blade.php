@@ -12,6 +12,7 @@
     @isset($structuredData)
         <x-structured-data :data="$structuredData" />
     @endisset
+    @include('includes.view-mode')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('includes.theme-vars')
     @livewireStyles

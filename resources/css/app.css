@@ -2626,88 +2626,69 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
         @apply w-full rounded-ctl border border-hairline bg-canvas px-3 py-2.5 font-mono text-sm text-ink
                focus:border-accent focus:outline-none;
     }
-    .report-table { @apply w-full border-collapse text-[13.5px] text-ink; }
-    .report-table :where(th, td) { @apply px-5 text-start; }
-    .report-table th { @apply bg-canvas py-[11px] font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-body; }
-    .report-table td { @apply border-t border-hairline py-3.5; }
-    .report-table tbody tr:hover { @apply bg-canvas; }
-    .report-table tfoot td { @apply bg-canvas font-semibold; }
-    .report-table .report-empty { @apply py-6 text-center text-[13px] text-body; }
+    .report-empty { @apply py-6 text-center text-[13px] text-body; }
 }
 
 /* -------------------------------------------------------------------------
- * Responsive report tables.
- * On small screens the wide report tables would overflow horizontally, so we
- * turn each row into a stacked card: the table elements become block-level
- * (div-like) and every cell shows its column heading via the `data-label`
- * attribute set in the Blade markup. Above the sm breakpoint the tables keep
- * their normal tabular layout untouched.
+ * Data lists — every list screen, no <table>. The reader picks "list" or
+ * "card" with <x-ui.view-toggle>; the choice lives on <html data-view>.
+ * Cards are the default. `.data-list` holds labelled records (.dl-row /
+ * .dl-td); `.data-grid` holds self-contained card components.
  * ---------------------------------------------------------------------- */
-@media (max-width: 767.98px) {
-    table.report-table,
-    table.report-table tbody,
-    table.report-table tfoot,
-    table.report-table tr,
-    table.report-table td {
-        display: block;
-        width: 100%;
-    }
+@layer components {
+    .data-list { @apply w-full min-w-0 text-[13.5px] text-ink; }
+    .dl-head { display: none; }
+    .dl-body, .dl-foot { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; padding: 0.75rem; }
+    .dl-foot { padding-top: 0; }
+    .dl-row { @apply rounded-card border border-hairline bg-white; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 0.625rem 0.75rem; padding: 0.875rem 1rem; }
+    .dl-foot > .dl-row { @apply bg-canvas font-semibold; grid-column: 1 / -1; }
+    .dl-td { min-width: 0; overflow-wrap: anywhere; }
+    .data-list .dl-td { text-align: start !important; }
+    .dl-td[data-label]::before { content: attr(data-label); @apply mb-0.5 block font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-body; }
+    .dl-td:first-child, .dl-td:not([data-label]), .dl-full { grid-column: 1 / -1; }
+    .dl-body > .dl-full, .dl-body > .dl-row:has(> .dl-full:only-child) { grid-column: 1 / -1; }
 
-    table.report-table thead {
-        display: none;
-    }
+    html[data-view='list'] .dl-body,
+    html[data-view='list'] .dl-foot { display: block; padding: 0; }
+    html[data-view='list'] .dl-row { border-width: 0 0 1px; border-radius: 0; grid-template-columns: repeat(auto-fit, minmax(min(45%, 9rem), 1fr)); align-items: center; }
+    html[data-view='list'] .dl-row:hover { @apply bg-canvas; }
+    html[data-view='list'] .dl-row > .dl-td:first-child { grid-column: auto; }
+    html[data-view='list'] .dl-row > .dl-full:only-child { grid-column: 1 / -1; }
+}
 
-    table.report-table tbody tr,
-    table.report-table tfoot tr {
-        margin-bottom: 1rem;
-        padding: 0.5rem 0.85rem;
-        border: 1px solid #e2e8f0;
-        border-radius: 0.75rem;
-        background: #ffffff;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
+/* Unlayered: these must beat the grid and column utilities on the markup. */
+html[data-view='list'] .data-grid { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0.75rem; }
+html[data-view='list'] .data-grid > :not(.dl-overlay) { width: 100%; max-width: 100%; flex: none; margin-bottom: 0; }
+/* Bootstrap-style rows: no negative gutters, so phones never scroll sideways. */
+.data-grid.row { margin-inline: 0; }
+html[data-view='list'] .data-grid.row > * { padding-inline: 0; }
+html[data-view='card'] ul.data-grid,
+html[data-view='card'] div.data-grid:not(.row):not(.grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; padding: 0.75rem; }
 
-    table.report-table tbody td,
-    table.report-table tfoot td {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.4rem 0;
-        text-align: right;
-        border: 0;
-        border-bottom: 1px solid #f1f5f9;
-    }
+@media (min-width: 768px) {
+    /* List view on wide screens lays each card out horizontally. */
+    html[data-view='list'] .data-grid > :not(.dl-overlay) > .card,
+    html[data-view='list'] .data-grid > :not(.dl-overlay) > .group { display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch; height: auto; }
+    html[data-view='list'] .data-grid .card > *,
+    html[data-view='list'] .data-grid .group > * { flex: 1 1 14rem; min-width: 0; margin-bottom: 0; border-radius: 0; }
+    html[data-view='list'] .data-grid .media-thumb,
+    html[data-view='list'] .data-grid .pos-thumb { flex: 0 0 8rem; }
+}
 
-    table.report-table tbody td:last-child,
-    table.report-table tfoot td:last-child {
-        border-bottom: 0;
-    }
-
-    table.report-table tbody td::before,
-    table.report-table tfoot td::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        margin-right: auto;
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
-        color: #64748b;
-        text-align: left;
-    }
-
-    /* Full-width spanned cells (empty states) render as plain centered text. */
-    table.report-table td[colspan] {
-        display: block;
-        text-align: center;
-    }
-
-    table.report-table td[colspan]::before {
-        content: "";
-        margin: 0;
+/* The card body spreads sideways so each list row stays short. It sits in a
+ * layer because only a layered !important outranks the legacy utilities. */
+@layer components {
+    @media (min-width: 768px) {
+        html[data-view='list'] .data-grid .card > .flex-auto { display: flex; flex: 3 1 24rem; flex-flow: row wrap !important; align-items: center; gap: 0.5rem 1.5rem; }
+        html[data-view='list'] .data-grid .card > .flex-auto > * { flex: 1 1 10rem; min-width: 0; margin: 0 !important; }
     }
 }
+
+.view-toggle { display: flex; justify-content: flex-end; gap: 0.25rem; padding: 0.5rem 0.75rem; width: 100%; }
+.view-toggle button { @apply inline-flex min-h-10 items-center gap-1.5 rounded-ctl border border-hairline bg-white px-3 text-[13px] font-semibold text-body; }
+html[data-view='list'] .view-toggle [data-view-set='list'],
+html[data-view='card'] .view-toggle [data-view-set='card'] { @apply border-accent bg-accent-light text-accent; }
+@media print { .view-toggle { display: none; } }
 
 /* =========================================================================
  * AURORA REDESIGN — 2026 visual overhaul

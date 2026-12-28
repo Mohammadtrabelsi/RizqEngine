@@ -41,22 +41,23 @@
             </x-slot:header>
 
             <div class="block w-full overflow-x-auto">
-                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
-                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
-                        <tr>
-                            <th class="text-start">{{ __('batches.serial') }}</th>
-                            <th class="text-start">{{ __('batches.product') }}</th>
-                            <th class="text-start">{{ __('batches.status') }}</th>
-                            <th class="text-end">{{ __('batches.change_status') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line">
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head border-b border-line text-xs font-semibold uppercase text-muted" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.serial') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.product') }}</div>
+                            <div class="dl-th text-start" role="columnheader">{{ __('batches.status') }}</div>
+                            <div class="dl-th text-end" role="columnheader">{{ __('batches.change_status') }}</div>
+                        </div>
+                    </div>
+                    <div class="dl-body divide-y divide-line" role="rowgroup">
                         @forelse($serials as $serial)
-                            <tr class="hover:bg-surface-2" wire:key="serial-{{ $serial->id }}">
-                                <td class="font-mono font-semibold whitespace-nowrap">{{ $serial->serial }}</td>
-                                <td class="font-medium">{{ $serial->product?->product_name }} <span class="font-mono text-xs text-muted">{{ $serial->product?->product_code }}</span></td>
-                                <td><x-ui.tone-badge :tone="$serial->status->color()">{{ $serial->status->label() }}</x-ui.tone-badge></td>
-                                <td class="text-end">
+                            <div class="dl-row hover:bg-surface-2" wire:key="serial-{{ $serial->id }}" role="row">
+                                <div class="dl-td font-mono font-semibold whitespace-nowrap" data-label="{{ __('batches.serial') }}" role="cell">{{ $serial->serial }}</div>
+                                <div class="dl-td font-medium" data-label="{{ __('batches.product') }}" role="cell">{{ $serial->product?->product_name }} <span class="font-mono text-xs text-muted">{{ $serial->product?->product_code }}</span></div>
+                                <div class="dl-td" data-label="{{ __('batches.status') }}" role="cell"><x-ui.tone-badge :tone="$serial->status->color()">{{ $serial->status->label() }}</x-ui.tone-badge></div>
+                                <div class="dl-td text-end" data-label="{{ __('batches.change_status') }}" role="cell">
                                     <select class="form-control form-control-sm d-inline-block" style="width:auto"
                                             aria-label="{{ __('batches.change_status') }} — {{ $serial->serial }}"
                                             wire:change="changeStatus({{ $serial->id }}, $event.target.value)">
@@ -64,18 +65,18 @@
                                             <option value="{{ $status->value }}" @selected($serial->status === $status)>{{ $status->label() }}</option>
                                         @endforeach
                                     </select>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr>
-                                <td colspan="4" class="!py-12 text-center text-muted">
+                            <div class="dl-row" role="row">
+                                <div class="dl-td dl-full !py-12 text-center text-muted" role="cell">
                                     <i class="bi bi-upc-scan block text-3xl mb-2" aria-hidden="true"></i>
                                     {{ __('batches.no_serials_found') }}
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-ui.card>
 

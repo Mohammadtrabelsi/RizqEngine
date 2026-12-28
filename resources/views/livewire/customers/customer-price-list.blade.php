@@ -51,28 +51,29 @@
                 <div class="card-header">{{ __('customer.negotiated_prices') }}</div>
                 <div class="flex-auto p-2">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle">
-                            <thead>
-                                <tr>
-                                    <th>{{ __('customer.product') }}</th>
-                                    <th>{{ __('customer.default_price') }}</th>
-                                    <th>{{ __('customer.price') }}</th>
-                                    <th class="text-end">{{ __('customer.actions') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('customer.product') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('customer.default_price') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('customer.price') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('customer.actions') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse ($prices as $line)
-                                    <tr wire:key="price-{{ $line->id }}">
-                                        <td>
+                                    <div class="dl-row" wire:key="price-{{ $line->id }}" role="row">
+                                        <div class="dl-td" data-label="{{ __('customer.product') }}" role="cell">
                                             @if ($line->product)
                                                 {{ translatable_string($line->product->product_name) }}
                                                 <span class="text-muted small">({{ $line->product->product_code }})</span>
                                             @else
                                                 <span class="text-muted">—</span>
                                             @endif
-                                        </td>
-                                        <td>{{ $line->product?->product_price }}</td>
-                                        <td>
+                                        </div>
+                                        <div class="dl-td" data-label="{{ __('customer.default_price') }}" role="cell">{{ $line->product?->product_price }}</div>
+                                        <div class="dl-td" data-label="{{ __('customer.price') }}" role="cell">
                                             @if ($editing_id === $line->id)
                                                 <div class="d-flex gap-2">
                                                     <input type="number" min="0" step="1" class="form-control form-control-sm" wire:model="editing_price" style="max-width:120px">
@@ -87,8 +88,8 @@
                                             @else
                                                 <span class="fw-bold">{{ $line->price }}</span>
                                             @endif
-                                        </td>
-                                        <td class="text-end">
+                                        </div>
+                                        <div class="dl-td text-end" data-label="{{ __('customer.actions') }}" role="cell">
                                             @if ($editing_id !== $line->id)
                                                 <button class="btn btn-sm btn-outline-secondary" wire:click="edit({{ $line->id }})" title="{{ __('customer.edit') }}">
                                                     <i class="bi bi-pencil"></i>
@@ -98,15 +99,15 @@
                                                     wire:confirm="{{ __('customer.confirm_delete_price') }}" title="{{ __('customer.delete') }}">
                                                 <i class="bi bi-trash"></i>
                                             </button>
-                                        </td>
-                                    </tr>
+                                        </div>
+                                    </div>
                                 @empty
-                                    <tr>
-                                        <td colspan="4" class="text-center text-muted py-4">{{ __('customer.no_negotiated_prices') }}</td>
-                                    </tr>
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-td dl-full text-center text-muted py-4" role="cell">{{ __('customer.no_negotiated_prices') }}</div>
+                                    </div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

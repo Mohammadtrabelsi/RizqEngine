@@ -13,26 +13,27 @@
                 </ul>
 
                 <div class="block w-full overflow-x-auto">
-                    <table class="w-full mb-4 text-slate-900 border-collapse table-bordered">
-                        <thead>
-                            <tr>
-                                <th>{{ __('product.code') }}</th>
-                                <th>{{ __('product.name') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_out') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_received') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_lost') }}</th>
-                                <th>{{ __('stockexit.line_status') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <x-ui.view-toggle />
+                    <div class="data-list" role="table">
+                        <div class="dl-head" role="rowgroup">
+                            <div class="dl-row" role="row">
+                                <div class="dl-th" role="columnheader">{{ __('product.code') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('product.name') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_out') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_received') }}</div>
+                                <div class="dl-th text-end" role="columnheader">{{ __('stockexit.quantity_lost') }}</div>
+                                <div class="dl-th" role="columnheader">{{ __('stockexit.line_status') }}</div>
+                            </div>
+                        </div>
+                        <div class="dl-body" role="rowgroup">
                             @foreach($stockEntry->details as $detail)
-                                <tr>
-                                    <td>{{ $detail->product->product_code }}</td>
-                                    <td>{{ translatable_string($detail->product->product_name) }}</td>
-                                    <td class="text-end">{{ $detail->quantity_out }}</td>
-                                    <td class="text-end">{{ $detail->quantity_returned }}</td>
-                                    <td class="text-end">{{ $detail->quantity_lost }}</td>
-                                    <td>
+                                <div class="dl-row" role="row">
+                                    <div class="dl-td" data-label="{{ __('product.code') }}" role="cell">{{ $detail->product->product_code }}</div>
+                                    <div class="dl-td" data-label="{{ __('product.name') }}" role="cell">{{ translatable_string($detail->product->product_name) }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_out') }}" role="cell">{{ $detail->quantity_out }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_received') }}" role="cell">{{ $detail->quantity_returned }}</div>
+                                    <div class="dl-td text-end" data-label="{{ __('stockexit.quantity_lost') }}" role="cell">{{ $detail->quantity_lost }}</div>
+                                    <div class="dl-td" data-label="{{ __('stockexit.line_status') }}" role="cell">
                                         @if($detail->quantity_lost === 0)
                                             <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('stockexit.full_return') }}</span>
                                         @elseif($detail->quantity_returned === 0)
@@ -40,11 +41,11 @@
                                         @else
                                             <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-warning text-dark">{{ __('stockexit.partial_return') }}</span>
                                         @endif
-                                    </td>
-                                </tr>
+                                    </div>
+                                </div>
                             @endforeach
-                        </tbody>
-                    </table>
+                        </div>
+                    </div>
                 </div>
 
                 @if($stockEntry->note)

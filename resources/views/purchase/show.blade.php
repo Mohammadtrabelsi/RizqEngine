@@ -59,35 +59,36 @@
                         </div>
 
                         <div class="table-responsive mb-4">
-                            <table class="table table-bordered align-middle mb-0">
-                                <thead class="bg-slate-50">
-                                    <tr>
-                                        <th class="text-center" style="width:48px;">#</th>
-                                        <th>{{ __('general.product') }}</th>
-                                        <th class="text-end">{{ __('sales.net_unit_price') }}</th>
-                                        <th class="text-center">{{ __('sales.quantity') }}</th>
-                                        <th class="text-end">{{ __('sales.discount') }}</th>
-                                        <th class="text-end">{{ __('sales.tax') }}</th>
-                                        <th class="text-end">{{ __('sales.sub_total') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
+                            <x-ui.view-toggle />
+                            <div class="data-list" role="table">
+                                <div class="dl-head bg-slate-50" role="rowgroup">
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-th text-center" style="width:48px;" role="columnheader">#</div>
+                                        <div class="dl-th" role="columnheader">{{ __('general.product') }}</div>
+                                        <div class="dl-th text-end" role="columnheader">{{ __('sales.net_unit_price') }}</div>
+                                        <div class="dl-th text-center" role="columnheader">{{ __('sales.quantity') }}</div>
+                                        <div class="dl-th text-end" role="columnheader">{{ __('sales.discount') }}</div>
+                                        <div class="dl-th text-end" role="columnheader">{{ __('sales.tax') }}</div>
+                                        <div class="dl-th text-end" role="columnheader">{{ __('sales.sub_total') }}</div>
+                                    </div>
+                                </div>
+                                <div class="dl-body" role="rowgroup">
                                     @foreach($purchase->purchaseDetails as $item)
-                                        <tr>
-                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                            <td>
+                                        <div class="dl-row" role="row">
+                                            <div class="dl-td text-center" role="cell">{{ $loop->iteration }}</div>
+                                            <div class="dl-td" data-label="{{ __('general.product') }}" role="cell">
                                                 <div class="fw-semibold">{{ $item->product_name }}</div>
                                                 <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">{{ $item->product_code }}</span>
-                                            </td>
-                                            <td class="text-end">{{ format_currency($item->unit_price) }}</td>
-                                            <td class="text-center">{{ $item->quantity }}</td>
-                                            <td class="text-end">{{ format_currency($item->product_discount_amount) }}</td>
-                                            <td class="text-end">{{ format_currency($item->product_tax_amount) }}</td>
-                                            <td class="text-end fw-bold">{{ format_currency($item->sub_total) }}</td>
-                                        </tr>
+                                            </div>
+                                            <div class="dl-td text-end" data-label="{{ __('sales.net_unit_price') }}" role="cell">{{ format_currency($item->unit_price) }}</div>
+                                            <div class="dl-td text-center" data-label="{{ __('sales.quantity') }}" role="cell">{{ $item->quantity }}</div>
+                                            <div class="dl-td text-end" data-label="{{ __('sales.discount') }}" role="cell">{{ format_currency($item->product_discount_amount) }}</div>
+                                            <div class="dl-td text-end" data-label="{{ __('sales.tax') }}" role="cell">{{ format_currency($item->product_tax_amount) }}</div>
+                                            <div class="dl-td text-end fw-bold" data-label="{{ __('sales.sub_total') }}" role="cell">{{ format_currency($item->sub_total) }}</div>
+                                        </div>
                                     @endforeach
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-4 col-sm-6 ml-md-auto">

@@ -23,30 +23,31 @@
 
     <x-report.panel :title="$direction === 'slow' ? __('report.slow-moving-products') : __('report.fast-moving-products')">
         <div class="overflow-x-auto max-md:p-3">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th scope="col" class="text-center">{{ __('report.ranking') }}</th>
-                        <th scope="col">{{ __('report.product') }}</th>
-                        <th scope="col">{{ __('report.reference') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.units-sold') }}</th>
-                        <th scope="col" class="text-end">{{ __('report.current-stock') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <x-ui.view-toggle />
+            <div class="data-list" role="table">
+                <div class="dl-head" role="rowgroup">
+                    <div class="dl-row" role="row">
+                        <div class="dl-th text-center" role="columnheader">{{ __('report.ranking') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.product') }}</div>
+                        <div class="dl-th" role="columnheader">{{ __('report.reference') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.units-sold') }}</div>
+                        <div class="dl-th text-end" role="columnheader">{{ __('report.current-stock') }}</div>
+                    </div>
+                </div>
+                <div class="dl-body" role="rowgroup">
                     @forelse($products as $index => $product)
-                        <tr>
-                            <td class="text-center font-mono font-semibold" data-label="{{ __('report.ranking') }}">{{ $index + 1 }}</td>
-                            <td class="font-semibold" data-label="{{ __('report.product') }}">{{ $product->product_name }}</td>
-                            <td class="font-mono text-body" data-label="{{ __('report.reference') }}">{{ $product->product_code }}</td>
-                            <td class="text-end font-mono font-semibold" data-label="{{ __('report.units-sold') }}">{{ $product->units_sold }}</td>
-                            <td class="text-end font-mono" data-label="{{ __('report.current-stock') }}">{{ $product->product_quantity }}</td>
-                        </tr>
+                        <div class="dl-row" role="row">
+                            <div class="dl-td text-center font-mono font-semibold" data-label="{{ __('report.ranking') }}" role="cell">{{ $index + 1 }}</div>
+                            <div class="dl-td font-semibold" data-label="{{ __('report.product') }}" role="cell">{{ $product->product_name }}</div>
+                            <div class="dl-td font-mono text-body" data-label="{{ __('report.reference') }}" role="cell">{{ $product->product_code }}</div>
+                            <div class="dl-td text-end font-mono font-semibold" data-label="{{ __('report.units-sold') }}" role="cell">{{ $product->units_sold }}</div>
+                            <div class="dl-td text-end font-mono" data-label="{{ __('report.current-stock') }}" role="cell">{{ $product->product_quantity }}</div>
+                        </div>
                     @empty
-                        <tr><td colspan="5" class="report-empty">{{ __('report.no-sales-data') }}</td></tr>
+                        <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('report.no-sales-data') }}</div></div>
                     @endforelse
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
     </x-report.panel>
 </x-report.page>

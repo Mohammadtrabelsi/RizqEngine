@@ -20,22 +20,23 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('drivers.name') }}</th>
-                            <th scope="col">{{ __('drivers.phone') }}</th>
-                            <th scope="col">{{ __('drivers.license_number') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('drivers.name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('drivers.phone') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('drivers.license_number') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($drivers as $driver)
-                            <tr wire:key="driver-{{ $driver->id }}">
-                                <td class="font-semibold" data-label="{{ __('drivers.name') }}">{{ $driver->name }}</td>
-                                <td class="font-mono" data-label="{{ __('drivers.phone') }}">{{ $driver->phone ?: '—' }}</td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('drivers.license_number') }}">{{ $driver->license_number ?: '—' }}</td>
-                                <td class="text-end">
+                            <div class="dl-row" wire:key="driver-{{ $driver->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('drivers.name') }}" role="cell">{{ $driver->name }}</div>
+                                <div class="dl-td font-mono" data-label="{{ __('drivers.phone') }}" role="cell">{{ $driver->phone ?: '—' }}</div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('drivers.license_number') }}" role="cell">{{ $driver->license_number ?: '—' }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex gap-2">
                                         @can('edit_drivers')
                                             <a href="{{ route('drivers.edit', $driver) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
@@ -44,13 +45,13 @@
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $driver->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="4" class="report-empty">{{ __('drivers.no_drivers_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('drivers.no_drivers_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
         </x-report.panel>
     </x-report.page>

@@ -82,24 +82,25 @@
                         <p class="text-muted mb-0">{{ __('import.no_rows') }}</p>
                     @else
                         <div class="block w-full overflow-x-auto">
-                            <table class="w-full mb-4 text-slate-900 border-collapse table-sm table-bordered align-middle">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
+                            <x-ui.view-toggle />
+                            <div class="data-list" role="table">
+                                <div class="dl-head" role="rowgroup">
+                                    <div class="dl-row" role="row">
+                                        <div class="dl-th" role="columnheader">#</div>
                                         @foreach ($this->previewColumns() as $label)
-                                            <th>{{ $label }}</th>
+                                            <div class="dl-th" role="columnheader">{{ $label }}</div>
                                         @endforeach
-                                        <th>{{ __('import.status') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
+                                        <div class="dl-th" role="columnheader">{{ __('import.status') }}</div>
+                                    </div>
+                                </div>
+                                <div class="dl-body" role="rowgroup">
                                     @foreach ($rows as $line => $row)
-                                        <tr class="{{ count($row['errors']) ? 'table-danger' : '' }}">
-                                            <td>{{ $line }}</td>
+                                        <div class="dl-row {{ count($row['errors']) ? 'table-danger' : '' }}" role="row">
+                                            <div class="dl-td" role="cell">{{ $line }}</div>
                                             @foreach ($this->previewColumns() as $key => $label)
-                                                <td>{{ $row['attributes'][$key] ?? '' }}</td>
+                                                <div class="dl-td" data-label="{{ $label }}" role="cell">{{ $row['attributes'][$key] ?? '' }}</div>
                                             @endforeach
-                                            <td>
+                                            <div class="dl-td" data-label="{{ __('import.status') }}" role="cell">
                                                 @if (count($row['errors']))
                                                     <ul class="mb-0 ps-3 text-danger small">
                                                         @foreach ($row['errors'] as $error)
@@ -109,11 +110,11 @@
                                                 @else
                                                     <span class="text-success"><i class="bi bi-check-circle"></i> {{ __('import.ok') }}</span>
                                                 @endif
-                                            </td>
-                                        </tr>
+                                            </div>
+                                        </div>
                                     @endforeach
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
                         </div>
                     @endif
                 </div>

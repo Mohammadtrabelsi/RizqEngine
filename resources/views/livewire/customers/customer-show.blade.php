@@ -146,23 +146,24 @@
                 <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.orders') }} <span class="text-slate-500">({{ $sales->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>{{ __('sales.reference') }}</th>
-                                    <th>{{ __('sales.date') }}</th>
-                                    <th class="text-end">{{ __('sales.total') }}</th>
-                                    <th class="text-end">{{ __('sales.paid') }}</th>
-                                    <th class="text-end">{{ __('sales.due') }}</th>
-                                    <th>{{ __('sales.status') }}</th>
-                                    <th>{{ __('sales.payment_status') }}</th>
-                                    <th class="text-end">{{ __('customer.actions') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('sales.reference') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('sales.date') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('sales.total') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('sales.paid') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('sales.due') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('sales.status') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('sales.payment_status') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('customer.actions') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse ($sales as $sale)
-                                    <tr wire:key="cust-sale-{{ $sale->id }}">
-                                        <td>
+                                    <div class="dl-row" wire:key="cust-sale-{{ $sale->id }}" role="row">
+                                        <div class="dl-td" data-label="{{ __('sales.reference') }}" role="cell">
                                             <span class="fw-semibold">{{ $sale->reference }}</span>
                                             @if ($sale->saleDetails->isNotEmpty())
                                                 <details class="text-sm text-slate-500">
@@ -174,14 +175,14 @@
                                                     </ul>
                                                 </details>
                                             @endif
-                                        </td>
-                                        <td>{{ $sale->date }}</td>
-                                        <td class="text-end">{{ format_currency($sale->total_amount) }}</td>
-                                        <td class="text-end text-emerald-600">{{ format_currency($sale->paid_amount) }}</td>
-                                        <td class="text-end {{ $sale->due_amount > 0 ? 'text-red-600' : '' }}">{{ format_currency($sale->due_amount) }}</td>
-                                        <td>@include('sale.partials.status', ['data' => $sale])</td>
-                                        <td>@include('sale.partials.payment-status', ['data' => $sale])</td>
-                                        <td class="text-end">
+                                        </div>
+                                        <div class="dl-td" data-label="{{ __('sales.date') }}" role="cell">{{ $sale->date }}</div>
+                                        <div class="dl-td text-end" data-label="{{ __('sales.total') }}" role="cell">{{ format_currency($sale->total_amount) }}</div>
+                                        <div class="dl-td text-end text-emerald-600" data-label="{{ __('sales.paid') }}" role="cell">{{ format_currency($sale->paid_amount) }}</div>
+                                        <div class="dl-td text-end {{ $sale->due_amount > 0 ? 'text-red-600' : '' }}" data-label="{{ __('sales.due') }}" role="cell">{{ format_currency($sale->due_amount) }}</div>
+                                        <div class="dl-td" data-label="{{ __('sales.status') }}" role="cell">@include('sale.partials.status', ['data' => $sale])</div>
+                                        <div class="dl-td" data-label="{{ __('sales.payment_status') }}" role="cell">@include('sale.partials.payment-status', ['data' => $sale])</div>
+                                        <div class="dl-td text-end" data-label="{{ __('customer.actions') }}" role="cell">
                                             <div class="d-flex flex-wrap justify-content-end gap-1">
                                                 @can('show_sales')
                                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-outline" title="{{ __('customer.details') }}"><i class="bi bi-eye"></i></a>
@@ -193,13 +194,13 @@
                                                     @endif
                                                 @endcan
                                             </div>
-                                        </td>
-                                    </tr>
+                                        </div>
+                                    </div>
                                 @empty
-                                    <tr><td colspan="8" class="text-center text-muted py-3">{{ __('customer.no_orders') }}</td></tr>
+                                    <div class="dl-row" role="row"><div class="dl-td dl-full text-center text-muted py-3" role="cell">{{ __('customer.no_orders') }}</div></div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -209,28 +210,29 @@
                 <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.products_bought') }} <span class="text-slate-500">({{ $products->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>{{ __('customer.product') }}</th>
-                                    <th class="text-end">{{ __('customer.quantity') }}</th>
-                                    <th class="text-end">{{ __('sales.total') }}</th>
-                                    <th>{{ __('customer.last_bought') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('customer.product') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('customer.quantity') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('sales.total') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('customer.last_bought') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse ($products as $product)
-                                    <tr wire:key="cust-product-{{ $loop->index }}">
-                                        <td><span class="fw-semibold">{{ $product['name'] }}</span> <span class="text-slate-500 text-sm">{{ $product['code'] }}</span></td>
-                                        <td class="text-end">{{ $product['quantity'] }}</td>
-                                        <td class="text-end">{{ format_currency($product['amount']) }}</td>
-                                        <td>{{ $product['last_date'] }}</td>
-                                    </tr>
+                                    <div class="dl-row" wire:key="cust-product-{{ $loop->index }}" role="row">
+                                        <div class="dl-td" data-label="{{ __('customer.product') }}" role="cell"><span class="fw-semibold">{{ $product['name'] }}</span> <span class="text-slate-500 text-sm">{{ $product['code'] }}</span></div>
+                                        <div class="dl-td text-end" data-label="{{ __('customer.quantity') }}" role="cell">{{ $product['quantity'] }}</div>
+                                        <div class="dl-td text-end" data-label="{{ __('sales.total') }}" role="cell">{{ format_currency($product['amount']) }}</div>
+                                        <div class="dl-td" data-label="{{ __('customer.last_bought') }}" role="cell">{{ $product['last_date'] }}</div>
+                                    </div>
                                 @empty
-                                    <tr><td colspan="4" class="text-center text-muted py-3">{{ __('customer.no_products_bought') }}</td></tr>
+                                    <div class="dl-row" role="row"><div class="dl-td dl-full text-center text-muted py-3" role="cell">{{ __('customer.no_products_bought') }}</div></div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -240,28 +242,29 @@
                 <div class="px-3 py-2 bg-slate-50 border-bottom fw-bold">{{ __('customer.payments') }} <span class="text-slate-500">({{ $payments->count() }})</span></div>
                 <div class="flex-auto p-0">
                     <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>{{ __('sales.date') }}</th>
-                                    <th>{{ __('sales.reference') }}</th>
-                                    <th>{{ __('sales.payment_method') }}</th>
-                                    <th class="text-end">{{ __('sales.amount') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        <x-ui.view-toggle />
+                        <div class="data-list" role="table">
+                            <div class="dl-head" role="rowgroup">
+                                <div class="dl-row" role="row">
+                                    <div class="dl-th" role="columnheader">{{ __('sales.date') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('sales.reference') }}</div>
+                                    <div class="dl-th" role="columnheader">{{ __('sales.payment_method') }}</div>
+                                    <div class="dl-th text-end" role="columnheader">{{ __('sales.amount') }}</div>
+                                </div>
+                            </div>
+                            <div class="dl-body" role="rowgroup">
                                 @forelse ($payments as $payment)
-                                    <tr wire:key="cust-pay-{{ $payment->id }}">
-                                        <td>{{ $payment->date }}</td>
-                                        <td class="fw-semibold">{{ $payment->reference }}</td>
-                                        <td>{{ $payment->payment_method ?: '—' }}</td>
-                                        <td class="text-end text-emerald-600">{{ format_currency($payment->amount) }}</td>
-                                    </tr>
+                                    <div class="dl-row" wire:key="cust-pay-{{ $payment->id }}" role="row">
+                                        <div class="dl-td" data-label="{{ __('sales.date') }}" role="cell">{{ $payment->date }}</div>
+                                        <div class="dl-td fw-semibold" data-label="{{ __('sales.reference') }}" role="cell">{{ $payment->reference }}</div>
+                                        <div class="dl-td" data-label="{{ __('sales.payment_method') }}" role="cell">{{ $payment->payment_method ?: '—' }}</div>
+                                        <div class="dl-td text-end text-emerald-600" data-label="{{ __('sales.amount') }}" role="cell">{{ format_currency($payment->amount) }}</div>
+                                    </div>
                                 @empty
-                                    <tr><td colspan="4" class="text-center text-muted py-3">{{ __('customer.no_payments') }}</td></tr>
+                                    <div class="dl-row" role="row"><div class="dl-td dl-full text-center text-muted py-3" role="cell">{{ __('customer.no_payments') }}</div></div>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

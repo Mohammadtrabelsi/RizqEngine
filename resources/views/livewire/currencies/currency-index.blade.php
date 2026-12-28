@@ -25,31 +25,32 @@
             </div>
 
             <div class="overflow-x-auto max-md:p-3">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ __('currency.currency_name') }}</th>
-                            <th scope="col">{{ __('currency.currency_code') }}</th>
-                            <th scope="col" class="text-center">{{ __('currency.symbol') }}</th>
-                            <th scope="col" class="text-center">{{ __('currency.thousand_separator') }}</th>
-                            <th scope="col" class="text-center">{{ __('currency.decimal_separator') }}</th>
-                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <x-ui.view-toggle />
+                <div class="data-list" role="table">
+                    <div class="dl-head" role="rowgroup">
+                        <div class="dl-row" role="row">
+                            <div class="dl-th" role="columnheader">{{ __('currency.currency_name') }}</div>
+                            <div class="dl-th" role="columnheader">{{ __('currency.currency_code') }}</div>
+                            <div class="dl-th text-center" role="columnheader">{{ __('currency.symbol') }}</div>
+                            <div class="dl-th text-center" role="columnheader">{{ __('currency.thousand_separator') }}</div>
+                            <div class="dl-th text-center" role="columnheader">{{ __('currency.decimal_separator') }}</div>
+                            <div class="dl-th text-end" role="columnheader"><span class="sr-only">{{ __('app.actions') }}</span></div>
+                        </div>
+                    </div>
+                    <div class="dl-body" role="rowgroup">
                         @forelse($currencies as $currency)
-                            <tr wire:key="currency-{{ $currency->id }}">
-                                <td class="font-semibold" data-label="{{ __('currency.currency_name') }}">
+                            <div class="dl-row" wire:key="currency-{{ $currency->id }}" role="row">
+                                <div class="dl-td font-semibold" data-label="{{ __('currency.currency_name') }}" role="cell">
                                     {{ $currency->currency_name }}
                                     @if ($currency->id === $defaultId)
                                         <x-report.badge tone="accent">{{ __('currency.default') }}</x-report.badge>
                                     @endif
-                                </td>
-                                <td class="font-mono text-ink-3" data-label="{{ __('currency.currency_code') }}">{{ $currency->code }}</td>
-                                <td class="text-center font-mono" data-label="{{ __('currency.symbol') }}">{{ $currency->symbol }}</td>
-                                <td class="text-center font-mono" data-label="{{ __('currency.thousand_separator') }}">{{ $currency->thousand_separator }}</td>
-                                <td class="text-center font-mono" data-label="{{ __('currency.decimal_separator') }}">{{ $currency->decimal_separator }}</td>
-                                <td class="text-end">
+                                </div>
+                                <div class="dl-td font-mono text-ink-3" data-label="{{ __('currency.currency_code') }}" role="cell">{{ $currency->code }}</div>
+                                <div class="dl-td text-center font-mono" data-label="{{ __('currency.symbol') }}" role="cell">{{ $currency->symbol }}</div>
+                                <div class="dl-td text-center font-mono" data-label="{{ __('currency.thousand_separator') }}" role="cell">{{ $currency->thousand_separator }}</div>
+                                <div class="dl-td text-center font-mono" data-label="{{ __('currency.decimal_separator') }}" role="cell">{{ $currency->decimal_separator }}</div>
+                                <div class="dl-td text-end" role="cell">
                                     <div class="inline-flex flex-wrap justify-end gap-2">
                                         @if ($currency->id !== $defaultId)
                                             @can('access_settings')
@@ -67,13 +68,13 @@
                                             @endcan
                                         @endif
                                     </div>
-                                </td>
-                            </tr>
+                                </div>
+                            </div>
                         @empty
-                            <tr><td colspan="6" class="report-empty">{{ __('currency.no_currencies_found') }}</td></tr>
+                            <div class="dl-row" role="row"><div class="dl-td dl-full report-empty" role="cell">{{ __('currency.no_currencies_found') }}</div></div>
                         @endforelse
-                    </tbody>
-                </table>
+                    </div>
+                </div>
             </div>
 
             <p class="mb-0 border-t border-hairline px-5 py-4 text-[12.5px] text-body"><i class="bi bi-info-circle"></i> {{ __('currency.default_hint') }}</p>
