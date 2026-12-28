@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         {{-- Filters --}}
         <div class="card border-0 shadow-sm mb-4">
             <div class="flex-auto p-2">
@@ -38,9 +38,9 @@
             @forelse($documents as $doc)
                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="doc-{{ $doc['type'] }}-{{ $doc['reference'] }}">
                     <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                             <span class="fw-bold">{{ $doc['reference'] }}</span>
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $doc['type'] === 'outings' ? 'bg-info' : 'bg-secondary' }}">{{ __('finance.type_'.$doc['type']) }}</span>
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $doc['type'] === 'outings' ? 'bg-tone-info-soft text-tone-info' : 'bg-surface-2 text-muted' }}">{{ __('finance.type_'.$doc['type']) }}</span>
                         </div>
                         <div class="flex-auto p-2">
                             <ul class="list-group list-group-flush mb-0">
@@ -49,7 +49,7 @@
                                 <li class="list-group-item d-flex justify-content-between px-0 fw-semibold"><span>{{ __('finance.amount') }}</span><span>{{ number_format($doc['amount'], 2) }}</span></li>
                             </ul>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                        <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                             @if($doc['path'])
                                 <a href="{{ \Illuminate\Support\Facades\Storage::url($doc['path']) }}" target="_blank" class="btn btn-sm btn-secondary">
                                     <i class="bi bi-download me-1"></i> {{ __('finance.invoice') }}

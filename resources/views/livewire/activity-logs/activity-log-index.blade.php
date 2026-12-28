@@ -1,7 +1,7 @@
 <div>
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -45,7 +45,7 @@
                     <div class="d-flex justify-content-between align-items-start gap-2">
                         <div>
                             <div class="mb-1">
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $this->eventBadge($activity->event) }}">{{ $activity->event ?? 'n/a' }}</span>
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $this->eventBadge($activity->event) }}">{{ $activity->event ?? 'n/a' }}</span>
                                 <span class="fw-bold">{{ $activity->description }}</span>
                             </div>
                             <div><span class="text-muted">{{ __('activitylog.module') }}:</span> {{ $activity->log_name }}</div>

@@ -10,7 +10,7 @@
                 @foreach($products as $key => $product)
                     <div class="col-lg-4 col-md-6 mb-4" wire:key="exit-line-{{ $key }}">
                         <div class="card h-100">
-                            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                            <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                                 <span class="fw-bold">#{{ $key + 1 }} {{ translatable_string($product['product_name']) }}</span>
                                 <button type="button" class="btn btn-danger btn-sm" wire:click="removeProduct({{ $key }})">
                                     <i class="bi bi-trash"></i>
@@ -21,7 +21,7 @@
                                 @php($stock = (int) ($product['product_quantity'] ?? 0))
                                 <p class="mb-3">
                                     <span class="fw-bold">{{ __('product.stock') }}:</span>
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $stock > 0 ? 'badge-info' : 'badge-danger bg-danger' }}">
+                                    <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $stock > 0 ? 'bg-tone-info-soft text-tone-info' : 'bg-tone-danger-soft text-tone-danger' }}">
                                         {{ $stock }} {{ $product['product_unit'] ?? '' }}
                                     </span>
                                 </p>

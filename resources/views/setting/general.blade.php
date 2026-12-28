@@ -3,7 +3,7 @@
 @section('title', __('settings.settings'))
 
 @section('content')
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-lg-12">
                 @include('utils.alerts')
@@ -44,7 +44,7 @@
                                 <div class="mb-4">
                                     <label for="client_logo">Client Logo</label>
                                     <input type="file" class="block w-full" name="client_logo" id="client_logo" accept="image/*">
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">Displayed in the navbars. Max 2MB (jpeg, png, gif, svg, webp).</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">Displayed in the navbars. Max 2MB (jpeg, png, gif, svg, webp).</small>
                                 </div>
                             </div>
                             <div class="col-lg-4">
@@ -59,7 +59,7 @@
                                         <x-logo :size="32" label="RizqEngine" />
                                     </div>
                                     @if($settings->client_logo)
-                                        <label class="d-inline-flex align-items-center gap-2 mt-2 text-xs text-slate-600">
+                                        <label class="d-inline-flex align-items-center gap-2 mt-2 text-xs text-body">
                                             <input type="checkbox" name="remove_client_logo" value="1">
                                             <span>Remove client logo</span>
                                         </label>

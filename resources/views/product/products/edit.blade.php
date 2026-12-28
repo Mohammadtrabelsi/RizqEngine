@@ -3,7 +3,7 @@
 @section('title', __('product.edit_product'))
 
 @section('content')
-    <div class="container-fluid mb-4">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <form id="product-form" action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('patch')
@@ -94,7 +94,7 @@
                                     <div class="mb-4">
                                         <label for="product_margin">{{ __('product.margin') }}</label>
                                         <input id="product_margin" type="number" step="0.01" min="0" class="form-control" name="product_margin" value="{{ old('product_margin', $computedMargin) }}">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('product.margin_help') }}</small>
+                                        <small class="block mt-1 text-xs text-body text-muted">{{ __('product.margin_help') }}</small>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -125,7 +125,7 @@
                                     <div class="mb-4">
                                         <label for="product_stock_alert_max">{{ __('product.stock_alert_max') }}</label>
                                         <input type="number" class="form-control" name="product_stock_alert_max" value="{{ $product->product_stock_alert_max }}" min="1">
-                                        <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('product.stock_alert_max_help') }}</small>
+                                        <small class="block mt-1 text-xs text-body text-muted">{{ __('product.stock_alert_max_help') }}</small>
                                     </div>
                                 </div>
                             </div>

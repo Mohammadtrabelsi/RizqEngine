@@ -9,7 +9,7 @@
 
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -48,7 +48,7 @@
         @forelse($quotations as $quotation)
             <div class="col-xl-4 col-lg-6 mb-4" wire:key="quotation-{{ $quotation->id }}">
                 <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                         <span class="fw-bold me-2">{{ $quotation->reference }}</span>
                         @include('quotation.partials.status', ['data' => $quotation])
                     </div>
@@ -59,7 +59,7 @@
                             <li class="list-group-item d-flex justify-content-between px-0"><span>{{ __('quotations.total') }}</span><span>{{ format_currency($quotation->total_amount) }}</span></li>
                         </ul>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline">
                         @include('quotation.partials.actions', ['data' => $quotation])
                     </div>
                 </div>

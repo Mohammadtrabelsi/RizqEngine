@@ -141,4 +141,18 @@ return [
     'update_product' => 'Mettre à jour le produit',
     'pricing_and_stock' => 'Prix et stock',
     'additional_details' => 'Informations complémentaires',
+    'back_to_list' => 'Retour à la liste',
+    'in_stock' => 'En stock',
+    'low_stock' => 'Stock faible',
+    'out_of_stock' => 'Rupture de stock',
+    'profit_margin' => 'Marge bénéficiaire',
+    'stock_information' => 'Informations de stock',
+    'types' => [
+        'sale' => 'Vente',
+        'purchase' => 'Achat',
+        'sale_return' => 'Retour de vente',
+        'purchase_return' => 'Retour d’achat',
+        'bon_commande' => 'Bon de commande',
+        'commande' => 'Commande',
+    ],
 ];

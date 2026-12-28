@@ -2,80 +2,52 @@
 
 @section('title', __('activitylog.activity_log_details'))
 
-
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-5">
-                <div class="card">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                        <h5 class="mb-0">{{ __('activitylog.activity_details') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('activitylog.description') }}</span><span>{{ ucfirst($activity->description) }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('activitylog.event') }}</span><span>{{ ucfirst($activity->event ?? 'n/a') }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('activitylog.module') }}</span><span>{{ $activity->log_name ?? 'default' }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span class="fw-bold">{{ __('activitylog.subject') }}</span>
-                                <span>
-                                    @if($activity->subject_type)
-                                        {{ \Illuminate\Support\Str::headline(class_basename($activity->subject_type)) }}
-                                        #{{ $activity->subject_id }}
-                                    @else
-                                        &mdash;
-                                    @endif
-                                </span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('activitylog.performed_by') }}</span><span>{{ $activity->causer?->name ?? 'System' }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between"><span class="fw-bold">{{ __('activitylog.date_time') }}</span><span>{{ $activity->created_at->format('d M, Y H:i:s') }}</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <x-report.page class="grid-cols-1">
+        <div class="flex justify-end print:hidden">
+            <a href="{{ route('activity-logs.index') }}" class="btn btn-outline">
+                <i class="bi bi-arrow-left"></i> {{ __('activitylog.back_to_activity_logs') }}
+            </a>
+        </div>
 
-            <div class="col-lg-7">
-                <div class="card">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                        <h5 class="mb-0">{{ __('activitylog.attribute_changes') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        @if(count($changeSet['keys']))
-                            <div class="row">
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <x-report.panel :title="__('activitylog.activity_details')">
+                <dl class="m-0 space-y-2 px-5 py-4 text-sm">
+                    <x-doc.row :label="__('activitylog.description')">{{ ucfirst($activity->description) }}</x-doc.row>
+                    <x-doc.row :label="__('activitylog.event')">{{ ucfirst($activity->event ?? 'n/a') }}</x-doc.row>
+                    <x-doc.row :label="__('activitylog.module')">{{ $activity->log_name ?? 'default' }}</x-doc.row>
+                    <x-doc.row :label="__('activitylog.subject')">{{ $activity->subject_type ? \Illuminate\Support\Str::headline(class_basename($activity->subject_type)).' #'.$activity->subject_id : '—' }}</x-doc.row>
+                    <x-doc.row :label="__('activitylog.performed_by')">{{ $activity->causer?->name ?? 'System' }}</x-doc.row>
+                    <x-doc.row :label="__('activitylog.date_time')">{{ $activity->created_at->format('d M, Y H:i:s') }}</x-doc.row>
+                </dl>
+            </x-report.panel>
+
+            <x-report.panel :title="__('activitylog.attribute_changes')">
+                @if(count($changeSet['keys']))
+                    <div class="overflow-x-auto max-md:p-3">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col"></th>
+                                    <th scope="col">{{ __('activitylog.old_value') }}</th>
+                                    <th scope="col">{{ __('activitylog.new_value') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                                 @foreach($changeSet['keys'] as $key)
-                                    <div class="col-md-6 mb-3">
-                                        <div class="card border h-100">
-                                            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl py-2">
-                                                <strong>{{ \Illuminate\Support\Str::headline($key) }}</strong>
-                                            </div>
-                                            <div class="flex-auto p-2 py-2">
-                                                <div class="mb-1">
-                                                    <small class="text-muted d-block">{{ __('activitylog.old_value') }}</small>
-                                                    <span class="text-danger">{{ is_array($changeSet['old'][$key] ?? null) ? json_encode($changeSet['old'][$key]) : ($changeSet['old'][$key] ?? '—') }}</span>
-                                                </div>
-                                                <div>
-                                                    <small class="text-muted d-block">{{ __('activitylog.new_value') }}</small>
-                                                    <span class="text-success">{{ is_array($changeSet['new'][$key] ?? null) ? json_encode($changeSet['new'][$key]) : ($changeSet['new'][$key] ?? '—') }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <tr>
+                                        <td class="font-semibold">{{ \Illuminate\Support\Str::headline($key) }}</td>
+                                        <td class="break-all text-danger" data-label="{{ __('activitylog.old_value') }}">{{ is_array($changeSet['old'][$key] ?? null) ? json_encode($changeSet['old'][$key]) : ($changeSet['old'][$key] ?? '—') }}</td>
+                                        <td class="break-all text-ok" data-label="{{ __('activitylog.new_value') }}">{{ is_array($changeSet['new'][$key] ?? null) ? json_encode($changeSet['new'][$key]) : ($changeSet['new'][$key] ?? '—') }}</td>
+                                    </tr>
                                 @endforeach
-                            </div>
-                        @else
-                            <p class="text-muted mb-0">{{ __('activitylog.no_attribute_changes') }}</p>
-                        @endif
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-            </div>
+                @else
+                    <p class="m-0 px-5 py-4 text-sm text-body">{{ __('activitylog.no_attribute_changes') }}</p>
+                @endif
+            </x-report.panel>
         </div>
-
-        <div class="row mt-2">
-            <div class="col-12">
-                <a href="{{ route('activity-logs.index') }}" class="btn btn-secondary">
-                    <i class="bi bi-arrow-left"></i> {{ __('activitylog.back_to_activity_logs') }}
-                </a>
-            </div>
-        </div>
-    </div>
+    </x-report.page>
 @endsection

@@ -9,68 +9,62 @@
 @endsection
 
 @section('content')
-    <div class="container-fluid mb-4">
+    <x-report.page class="grid-cols-1">
         <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('patch')
-            <div class="row">
-                <div class="col-lg-12">
-                    @include('utils.alerts')
-                    <div class="mb-4">
-                        <button class="btn btn-primary">{{ __('users.update_user') }} <i class="bi bi-check"></i></button>
-                    </div>
-                </div>
-                <div class="col-md-8">
-                    <div class="card">
-                        <div class="flex-auto p-2">
-                            <div class="form-row">
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="name">{{ __('users.name') }} <span class="text-danger">*</span></label>
-                                        <input class="form-control" type="text" name="name" required value="{{ $user->name }}">
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="email">{{ __('users.email') }} <span class="text-danger">*</span></label>
-                                        <input class="form-control" type="email" name="email" required value="{{ $user->email }}">
-                                    </div>
+            @include('utils.alerts')
+            <div class="grid items-start gap-x-4 lg:grid-cols-3">
+                <div class="min-w-0 lg:col-span-2">
+                    <x-form-card :title="__('app.general_information')" icon="bi-person">
+                        <div class="form-row">
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="name">{{ __('users.name') }} <span class="text-danger">*</span></label>
+                                    <input class="form-control" type="text" name="name" required value="{{ $user->name }}">
                                 </div>
                             </div>
-
-                            <div class="mb-4">
-                                <label for="role">{{ __('users.role') }} <span class="text-danger">*</span></label>
-                                <select class="form-control" name="role" id="role" required>
-                                    @foreach(\Spatie\Permission\Models\Role::where('name', '!=', 'Super Admin')->get() as $role)
-                                        <option value="{{ $role->name }}" @selected((string) old('role', $user->hasRole($role->name) ? $role->name : null) === (string) $role->name)>{{ $role->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="is_active">{{ __('users.status') }} <span class="text-danger">*</span></label>
-                                <select class="form-control" name="is_active" id="is_active" required>
-                                    <option value="1" @selected((string) old('is_active', $user->is_active == 1 ? '1' : null) === '1')>{{ __('users.active') }}</option>
-                                    <option value="2" @selected((string) old('is_active', $user->is_active == 2 ? '2' : null) === '2')>{{ __('users.deactivated') }}</option>
-                                </select>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="email">{{ __('users.email') }} <span class="text-danger">*</span></label>
+                                    <input class="form-control" type="email" name="email" required value="{{ $user->email }}">
+                                </div>
                             </div>
                         </div>
-                    </div>
+
+                        <div class="mb-4">
+                            <label for="role">{{ __('users.role') }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="role" id="role" required>
+                                @foreach(\Spatie\Permission\Models\Role::where('name', '!=', 'Super Admin')->get() as $role)
+                                    <option value="{{ $role->name }}" @selected((string) old('role', $user->hasRole($role->name) ? $role->name : null) === (string) $role->name)>{{ $role->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="is_active">{{ __('users.status') }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="is_active" id="is_active" required>
+                                <option value="1" @selected((string) old('is_active', $user->is_active == 1 ? '1' : null) === '1')>{{ __('users.active') }}</option>
+                                <option value="2" @selected((string) old('is_active', $user->is_active == 2 ? '2' : null) === '2')>{{ __('users.deactivated') }}</option>
+                            </select>
+                        </div>
+                        <x-slot:footer>
+                            <button type="submit" class="btn btn-primary">{{ __('users.update_user') }} <i class="bi bi-check"></i></button>
+                        </x-slot:footer>
+                    </x-form-card>
                 </div>
-                <div class="col-lg-4">
-                    <div class="card">
-                        <div class="flex-auto p-2">
-                            <div class="mb-4">
-                                <label for="image">{{ __('users.profile_image') }} <span class="text-danger">*</span></label>
-                                <img class="avatar-100 d-block mx-auto img-thumbnail img-fluid rounded-circle mb-2" src="{{ $user->getFirstMediaUrl('avatars') }}" alt="Profile Image">
-                                <input id="image" type="file" name="image" data-max-file-size="500KB">
-                            </div>
+                <div class="min-w-0">
+                    <x-form-card :title="__('users.profile_image')" icon="bi-image">
+                        <div class="mb-4">
+                            <label for="image">{{ __('users.profile_image') }} <span class="text-danger">*</span></label>
+                            <img class="avatar-100 d-block mx-auto img-thumbnail img-fluid rounded-circle mb-2" src="{{ $user->getFirstMediaUrl('avatars') }}" alt="Profile Image">
+                            <input id="image" type="file" name="image" data-max-file-size="500KB">
                         </div>
-                    </div>
+                    </x-form-card>
                 </div>
             </div>
         </form>
-    </div>
+    </x-report.page>
 @endsection
 
 

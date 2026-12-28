@@ -50,4 +50,5 @@ return [
     'total' => 'Total',
     'update_payment' => 'Mettre à jour le paiement',
     'update_purchase' => 'Mettre à jour l\'achat',
+    'shipping' => 'Livraison',
 ];
