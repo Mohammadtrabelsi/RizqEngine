@@ -35,6 +35,11 @@ export default defineConfig(({ mode }) => {
             },
         },
         server: {
+            // PHP dependencies and runtime files never affect the front-end build.
+            // Watching them (~14,000 files) slows the dev server down.
+            watch: {
+                ignored: ['**/vendor/**', '**/storage/**'],
+            },
             cors: {
                 // Allow the configured app URL (when set) plus common local
                 // dev origins: Herd/Valet ".test" domains, localhost, and the
