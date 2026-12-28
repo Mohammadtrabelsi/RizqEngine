@@ -123,6 +123,8 @@ class QuotationService
         $cart = Cart::instance('quotation');
 
         foreach ($quotation->quotationDetails as $quotation_detail) {
+            $product = Product::findOrFail($quotation_detail->product_id);
+
             $cart->add([
                 'id' => $quotation_detail->product_id,
                 'name' => $quotation_detail->product_name,
@@ -134,7 +136,8 @@ class QuotationService
                     'product_discount_type' => $quotation_detail->product_discount_type,
                     'sub_total' => $quotation_detail->sub_total,
                     'code' => $quotation_detail->product_code,
-                    'stock' => Product::findOrFail($quotation_detail->product_id)->product_quantity,
+                    'stock' => $product->product_quantity,
+                    'unit' => $product->product_unit,
                     'product_tax' => $quotation_detail->product_tax_amount,
                     'unit_price' => $quotation_detail->unit_price,
                 ],
@@ -173,6 +176,8 @@ class QuotationService
         $cart = Cart::instance('sale');
 
         foreach ($quotation->quotationDetails as $quotation_detail) {
+            $product = Product::findOrFail($quotation_detail->product_id);
+
             $cart->add([
                 'id' => $quotation_detail->product_id,
                 'name' => $quotation_detail->product_name,
@@ -184,7 +189,8 @@ class QuotationService
                     'product_discount_type' => $quotation_detail->product_discount_type,
                     'sub_total' => $quotation_detail->sub_total,
                     'code' => $quotation_detail->product_code,
-                    'stock' => Product::findOrFail($quotation_detail->product_id)->product_quantity,
+                    'stock' => $product->product_quantity,
+                    'unit' => $product->product_unit,
                     'product_tax' => $quotation_detail->product_tax_amount,
                     'unit_price' => $quotation_detail->unit_price,
                 ],

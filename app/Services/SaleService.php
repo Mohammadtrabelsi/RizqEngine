@@ -143,6 +143,8 @@ class SaleService
         $cart = Cart::instance('sale');
 
         foreach ($sale->saleDetails as $sale_detail) {
+            $product = Product::findOrFail($sale_detail->product_id);
+
             $cart->add([
                 'id' => $sale_detail->product_id,
                 'name' => $sale_detail->product_name,
@@ -154,7 +156,8 @@ class SaleService
                     'product_discount_type' => $sale_detail->product_discount_type,
                     'sub_total' => $sale_detail->sub_total,
                     'code' => $sale_detail->product_code,
-                    'stock' => Product::findOrFail($sale_detail->product_id)->product_quantity,
+                    'stock' => $product->product_quantity,
+                    'unit' => $product->product_unit,
                     'product_tax' => $sale_detail->product_tax_amount,
                     'unit_price' => $sale_detail->unit_price,
                 ],
