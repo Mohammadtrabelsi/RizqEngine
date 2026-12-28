@@ -1,13 +1,13 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-12 mb-4">
                 @if($current)
                     <div class="card border-0 shadow-sm">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                             <h5 class="mb-0"><i class="bi bi-cash-stack text-primary"></i> {{ __('cash_register.current_session') }}</h5>
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('cash_register.open') }}</span>
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">{{ __('cash_register.open') }}</span>
                         </div>
                         <div class="flex-auto p-2">
                             <ul class="list-group list-group-flush mb-3">
@@ -34,7 +34,7 @@
                     </div>
                 @else
                     <div class="card border-0 shadow-sm">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                             <h5 class="mb-0"><i class="bi bi-unlock text-primary"></i> {{ __('cash_register.open_session') }}</h5>
                         </div>
                         <div class="flex-auto p-2">
@@ -61,7 +61,7 @@
 
             <div class="col-12 mb-4">
                 <div class="card border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0"><i class="bi bi-journal-text text-primary"></i> {{ __('cash_register.operations') }}</h5>
                     </div>
                     <div class="flex-auto p-2">
@@ -163,7 +163,7 @@
 
             <div class="col-12 mb-4">
                 <div class="card border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                         <h5 class="mb-0"><i class="bi bi-clock-history text-primary"></i> {{ __('cash_register.history') }}</h5>
                     </div>
                     <div class="flex-auto p-2">
@@ -171,9 +171,9 @@
                             @forelse($sessions as $session)
                                 <div class="col-xl-4 col-lg-6 mb-4" wire:key="session-{{ $session->id }}">
                                     <div class="card h-100">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                                             <span class="fw-bold">{{ $session->user?->name }}</span>
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $session->status->color() }}">{{ $session->status->label() }}</span>
+                                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-{{ $session->status->color() }}">{{ $session->status->label() }}</span>
                                         </div>
                                         <div class="flex-auto p-2">
                                             <ul class="list-group list-group-flush mb-0">

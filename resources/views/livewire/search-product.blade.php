@@ -55,11 +55,11 @@
                                     <div class="text-end flex-shrink-0">
                                         <div class="fw-bold text-primary">{{ format_currency($result->product_price) }}</div>
                                         @if($result->product_quantity <= 0)
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">{{ __('general.out-of-stock') }}</span>
+                                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-danger-soft text-tone-danger">{{ __('general.out-of-stock') }}</span>
                                         @elseif($result->product_quantity <= $result->product_stock_alert)
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-warning text-dark">{{ $result->product_quantity }} {{ $result->product_unit }}</span>
+                                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-warning-soft text-tone-warning">{{ $result->product_quantity }} {{ $result->product_unit }}</span>
                                         @else
-                                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ $result->product_quantity }} {{ $result->product_unit }}</span>
+                                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">{{ $result->product_quantity }} {{ $result->product_unit }}</span>
                                         @endif
                                     </div>
                                 </a>

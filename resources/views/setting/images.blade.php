@@ -3,7 +3,7 @@
 @section('title', __('settings.settings'))
 
 @section('content')
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-lg-12">
                 @include('utils.alerts')
@@ -17,7 +17,7 @@
                                 <div class="mb-4">
                                     <label for="default_product_image">{{ __('settings.default_product_image') }}</label>
                                     <input type="file" class="block w-full" name="default_product_image" id="default_product_image" accept="image/*">
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.default_image_hint') }}</small>
                                     <div class="mt-2">
                                         <img src="{{ default_product_image() }}" alt="{{ __('settings.default_product_image') }}" class="img-thumbnail" width="80">
                                     </div>
@@ -27,7 +27,7 @@
                                 <div class="mb-4">
                                     <label for="default_category_image">{{ __('settings.default_category_image') }}</label>
                                     <input type="file" class="block w-full" name="default_category_image" id="default_category_image" accept="image/*">
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.default_image_hint') }}</small>
                                     <div class="mt-2">
                                         <img src="{{ default_category_image() }}" alt="{{ __('settings.default_category_image') }}" class="img-thumbnail" width="80">
                                     </div>
@@ -40,7 +40,7 @@
                                 <div class="mb-4">
                                     <label for="default_supplier_image">{{ __('settings.default_supplier_image') }}</label>
                                     <input type="file" class="block w-full" name="default_supplier_image" id="default_supplier_image" accept="image/*">
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.default_image_hint') }}</small>
                                     <div class="mt-2">
                                         <img src="{{ default_supplier_image() }}" alt="{{ __('settings.default_supplier_image') }}" class="img-thumbnail" width="80">
                                     </div>
@@ -50,7 +50,7 @@
                                 <div class="mb-4">
                                     <label for="default_customer_image">{{ __('settings.default_customer_image') }}</label>
                                     <input type="file" class="block w-full" name="default_customer_image" id="default_customer_image" accept="image/*">
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.default_image_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.default_image_hint') }}</small>
                                     <div class="mt-2">
                                         <img src="{{ default_customer_image() }}" alt="{{ __('settings.default_customer_image') }}" class="img-thumbnail" width="80">
                                     </div>

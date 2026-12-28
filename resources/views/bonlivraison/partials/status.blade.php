@@ -1,3 +1,3 @@
-<span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $data->statusBadgeClass() }}">
+<span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $data->statusBadgeClass() }}">
     {{ __('bonlivraison.status_'.$data->status) }}
 </span>

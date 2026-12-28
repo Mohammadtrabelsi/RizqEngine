@@ -1,5 +1,5 @@
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         @include('utils.alerts')
         <div class="flex flex-wrap items-center gap-2 mb-4">
             <div class="min-w-0 flex-1 basis-56 max-w-xl">
@@ -22,7 +22,7 @@
             @forelse($categories as $category)
                 <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="category-{{ $category->id }}">
                     <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                             <h5 class="mb-0">
                                 @if ($category->color)
                                     <span class="d-inline-block rounded-circle align-middle me-1" style="width: 12px; height: 12px; background-color: {{ $category->color }};"></span>
@@ -37,15 +37,15 @@
                                 <p class="text-muted mb-2"><small>{{ \Illuminate\Support\Str::limit($category->description, 60) }}</small></p>
                             @endif
                             <div class="mb-3">
-                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-info">{{ $category->products_count }} products</span>
+                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-info-soft text-tone-info">{{ $category->products_count }} products</span>
                                 @if ($category->is_active)
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-success">{{ __('product.category_active') }}</span>
+                                    <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">{{ __('product.category_active') }}</span>
                                 @else
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">{{ __('product.category_inactive') }}</span>
+                                    <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-surface-2 text-muted">{{ __('product.category_inactive') }}</span>
                                 @endif
                             </div>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                        <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                             <div class="flex w-full gap-2">
                                 <a href="{{ route('product-categories.edit', $category->id) }}" class="btn btn-outline btn-sm flex-1">
                                     <i class="bi bi-pencil"></i>

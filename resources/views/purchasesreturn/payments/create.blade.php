@@ -3,80 +3,72 @@
 @section('title', __('purchase-returns.add_payment'))
 
 @section('content')
-    <div class="container-fluid">
+    <x-report.page class="grid-cols-1">
         <form id="payment-form" action="{{ route('purchase-return-payments.store') }}" method="POST">
             @csrf
-            <div class="row">
-                <div class="col-lg-12">
-                    @include('utils.alerts')
-                    <div class="mb-4">
-                        <button class="btn btn-primary">{{ __('purchase-returns.create_payment') }} <i class="bi bi-check"></i></button>
+            @include('utils.alerts')
+            <x-form-card :title="__('app.general_information')" icon="bi-cash-coin">
+                <div class="form-row">
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <label for="reference">{{ __('purchase-returns.reference') }} <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="reference" required readonly value="INV/{{ $purchase_return->reference }}">
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-12">
-                    <div class="card">
-                        <div class="flex-auto p-2">
-                            <div class="form-row">
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="reference">{{ __('purchase-returns.reference') }} <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="reference" required readonly value="INV/{{ $purchase_return->reference }}">
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="mb-4">
-                                        <label for="date">{{ __('purchase-returns.date') }} <span class="text-danger">*</span></label>
-                                        <input type="date" class="form-control" name="date" required value="{{ now()->format('Y-m-d') }}">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="due_amount">{{ __('purchase-returns.due_amount') }} <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="due_amount" required value="{{ number_format((float) $purchase_return->due_amount, 2, settings()->currency->decimal_separator, settings()->currency->thousand_separator) }}" readonly>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="amount">{{ __('purchase-returns.amount') }} <span class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <input id="amount" type="text" class="form-control" name="amount" data-money-mask required value="{{ old('amount') }}">
-                                            <div class="input-group-append">
-                                                <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#amount" data-money-value="{{ $purchase_return->due_amount }}">
-                                                    <i class="bi bi-check-square"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="mb-4">
-                                        <label for="payment_method">{{ __('purchase-returns.payment_method') }} <span class="text-danger">*</span></label>
-                                        <select class="form-control" name="payment_method" id="payment_method" required>
-                                            <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase-returns.cash') }}</option>
-                                            <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase-returns.credit_card') }}</option>
-                                            <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase-returns.bank_transfer') }}</option>
-                                            <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase-returns.cheque') }}</option>
-                                            <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase-returns.other') }}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="note">{{ __('purchase-returns.note') }}</label>
-                                <textarea class="form-control" rows="4" name="note">{{ old('note') }}</textarea>
-                            </div>
-
-                            <input type="hidden" value="{{ $purchase_return->id }}" name="purchase_return_id">
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <label for="date">{{ __('purchase-returns.date') }} <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="date" required value="{{ now()->format('Y-m-d') }}">
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <div class="form-row">
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="due_amount">{{ __('purchase-returns.due_amount') }} <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="due_amount" required value="{{ number_format((float) $purchase_return->due_amount, 2, settings()->currency->decimal_separator, settings()->currency->thousand_separator) }}" readonly>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="amount">{{ __('purchase-returns.amount') }} <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input id="amount" type="text" class="form-control" name="amount" data-money-mask required value="{{ old('amount') }}">
+                                <div class="input-group-append">
+                                    <button id="getTotalAmount" class="btn btn-primary" type="button" data-money-fill="#amount" data-money-value="{{ $purchase_return->due_amount }}">
+                                        <i class="bi bi-check-square"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label for="payment_method">{{ __('purchase-returns.payment_method') }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="payment_method" id="payment_method" required>
+                                <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase-returns.cash') }}</option>
+                                <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase-returns.credit_card') }}</option>
+                                <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase-returns.bank_transfer') }}</option>
+                                <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase-returns.cheque') }}</option>
+                                <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase-returns.other') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="note">{{ __('purchase-returns.note') }}</label>
+                    <textarea class="form-control" rows="4" name="note">{{ old('note') }}</textarea>
+                </div>
+
+                <input type="hidden" value="{{ $purchase_return->id }}" name="purchase_return_id">
+                <x-slot:footer>
+                    <button class="btn btn-primary">{{ __('purchase-returns.create_payment') }} <i class="bi bi-check"></i></button>
+                </x-slot:footer>
+            </x-form-card>
         </form>
-    </div>
+    </x-report.page>
 @endsection
 
 @push('page_scripts')

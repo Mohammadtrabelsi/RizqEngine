@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
+<div class="px-5 pb-12 pt-5 lg:px-8">
     <form wire:submit="save">
     <div class="row">
         <div class="col-12">
@@ -124,7 +124,7 @@
                                     <a href="{{ $supplier->getFirstMediaUrl('documents') }}" target="_blank" class="d-block mb-2">{{ $supplier->getFirstMedia('documents')->file_name }}</a>
                                 @endif
                                 <input type="file" class="block w-full @error('document') !border-red-500 @enderror" wire:model="document">
-                                <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('supplier.document_hint') }}</small>
+                                <small class="block mt-1 text-xs text-body text-muted">{{ __('supplier.document_hint') }}</small>
                                 @error('document') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                             </div>
                         </div>

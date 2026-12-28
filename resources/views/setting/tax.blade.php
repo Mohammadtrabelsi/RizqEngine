@@ -3,7 +3,7 @@
 @section('title', __('settings.tax_settings'))
 
 @section('content')
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-lg-12">
                 @include('utils.alerts')
@@ -12,7 +12,7 @@
                     @csrf
                     @method('patch')
                     <x-form-card :title="__('settings.tax_settings')" icon="bi-percent">
-                        <p class="mb-4 text-sm text-slate-500 text-muted">{{ __('settings.tax_settings_hint') }}</p>
+                        <p class="mb-4 text-sm text-body text-muted">{{ __('settings.tax_settings_hint') }}</p>
 
                         <div class="form-row">
                             <div class="col-lg-6">
@@ -22,7 +22,7 @@
                                         <option value="included" @selected((string) old('purchase_tax_mode', $settings->purchase_tax_mode === 'included' ? 'included' : null) === 'included')>{{ __('taxes.tax_included') }}</option>
                                         <option value="excluded" @selected((string) old('purchase_tax_mode', $settings->purchase_tax_mode === 'excluded' ? 'excluded' : null) === 'excluded')>{{ __('taxes.tax_excluded') }}</option>
                                     </select>
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.purchase_tax_mode_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.purchase_tax_mode_hint') }}</small>
                                 </div>
                             </div>
                             <div class="col-lg-6">
@@ -32,7 +32,7 @@
                                         <option value="included" @selected((string) old('sale_tax_mode', $settings->sale_tax_mode === 'included' ? 'included' : null) === 'included')>{{ __('taxes.tax_included') }}</option>
                                         <option value="excluded" @selected((string) old('sale_tax_mode', $settings->sale_tax_mode === 'excluded' ? 'excluded' : null) === 'excluded')>{{ __('taxes.tax_excluded') }}</option>
                                     </select>
-                                    <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.sale_tax_mode_hint') }}</small>
+                                    <small class="block mt-1 text-xs text-body text-muted">{{ __('settings.sale_tax_mode_hint') }}</small>
                                 </div>
                             </div>
                         </div>

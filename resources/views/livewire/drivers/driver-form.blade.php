@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <form wire:submit="save">
             <x-form-card :title="__('app.general_information')" icon="bi-person-badge">
                 <div class="form-row">

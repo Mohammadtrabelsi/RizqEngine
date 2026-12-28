@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <x-ui.card class="mb-4">
             <form wire:submit="register" class="grid items-start gap-3 lg:grid-cols-[1fr_1fr_auto]">
                     <div>

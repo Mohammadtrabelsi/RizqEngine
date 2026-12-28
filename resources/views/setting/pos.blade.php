@@ -3,7 +3,7 @@
 @section('title', __('settings.pos_settings'))
 
 @section('content')
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <div class="row">
             <div class="col-lg-12">
                 @include('utils.alerts')

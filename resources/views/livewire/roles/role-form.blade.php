@@ -1,5 +1,5 @@
 <div>
-<div class="container-fluid">
+<div class="px-5 pb-12 pt-5 lg:px-8">
 <form wire:submit="save">
                     <x-form-card :title="__('app.general_information')" icon="bi-shield-lock">
                             <div class="mb-4">
@@ -26,7 +26,7 @@
                                 <!-- Dashboard Permissions -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.dashboard') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -79,7 +79,7 @@
                                 <!-- User Management Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.user_management') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -108,7 +108,7 @@
                                 <!-- Products Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.products') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -177,7 +177,7 @@
                                 <!-- Adjustments Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.adjustments') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -230,7 +230,7 @@
                                 <!-- Quotations Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.quotations') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -299,7 +299,7 @@
                                 <!-- Expenses Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.expenses') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -352,7 +352,7 @@
                                 <!-- Customers Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.customers') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -405,7 +405,7 @@
                                 <!-- Suppliers Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.suppliers') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -458,7 +458,7 @@
                                 <!-- Sales Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.sales') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -527,7 +527,7 @@
                                 <!-- Sale Returns Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.sale_returns') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -588,7 +588,7 @@
                                 <!-- Purchases Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             Purchases
                                         </div>
                                         <div class="flex-auto p-2">
@@ -649,7 +649,7 @@
                                 <!-- Purchases Returns Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.purchase_returns') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -710,7 +710,7 @@
                                 <!-- Currencies Permission -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.currencies') }}    
                                         </div>
                                         <div class="flex-auto p-2">
@@ -755,7 +755,7 @@
                                 <!-- Reports -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.reports') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -776,7 +776,7 @@
                                 <!-- Settings -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.settings') }}
                                         </div>
                                         <div class="flex-auto p-2">
@@ -797,7 +797,7 @@
                                 <!-- Activity Logs -->
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <div class="card h-100 border-0 shadow">
-                                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                                             {{ __('roles.activity_logs') }}
                                         </div>
                                         <div class="flex-auto p-2">
