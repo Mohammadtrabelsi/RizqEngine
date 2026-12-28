@@ -94,7 +94,8 @@
 
         @if($stockExit->entries->isNotEmpty())
             <x-report.panel :title="__('stockexit.linked_entries')">
-                <ul class="m-0 list-none divide-y divide-hairline p-0 text-sm">
+                <x-ui.view-toggle />
+                <ul class="data-grid m-0 list-none divide-y divide-hairline p-0 text-sm">
                     @foreach($stockExit->entries as $entry)
                         <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                             <a href="{{ route('stock-entries.show', $entry->id) }}" class="font-mono font-semibold">{{ $entry->reference }}</a>
