@@ -64,8 +64,8 @@
                         </ul>
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group">
-                            <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm"><i class="bi bi-eye"></i></a>
+                        <div class="flex w-full gap-2">
+                            <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
                         </div>
                     </div>
                 </div>

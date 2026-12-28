@@ -43,10 +43,10 @@
                                 <td class="text-end">
                                     <div class="btn-group">
                                         @can('edit_batches')
-                                            <a href="{{ route('batches.edit', $batch) }}" class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i></a>
+                                            <a href="{{ route('batches.edit', $batch) }}" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i></a>
                                         @endcan
                                         @can('delete_batches')
-                                            <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $batch->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                                            <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $batch->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                                         @endcan
                                     </div>
                                 </td>

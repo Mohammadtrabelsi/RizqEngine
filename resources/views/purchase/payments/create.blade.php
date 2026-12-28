@@ -35,7 +35,7 @@
                                 <div class="col-lg-4">
                                     <div class="mb-4">
                                         <label for="due_amount">{{ __('purchase.due_amount') }} <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" name="due_amount" required value="{{ format_currency($purchase->due_amount) }}" readonly>
+                                        <input type="text" class="form-control" name="due_amount" required value="{{ number_format((float) $purchase->due_amount, 2, settings()->currency->decimal_separator, settings()->currency->thousand_separator) }}" readonly>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
@@ -55,11 +55,11 @@
                                     <div class="mb-4">
                                         <label for="payment_method">{{ __('purchase.payment_method') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="payment_method" id="payment_method" required>
-                                            <option value="Cash">{{ __('purchase.cash') }}</option>
-                                            <option value="Credit Card">{{ __('purchase.credit_card') }}</option>
-                                            <option value="Bank Transfer">{{ __('purchase.bank_transfer') }}</option>
-                                            <option value="Cheque">{{ __('purchase.cheque') }}</option>
-                                            <option value="Other">{{ __('purchase.other') }}</option>
+                                            <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase.cash') }}</option>
+                                            <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase.credit_card') }}</option>
+                                            <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase.bank_transfer') }}</option>
+                                            <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase.cheque') }}</option>
+                                            <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase.other') }}</option>
                                         </select>
                                     </div>
                                 </div>

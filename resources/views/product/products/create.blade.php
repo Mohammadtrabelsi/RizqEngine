@@ -34,7 +34,7 @@
                                         <select class="form-control" name="category_id" id="category_id" required>
                                             <option value="" selected disabled></option>
                                             @foreach(\App\Models\Category::all() as $category)
-                                                <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                                                <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->category_name }}</option>
                                             @endforeach
                                         </select>
                                         <div class="input-group-append d-flex">
@@ -63,12 +63,12 @@
                                         <label for="barcode_symbology">{{ __('product.barcode_symbology') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="product_barcode_symbology" id="barcode_symbology" required>
                                             <option value="" selected disabled>{{ __('product.select_symbology') }}</option>
-                                            <option value="C128">{{ __('product.code_128') }}</option>
-                                            <option value="C39">{{ __('product.code_39') }}</option>
-                                            <option value="UPCA">{{ __('product.upc_a') }}</option>
-                                            <option value="UPCE">{{ __('product.upc_e') }}</option>
-                                            <option selected value="EAN13">{{ __('product.ean_13') }}</option>
-                                            <option value="EAN8">{{ __('product.ean_8') }}</option>
+                                            <option value="C128" @selected(old('product_barcode_symbology') === 'C128')>{{ __('product.code_128') }}</option>
+                                            <option value="C39" @selected(old('product_barcode_symbology') === 'C39')>{{ __('product.code_39') }}</option>
+                                            <option value="UPCA" @selected(old('product_barcode_symbology') === 'UPCA')>{{ __('product.upc_a') }}</option>
+                                            <option value="UPCE" @selected(old('product_barcode_symbology') === 'UPCE')>{{ __('product.upc_e') }}</option>
+                                            <option value="EAN13" @selected(old('product_barcode_symbology', 'EAN13') === 'EAN13')>{{ __('product.ean_13') }}</option>
+                                            <option value="EAN8" @selected(old('product_barcode_symbology') === 'EAN8')>{{ __('product.ean_8') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -142,8 +142,8 @@
                                         <label for="product_tax_type">{{ __('product.tax_type') }}</label>
                                         <select class="form-control" name="product_tax_type" id="product_tax_type">
                                             <option value="" selected >{{ __('product.select_tax_type') }}</option>
-                                            <option value="1">{{ __('product.exclusive') }}</option>
-                                            <option value="2">{{ __('product.inclusive') }}</option>
+                                            <option value="1" @selected(old('product_tax_type') === '1')>{{ __('product.exclusive') }}</option>
+                                            <option value="2" @selected(old('product_tax_type') === '2')>{{ __('product.inclusive') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -153,7 +153,7 @@
                                         <select class="form-control" name="product_unit" id="product_unit">
                                             <option value="" selected >{{ __('product.select_unit') }}</option>
                                             @foreach(\App\Models\Unit::all() as $unit)
-                                                <option value="{{ $unit->short_name }}">{{ $unit->name . ' | ' . $unit->short_name }}</option>
+                                                <option value="{{ $unit->short_name }}" @selected((string) old('product_unit') === (string) $unit->short_name)>{{ $unit->name . ' | ' . $unit->short_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>

@@ -97,15 +97,15 @@
                         @endcan
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group">
+                        <div class="flex w-full gap-2">
                             @can('edit_customers')
-                                <a href="{{ route('customers.edit', $customer->id) }}" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i></a>
+                                <a href="{{ route('customers.edit', $customer->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
                             @endcan
                             @can('show_customers')
-                                <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-outline btn-sm"><i class="bi bi-eye"></i></a>
+                                <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
                             @endcan
                             @can('delete_customers')
-                                <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $customer->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $customer->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                             @endcan
                         </div>
                     </div>

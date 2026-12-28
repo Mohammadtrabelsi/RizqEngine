@@ -20,10 +20,10 @@
                         </ul>
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group">
+                        <div class="flex w-full gap-2">
                             @can('access_purchase_return_payments')
-                                <a href="{{ route('purchase-return-payments.edit', [$purchaseReturnId, $payment->id]) }}" class="btn btn-info btn-sm"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                                <a href="{{ route('purchase-return-payments.edit', [$purchaseReturnId, $payment->id]) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
+                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                             @endcan
                         </div>
                     </div>

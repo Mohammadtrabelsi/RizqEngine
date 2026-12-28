@@ -23,7 +23,7 @@
                             <td class="!text-end" data-label="{{ __('general.action') }}">
                                 @can('access_sale_payments')
                                     <div class="btn-group">
-                                        <a href="{{ route('sale-payments.edit', [$saleId, $payment->id]) }}" class="btn btn-secondary btn-sm" aria-label="{{ __('sales.edit_payment') }}"><i class="bi bi-pencil"></i></a>
+                                        <a href="{{ route('sale-payments.edit', [$saleId, $payment->id]) }}" class="btn btn-outline btn-sm" aria-label="{{ __('sales.edit_payment') }}"><i class="bi bi-pencil"></i></a>
                                         <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $payment->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
                                     </div>
                                 @endcan

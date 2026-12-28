@@ -27,7 +27,7 @@
                                 <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
                                 <select class="form-control" name="customer_id" id="customer_id" required>
                                     @foreach(\App\Models\Customer::all() as $customer)
-                                        <option {{ $sale->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                        <option value="{{ $customer->id }}" @selected((string) old('customer_id', $sale->customer_id == $customer->id ? $customer->id : null) === (string) $customer->id)>{{ $customer->customer_name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -54,9 +54,9 @@
                         <div class="mb-4">
                             <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
                             <select class="form-control" name="status" id="status" required>
-                                <option {{ $sale->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('sales.pending') }}</option>
-                                <option {{ $sale->status == 'Shipped' ? 'selected' : '' }} value="Shipped">{{ __('sales.shipped') }}</option>
-                                <option {{ $sale->status == 'Completed' ? 'selected' : '' }} value="Completed">{{ __('sales.completed') }}</option>
+                                <option value="Pending" @selected((string) old('status', $sale->status == 'Pending' ? 'Pending' : null) === 'Pending')>{{ __('sales.pending') }}</option>
+                                <option value="Shipped" @selected((string) old('status', $sale->status == 'Shipped' ? 'Shipped' : null) === 'Shipped')>{{ __('sales.shipped') }}</option>
+                                <option value="Completed" @selected((string) old('status', $sale->status == 'Completed' ? 'Completed' : null) === 'Completed')>{{ __('sales.completed') }}</option>
                             </select>
                         </div>
                     </div>

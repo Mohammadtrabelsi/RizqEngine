@@ -31,7 +31,7 @@
                                             <label for="customer_id">{{ __('quotations.customer') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="customer_id" id="customer_id" required>
                                                 @foreach(\App\Models\Customer::all() as $customer)
-                                                    <option {{ $quotation->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                                    <option value="{{ $customer->id }}" @selected((string) old('customer_id', $quotation->customer_id == $customer->id ? $customer->id : null) === (string) $customer->id)>{{ $customer->customer_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -54,8 +54,8 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('quotations.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option {{ $quotation->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('quotations.pending') }}</option>
-                                            <option {{ $quotation->status == 'Sent' ? 'selected' : '' }} value="Sent">{{ __('quotations.sent') }}</option>
+                                            <option value="Pending" @selected((string) old('status', $quotation->status == 'Pending' ? 'Pending' : null) === 'Pending')>{{ __('quotations.pending') }}</option>
+                                            <option value="Sent" @selected((string) old('status', $quotation->status == 'Sent' ? 'Sent' : null) === 'Sent')>{{ __('quotations.sent') }}</option>
                                         </select>
                                     </div>
                                 </div>

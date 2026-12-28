@@ -46,11 +46,11 @@
                             </div>
                         </div>
                         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                            <div class="btn-group d-block">
-                                <a href="{{ route('product-categories.edit', $category->id) }}" class="btn btn-info btn-sm">
+                            <div class="flex w-full gap-2">
+                                <a href="{{ route('product-categories.edit', $category->id) }}" class="btn btn-outline btn-sm flex-1">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $category->id }})" wire:confirm="{{ __('app.are_you_sure') }}">
+                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $category->id }})" wire:confirm="{{ __('app.are_you_sure') }}">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </div>

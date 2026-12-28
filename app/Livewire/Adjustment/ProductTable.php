@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Adjustment;
 
+use App\Models\Product;
 use Livewire\Component;
 
 class ProductTable extends Component
@@ -22,6 +23,40 @@ class ProductTable extends Component
         } else {
             $this->hasAdjustments = false;
         }
+
+        $this->restoreSubmittedRows();
+    }
+
+    /**
+     * After a failed validation, rebuild the rows the user had submitted so
+     * the chosen products, quantities and types are not lost.
+     */
+    private function restoreSubmittedRows(): void
+    {
+        $ids = old('product_ids');
+
+        if (! $ids) {
+            return;
+        }
+
+        $catalog = Product::findMany($ids)->keyBy('id');
+        $this->products = [];
+
+        foreach ($ids as $key => $id) {
+            if (! $catalog->has($id)) {
+                continue;
+            }
+
+            $product = $catalog[$id]->toArray();
+            $row = [
+                'quantity' => old("quantities.$key"),
+                'type' => old("types.$key"),
+            ];
+
+            $this->products[] = $this->hasAdjustments
+                ? $row + ['product' => $product]
+                : $row + $product;
+        }
     }
 
     public function render()
@@ -31,27 +66,12 @@ class ProductTable extends Component
 
     public function productSelected($product)
     {
-        switch ($this->hasAdjustments) {
-            case true:
-                if (in_array($product, array_map(function ($adjustment) {
-                    return $adjustment['product'];
-                }, $this->products))) {
-                    session()->flash('error', trans('product.product-already-added-to-cart'));
+        $addedIds = array_map(fn ($row) => $row['product']['id'] ?? $row['id'], $this->products);
 
-                    return;
-                }
-                break;
-            case false:
-                if (in_array($product, $this->products)) {
-                    session()->flash('error', trans('product.product-already-added-to-cart'));
+        if (in_array($product['id'], $addedIds)) {
+            session()->flash('message', trans('product.product-already-added-to-cart'));
 
-                    return;
-                }
-                break;
-            default:
-                session()->flash('error', trans('product.something-went-wrong'));
-
-                return;
+            return;
         }
 
         array_push($this->products, $product);

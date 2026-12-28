@@ -31,7 +31,7 @@
                                             <label for="supplier_id">{{ __('purchase-returns.supplier') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="supplier_id" id="supplier_id" required>
                                                 @foreach(\App\Models\Supplier::all() as $supplier)
-                                                    <option {{ $purchase_return->supplier_id == $supplier->id ? 'selected' : '' }} value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
+                                                    <option value="{{ $supplier->id }}" @selected((string) old('supplier_id', $purchase_return->supplier_id == $supplier->id ? $supplier->id : null) === (string) $supplier->id)>{{ $supplier->supplier_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -54,9 +54,9 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('purchase-returns.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option {{ $purchase_return->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('purchase-returns.pending') }}</option>
-                                            <option {{ $purchase_return->status == 'Shipped' ? 'selected' : '' }} value="Shipped">{{ __('purchase-returns.shipped') }}</option>
-                                            <option {{ $purchase_return->status == 'Completed' ? 'selected' : '' }} value="Completed">{{ __('purchase-returns.completed') }}</option>
+                                            <option value="Pending" @selected((string) old('status', $purchase_return->status == 'Pending' ? 'Pending' : null) === 'Pending')>{{ __('purchase-returns.pending') }}</option>
+                                            <option value="Shipped" @selected((string) old('status', $purchase_return->status == 'Shipped' ? 'Shipped' : null) === 'Shipped')>{{ __('purchase-returns.shipped') }}</option>
+                                            <option value="Completed" @selected((string) old('status', $purchase_return->status == 'Completed' ? 'Completed' : null) === 'Completed')>{{ __('purchase-returns.completed') }}</option>
                                         </select>
                                     </div>
                                 </div>

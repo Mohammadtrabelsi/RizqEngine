@@ -30,14 +30,14 @@
                             </ul>
                         </div>
                         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                            <div class="btn-group">
+                            <div class="flex w-full gap-2">
                                 @can('edit_currencies')
-                                    <a href="{{ route('currencies.edit', $currency->id) }}" class="btn btn-info btn-sm">
+                                    <a href="{{ route('currencies.edit', $currency->id) }}" class="btn btn-outline btn-sm flex-1">
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                 @endcan
                                 @can('delete_currencies')
-                                    <button type="button" class="btn btn-danger btn-sm"
+                                    <button type="button" class="btn btn-outline-danger btn-sm flex-1"
                                         wire:click="delete({{ $currency->id }})"
                                         wire:confirm="{{ __('app.are_you_sure') }}">
                                         <i class="bi bi-trash"></i>

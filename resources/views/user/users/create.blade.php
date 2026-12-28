@@ -59,7 +59,7 @@
                                         <select class="form-control" name="role" id="role" required>
                                             <option value="" selected disabled>{{ __('users.select_role') }}</option>
                                             @foreach(\Spatie\Permission\Models\Role::where('name', '!=', 'Super Admin')->get() as $role)
-                                                <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                                <option value="{{ $role->name }}" @selected((string) old('role') === (string) $role->name)>{{ $role->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -69,8 +69,8 @@
                                         <label for="is_active">{{ __('users.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="is_active" id="is_active" required>
                                             <option value="" selected disabled>{{ __('users.select_status') }}</option>
-                                            <option value="1">{{ __('users.active') }}</option>
-                                            <option value="2">{{ __('users.deactivated') }}</option>
+                                            <option value="1" @selected(old('is_active') === '1')>{{ __('users.active') }}</option>
+                                            <option value="2" @selected(old('is_active') === '2')>{{ __('users.deactivated') }}</option>
                                         </select>
                                     </div>
                                 </div>

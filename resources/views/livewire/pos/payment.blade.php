@@ -9,7 +9,7 @@
 
         <div class="p-4">
             @foreach(['message' => 'border-warn-border bg-warn-bg text-warn', 'success' => 'border-ok bg-ok-bg text-ok', 'error' => 'border-danger bg-danger-bg text-danger'] as $key => $tone)
-                @if (session()->has($key))
+                @if (($key === 'message' || Livewire::isLivewireRequest()) && session()->has($key))
                     <div class="mb-3 rounded-ctl border px-3 py-2 text-sm {{ $tone }}" role="alert">{{ session($key) }}</div>
                 @endif
             @endforeach

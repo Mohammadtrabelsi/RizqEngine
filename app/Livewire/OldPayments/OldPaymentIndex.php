@@ -28,6 +28,7 @@ class OldPaymentIndex extends Component
 
         return view('livewire.old-payments.old-payment-index', [
             'oldPayments' => $oldPayments->paginate($this->search),
+            'summary' => $oldPayments->summary(),
         ])->layout('components.layouts.admin', ['title' => __('old_payments.old_payments')]);
     }
 }

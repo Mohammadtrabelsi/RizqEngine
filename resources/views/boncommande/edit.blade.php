@@ -30,7 +30,7 @@
                                         <label for="customer_id">{{ __('boncommande.customer') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="customer_id" id="customer_id" required>
                                             @foreach(\App\Models\Customer::all() as $customer)
-                                                <option {{ $bonCommande->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                                <option value="{{ $customer->id }}" @selected((string) old('customer_id', $bonCommande->customer_id == $customer->id ? $customer->id : null) === (string) $customer->id)>{{ $customer->customer_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -50,8 +50,8 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('boncommande.status_label') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option {{ $bonCommande->status == 'draft' ? 'selected' : '' }} value="draft">{{ __('boncommande.status_draft') }}</option>
-                                            <option {{ $bonCommande->status == 'confirmed' ? 'selected' : '' }} value="confirmed">{{ __('boncommande.status_confirmed') }}</option>
+                                            <option value="draft" @selected((string) old('status', $bonCommande->status == 'draft' ? 'draft' : null) === 'draft')>{{ __('boncommande.status_draft') }}</option>
+                                            <option value="confirmed" @selected((string) old('status', $bonCommande->status == 'confirmed' ? 'confirmed' : null) === 'confirmed')>{{ __('boncommande.status_confirmed') }}</option>
                                         </select>
                                     </div>
                                 </div>

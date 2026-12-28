@@ -58,12 +58,12 @@
                             </ul>
                         </div>
                         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                            <div class="btn-group">
+                            <div class="flex w-full gap-2">
                                 @can('edit_vehicles')
-                                    <a href="{{ route('vehicles.edit', $vehicle) }}" class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i></a>
+                                    <a href="{{ route('vehicles.edit', $vehicle) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
                                 @endcan
                                 @can('delete_vehicles')
-                                    <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $vehicle->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $vehicle->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                                 @endcan
                             </div>
                         </div>

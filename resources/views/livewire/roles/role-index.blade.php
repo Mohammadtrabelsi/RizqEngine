@@ -26,9 +26,9 @@
                         </div>
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="btn-group">
-                            <a href="{{ route('roles.edit', $role->id) }}" class="btn btn-info btn-sm"><i class="bi bi-pencil"></i></a>
-                            <button type="button" class="btn btn-danger btn-sm" wire:click="delete({{ $role->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
+                        <div class="flex w-full gap-2">
+                            <a href="{{ route('roles.edit', $role->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
+                            <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $role->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
                         </div>
                     </div>
                 </div>

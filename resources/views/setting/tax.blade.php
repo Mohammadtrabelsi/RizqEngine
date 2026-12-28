@@ -19,8 +19,8 @@
                                 <div class="mb-4">
                                     <label for="purchase_tax_mode">{{ __('settings.purchase_tax_mode') }} <span class="text-danger">*</span></label>
                                     <select name="purchase_tax_mode" id="purchase_tax_mode" class="form-control" required>
-                                        <option {{ $settings->purchase_tax_mode === 'included' ? 'selected' : '' }} value="included">{{ __('taxes.tax_included') }}</option>
-                                        <option {{ $settings->purchase_tax_mode === 'excluded' ? 'selected' : '' }} value="excluded">{{ __('taxes.tax_excluded') }}</option>
+                                        <option value="included" @selected((string) old('purchase_tax_mode', $settings->purchase_tax_mode === 'included' ? 'included' : null) === 'included')>{{ __('taxes.tax_included') }}</option>
+                                        <option value="excluded" @selected((string) old('purchase_tax_mode', $settings->purchase_tax_mode === 'excluded' ? 'excluded' : null) === 'excluded')>{{ __('taxes.tax_excluded') }}</option>
                                     </select>
                                     <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.purchase_tax_mode_hint') }}</small>
                                 </div>
@@ -29,8 +29,8 @@
                                 <div class="mb-4">
                                     <label for="sale_tax_mode">{{ __('settings.sale_tax_mode') }} <span class="text-danger">*</span></label>
                                     <select name="sale_tax_mode" id="sale_tax_mode" class="form-control" required>
-                                        <option {{ $settings->sale_tax_mode === 'included' ? 'selected' : '' }} value="included">{{ __('taxes.tax_included') }}</option>
-                                        <option {{ $settings->sale_tax_mode === 'excluded' ? 'selected' : '' }} value="excluded">{{ __('taxes.tax_excluded') }}</option>
+                                        <option value="included" @selected((string) old('sale_tax_mode', $settings->sale_tax_mode === 'included' ? 'included' : null) === 'included')>{{ __('taxes.tax_included') }}</option>
+                                        <option value="excluded" @selected((string) old('sale_tax_mode', $settings->sale_tax_mode === 'excluded' ? 'excluded' : null) === 'excluded')>{{ __('taxes.tax_excluded') }}</option>
                                     </select>
                                     <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('settings.sale_tax_mode_hint') }}</small>
                                 </div>

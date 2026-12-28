@@ -74,7 +74,7 @@
                                     <label for="default_currency_id">Default Currency <span class="text-danger">*</span></label>
                                     <select name="default_currency_id" id="default_currency_id" class="form-control" required>
                                         @foreach(\App\Models\Currency::all() as $currency)
-                                            <option {{ $settings->default_currency_id == $currency->id ? 'selected' : '' }} value="{{ $currency->id }}">{{ $currency->currency_name }}</option>
+                                            <option value="{{ $currency->id }}" @selected((string) old('default_currency_id', $settings->default_currency_id == $currency->id ? $currency->id : null) === (string) $currency->id)>{{ $currency->currency_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -83,8 +83,8 @@
                                 <div class="mb-4">
                                     <label for="default_currency_position">{{ __('settings.default_currency_position') }} <span class="text-danger">*</span></label>
                                     <select name="default_currency_position" id="default_currency_position" class="form-control" required>
-                                        <option {{ $settings->default_currency_position == 'prefix' ? 'selected' : '' }} value="prefix">Prefix</option>
-                                        <option {{ $settings->default_currency_position == 'suffix' ? 'selected' : '' }} value="suffix">Suffix</option>
+                                        <option value="prefix" @selected((string) old('default_currency_position', $settings->default_currency_position == 'prefix' ? 'prefix' : null) === 'prefix')>Prefix</option>
+                                        <option value="suffix" @selected((string) old('default_currency_position', $settings->default_currency_position == 'suffix' ? 'suffix' : null) === 'suffix')>Suffix</option>
                                     </select>
                                 </div>
                             </div>

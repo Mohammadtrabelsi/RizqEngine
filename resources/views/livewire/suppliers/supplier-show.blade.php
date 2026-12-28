@@ -111,7 +111,7 @@
                                         <td class="text-end">
                                             <div class="d-flex flex-wrap justify-content-end gap-1">
                                                 @can('show_purchases')
-                                                    <a href="{{ route('purchases.show', $purchase->id) }}" class="btn btn-sm btn-outline-secondary" title="{{ __('supplier.details') }}"><i class="bi bi-eye"></i></a>
+                                                    <a href="{{ route('purchases.show', $purchase->id) }}" class="btn btn-sm btn-outline" title="{{ __('supplier.details') }}"><i class="bi bi-eye"></i></a>
                                                 @endcan
                                                 @can('access_purchase_payments')
                                                     <a href="{{ route('purchase-payments.index', $purchase->id) }}" class="btn btn-sm btn-outline-secondary" title="{{ __('supplier.show_payments') }}"><i class="bi bi-cash-coin"></i></a>
