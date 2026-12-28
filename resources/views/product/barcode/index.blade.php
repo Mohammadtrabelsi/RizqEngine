@@ -2,27 +2,12 @@
 
 @section('title', __('product.print_barcode'))
 
-@push('page_css')
-    @livewireStyles
-@endpush
-
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                <livewire:search-product/>
-            </div>
+    <x-report.page class="grid-cols-1">
+        <div class="relative z-10 rounded-card border border-hairline bg-white p-[18px]">
+            <livewire:search-product/>
         </div>
 
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200">
-                    <strong>{{ __('product.note') }}: {{ __('product.product_code_must_be_number') }}</strong>
-                </div>
-            </div>
-            <div class="col-md-12">
-                <livewire:barcode.product-table/>
-            </div>
-        </div>
-    </div>
+        <livewire:barcode.product-table/>
+    </x-report.page>
 @endsection

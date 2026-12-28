@@ -1586,9 +1586,6 @@ h4, .h4 { font-size: 19px; }
 .search-product-results { left: 0; right: 0; z-index: 1; }
 .search-product-results-front { left: 0; right: 0; z-index: 2; border: 0; }
 .cart-item-input { min-width: 40px; max-width: 90px; }
-.barcode-cell { width: 200px; }
-.barcode-label { border: 1px dashed var(--color-divider); background-color: var(--color-accent-100); }
-.barcode-label-text { font-size: 15px; color: var(--color-text); }
 .chart-container-sm { position: relative; height: auto; width: 280px; }
 .verify-wrapper { margin-top: 2%; }
 .verify-card { width: 40rem; }
