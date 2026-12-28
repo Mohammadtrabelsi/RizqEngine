@@ -2,54 +2,48 @@
 <div>
     <div class="container-fluid">
         <form wire:submit="save">
-            <x-form-card :title="__('app.general_information')" icon="bi-arrow-left-right">
-                <div class="form-row">
-                    <div class="col-lg-4">
-                        <div class="mb-4 mb-lg-0">
-                            <label>{{ __('warehouses.from') }} <span class="text-danger">*</span></label>
-                            <select class="form-control @error('from_warehouse_id') !border-red-500 @enderror" wire:model="from_warehouse_id">
-                                <option value="">{{ __('warehouses.select_warehouse') }}</option>
-                                @foreach($warehouses as $warehouse)
-                                    <option value="{{ $warehouse->id }}">{{ $warehouse->name }} ({{ $warehouse->code }})</option>
-                                @endforeach
-                            </select>
-                            @error('from_warehouse_id') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
-                        </div>
+            <x-ui.card class="mb-4 [&_h2]:!m-0 [&_h2]:!text-base" :title="__('app.general_information')">
+                <div class="grid gap-4 md:grid-cols-3">
+                    <div>
+                        <label>{{ __('warehouses.from') }} <span class="text-danger">*</span></label>
+                        <select class="form-control @error('from_warehouse_id') !border-red-500 @enderror" wire:model="from_warehouse_id">
+                            <option value="">{{ __('warehouses.select_warehouse') }}</option>
+                            @foreach($warehouses as $warehouse)
+                                <option value="{{ $warehouse->id }}">{{ $warehouse->name }} ({{ $warehouse->code }})</option>
+                            @endforeach
+                        </select>
+                        @error('from_warehouse_id') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                     </div>
-                    <div class="col-lg-4">
-                        <div class="mb-4 mb-lg-0">
-                            <label>{{ __('warehouses.to') }} <span class="text-danger">*</span></label>
-                            <select class="form-control @error('to_warehouse_id') !border-red-500 @enderror" wire:model="to_warehouse_id">
-                                <option value="">{{ __('warehouses.select_warehouse') }}</option>
-                                @foreach($warehouses as $warehouse)
-                                    <option value="{{ $warehouse->id }}">{{ $warehouse->name }} ({{ $warehouse->code }})</option>
-                                @endforeach
-                            </select>
-                            @error('to_warehouse_id') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
-                        </div>
+                    <div>
+                        <label>{{ __('warehouses.to') }} <span class="text-danger">*</span></label>
+                        <select class="form-control @error('to_warehouse_id') !border-red-500 @enderror" wire:model="to_warehouse_id">
+                            <option value="">{{ __('warehouses.select_warehouse') }}</option>
+                            @foreach($warehouses as $warehouse)
+                                <option value="{{ $warehouse->id }}">{{ $warehouse->name }} ({{ $warehouse->code }})</option>
+                            @endforeach
+                        </select>
+                        @error('to_warehouse_id') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                     </div>
-                    <div class="col-lg-4">
-                        <div class="mb-4 mb-lg-0">
-                            <label>{{ __('warehouses.date') }} <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control @error('date') !border-red-500 @enderror" wire:model="date">
-                            @error('date') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
-                        </div>
+                    <div>
+                        <label>{{ __('warehouses.date') }} <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control @error('date') !border-red-500 @enderror" wire:model="date">
+                        @error('date') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                     </div>
                 </div>
-            </x-form-card>
+            </x-ui.card>
 
-            <x-form-card :title="__('warehouses.products')" icon="bi-box-seam">
-                @error('lines') <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-red-50 text-red-700 border-red-200">{{ $message }}</div> @enderror
-                <div class="table-responsive">
-                    <table class="w-full mb-4 text-slate-900 border-collapse align-middle">
-                        <thead>
+            <x-ui.card class="mb-4 [&_h2]:!m-0 [&_h2]:!text-base" :title="__('warehouses.products')">
+                @error('lines') <div class="mb-4 rounded-control bg-tone-danger-soft px-5 py-3 text-tone-danger">{{ $message }}</div> @enderror
+                <div class="mb-3 block w-full overflow-x-auto">
+                    <table class="w-full border-collapse text-sm text-ink [&_td]:py-2 [&_td]:pe-3 [&_th]:py-2 [&_th]:pe-3 align-top">
+                        <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
                             <tr>
-                                <th style="width:65%">{{ __('warehouses.product') }}</th>
-                                <th style="width:25%">{{ __('warehouses.quantity') }}</th>
+                                <th class="text-start" style="width:65%">{{ __('warehouses.product') }}</th>
+                                <th class="text-start" style="width:25%">{{ __('warehouses.quantity') }}</th>
                                 <th></th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="divide-y divide-line">
                             @foreach($lines as $index => $line)
                                 <tr wire:key="line-{{ $index }}">
                                     <td>
@@ -76,20 +70,19 @@
                 <button type="button" class="btn btn-outline btn-sm" wire:click="addLine">
                     {{ __('warehouses.add_line') }} <i class="bi bi-plus"></i>
                 </button>
-            </x-form-card>
+            </x-ui.card>
 
-            <x-form-card :title="__('warehouses.note')" icon="bi-card-text">
-                <div class="mb-4 mb-0">
-                    <label>{{ __('warehouses.note') }}</label>
-                    <textarea class="form-control" rows="2" wire:model="note"></textarea>
+            <x-ui.card class="[&_h2]:!m-0 [&_h2]:!text-base" :title="__('warehouses.note')">
+                <div>
+                    <textarea class="form-control" rows="2" aria-label="{{ __('warehouses.note') }}" wire:model="note"></textarea>
                 </div>
 
                 <x-slot:footer>
                     <button type="submit" class="btn btn-primary">
-                        {{ __('warehouses.create_transfer') }} <i class="bi bi-check"></i>
+                        <i class="bi bi-check-lg"></i> {{ __('warehouses.create_transfer') }}
                     </button>
                 </x-slot:footer>
-            </x-form-card>
+            </x-ui.card>
         </form>
     </div>
 </div>
