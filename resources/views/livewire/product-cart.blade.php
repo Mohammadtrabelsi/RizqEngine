@@ -49,7 +49,7 @@
                                 <td class="!text-end font-mono" data-label="{{ __('general.tax') }}">{{ format_currency($cart_item->options->product_tax) }}</td>
                                 <td class="!text-end font-mono font-semibold" data-label="{{ __('general.sub-total') }}">{{ format_currency($cart_item->options->sub_total) }}</td>
                                 <td class="!text-end" data-label="{{ __('general.action') }}">
-                                    <button type="button" class="btn btn-ghost btn-sm !text-danger" wire:click="removeItem('{{ $cart_item->rowId }}')" aria-label="{{ __('app.delete') }}">
+                                    <button type="button" class="btn btn-ghost btn-sm !text-danger" wire:click="removeItem('{{ $cart_item->rowId }}', {{ $cart_item->id }})" aria-label="{{ __('app.delete') }}">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
                                 </td>

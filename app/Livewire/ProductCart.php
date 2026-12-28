@@ -9,11 +9,14 @@ use App\Services\ProductCatalogService;
 use App\Services\StockService;
 use App\Services\WithholdingTaxCalculator;
 use App\Services\WithholdingTaxService;
+use App\Traits\ResolvesCartRow;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Livewire\Component;
 
 class ProductCart extends Component
 {
+    use ResolvesCartRow;
+
     public $listeners = ['productSelected', 'discountModalRefresh', 'customerSelected'];
 
     public $cart_instance;
@@ -226,8 +229,14 @@ class ProductCart extends Component
         $this->item_discount[$product['id']] = 0;
     }
 
-    public function removeItem($row_id)
+    public function removeItem($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         Cart::instance($this->cart_instance)->remove($row_id);
     }
 
@@ -243,6 +252,12 @@ class ProductCart extends Component
 
     public function updateQuantity($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         if ($this->cart_instance == 'sale' || $this->cart_instance == 'purchase_return') {
             if ($this->check_quantity[$product_id] < $this->quantity[$product_id]) {
                 session()->flash('error', trans('product.requested-quantity-not-available'));
@@ -252,6 +267,11 @@ class ProductCart extends Component
         }
 
         Cart::instance($this->cart_instance)->update($row_id, $this->quantity[$product_id]);
+
+        // The cart drops a line whose quantity is emptied or set to zero.
+        if (! Cart::instance($this->cart_instance)->content()->has($row_id)) {
+            return;
+        }
 
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);
 
@@ -281,6 +301,12 @@ class ProductCart extends Component
 
     public function setProductDiscount($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);
 
         if ($this->discount_type[$product_id] == 'fixed') {
@@ -308,6 +334,12 @@ class ProductCart extends Component
 
     public function updatePrice($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         $product = app(ProductCatalogService::class)->findOrFail($product_id);
 
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\Pos\CustomerSelect;
 use App\Livewire\Pos\Payment;
+use App\Livewire\ProductCart;
 use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Sale;
@@ -13,6 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\SeedsStoreSettings;
 use Tests\TestCase;
 
@@ -116,5 +118,48 @@ class PosPaymentTest extends TestCase
             ->assertSeeHtml('id="shipping_amount"');
 
         $this->get(route('settings.pos'))->assertOk();
+    }
+
+    public static function cartComponents(): array
+    {
+        return ['pos' => [Payment::class], 'documents' => [ProductCart::class]];
+    }
+
+    #[DataProvider('cartComponents')]
+    public function test_cart_actions_accept_a_row_id_from_before_the_last_change(string $component): void
+    {
+        $product = Product::factory()->create(['product_quantity' => 50, 'product_price' => 10]);
+
+        $cart = Livewire::test($component, ['cartInstance' => 'sale'])
+            ->call('productSelected', $product->fresh()->toArray());
+        $staleRowId = Cart::instance('sale')->content()->first()->rowId;
+
+        $cart->set("quantity.{$product->id}", 2)->call('updateQuantity', $staleRowId, $product->id);
+        $this->assertFalse(Cart::instance('sale')->content()->has($staleRowId));
+
+        $cart->set("quantity.{$product->id}", 3)->call('updateQuantity', $staleRowId, $product->id);
+        $this->assertEquals(3, Cart::instance('sale')->content()->sole()->qty);
+
+        $cart->call('removeItem', $staleRowId, $product->id);
+        $this->assertTrue(Cart::instance('sale')->content()->isEmpty());
+
+        // The line is gone: nothing left to change, and no error.
+        $cart->call('updateQuantity', $staleRowId, $product->id)->assertOk();
+    }
+
+    #[DataProvider('cartComponents')]
+    public function test_a_zero_quantity_removes_the_line(string $component): void
+    {
+        $product = Product::factory()->create(['product_quantity' => 50, 'product_price' => 10]);
+
+        $cart = Livewire::test($component, ['cartInstance' => 'sale'])
+            ->call('productSelected', $product->fresh()->toArray());
+        $rowId = Cart::instance('sale')->content()->first()->rowId;
+
+        $cart->set("quantity.{$product->id}", 0)
+            ->call('updateQuantity', $rowId, $product->id)
+            ->assertOk();
+
+        $this->assertTrue(Cart::instance('sale')->content()->isEmpty());
     }
 }

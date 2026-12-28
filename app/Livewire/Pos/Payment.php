@@ -7,6 +7,7 @@ use App\Exceptions\InsufficientStockException;
 use App\Services\CartPricingService;
 use App\Services\SaleService;
 use App\Services\StockService;
+use App\Traits\ResolvesCartRow;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -15,6 +16,8 @@ use Livewire\Component;
 
 class Payment extends Component
 {
+    use ResolvesCartRow;
+
     public const PAYMENT_METHODS = [
         'Cash' => 'sale.cash',
         'Credit Card' => 'sale.credit-card',
@@ -223,8 +226,14 @@ class Payment extends Component
         $this->total_amount = $this->calculateTotal();
     }
 
-    public function removeItem($row_id)
+    public function removeItem($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         Cart::instance($this->cart_instance)->remove($row_id);
     }
 
@@ -240,11 +249,22 @@ class Payment extends Component
 
     public function updateQuantity($row_id, $product_id)
     {
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
+
         if ($this->check_quantity[$product_id] < $this->quantity[$product_id]) {
             session()->flash('error', trans('product.requested-quantity-not-available'));
         }
 
         Cart::instance($this->cart_instance)->update($row_id, $this->quantity[$product_id]);
+
+        // The cart drops a line whose quantity is emptied or set to zero.
+        if (! Cart::instance($this->cart_instance)->content()->has($row_id)) {
+            return;
+        }
 
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);
 
@@ -275,6 +295,12 @@ class Payment extends Component
     public function setProductDiscount($row_id, $product_id)
     {
         abort_unless($this->discountEnabled(), 403);
+
+        $row_id = $this->currentRowId($row_id, $product_id);
+
+        if ($row_id === null) {
+            return;
+        }
 
         $cart_item = Cart::instance($this->cart_instance)->get($row_id);
 

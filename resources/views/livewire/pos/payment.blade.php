@@ -30,7 +30,7 @@
                            wire:change="updateQuantity('{{ $cart_item->rowId }}', {{ $cart_item->id }})"
                            type="number" min="1" class="form-control pos-qty" aria-label="{{ __('sale.quantity') }}">
                     <span class="w-24 shrink-0 text-end font-semibold">{{ format_currency($cart_item->price * $cart_item->qty) }}</span>
-                    <button type="button" wire:click="removeItem('{{ $cart_item->rowId }}')" class="btn btn-ghost btn-sm btn-icon" aria-label="{{ __('sale.remove') }}">
+                    <button type="button" wire:click="removeItem('{{ $cart_item->rowId }}', {{ $cart_item->id }})" class="btn btn-ghost btn-sm btn-icon" aria-label="{{ __('sale.remove') }}">
                         <i class="bi bi-trash text-danger"></i>
                     </button>
                 </div>
