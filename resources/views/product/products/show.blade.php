@@ -2,327 +2,219 @@
 
 @section('title', __('product.product_details'))
 
+@php
+    $unit = $product->product_unit;
+    $price = (float) $product->product_price;
+    $cost = (float) $product->product_cost;
+    $quantity = $product->product_quantity;
+    $margin = $price > 0 ? number_format(($price - $cost) / $price * 100, 2).'%' : '—';
+
+    [$stockTone, $stockLabel] = match (true) {
+        $quantity <= 0 => ['danger', __('product.out_of_stock')],
+        $quantity <= $product->product_stock_alert => ['warn', __('product.low_stock')],
+        default => ['ok', __('product.in_stock')],
+    };
+
+    // The service returns Bootstrap colour names; the badge component takes design tones.
+    $tones = ['success' => 'ok', 'warning' => 'warn', 'danger' => 'danger', 'primary' => 'accent', 'info' => 'accent'];
+
+    $images = $product->getMedia('images');
+@endphp
+
 @section('content')
-    <div class="container-fluid mb-4">
-        <!-- Product Header Section -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm bg-gradient">
-                    <div class="flex-auto p-2">
-                        <div class="row align-items-center">
-                            <div class="col-md-6">
-                                <h2 class="mb-2">
-                                    <i class="bi bi-box-seam"></i> {{ $product->product_name }}
-                                </h2>
-                                <p class="mb-0"><small class="opacity-75">{{ __('product.product_code') }}: <strong>{{ $product->product_code }}</strong></small></p>
-                                <p class="mb-0"><small class="opacity-75">{{ __('product.category') }}: <strong>{{ $product->category->category_name }}</strong></small></p>
-                            </div>
-                            <div class="col-md-6 text-end">
-                                <div class="display-6 fw-bold">{{ format_currency($product->product_price) }}</div>
-                                <small class="opacity-75">Selling Price</small>
-                            </div>
-                        </div>
-                    </div>
+    <x-report.page class="grid-cols-1">
+        {{-- Page-level actions --}}
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="m-0 font-display !text-xl font-bold break-words">{{ $product->product_name }}</h2>
+                    <x-report.badge :tone="$stockTone">{{ $stockLabel }}</x-report.badge>
                 </div>
+                <p class="m-0 mt-1 text-[13px] text-body">
+                    <span class="font-mono">{{ $product->product_code }}</span>
+                    · {{ $product->category->category_name }}
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 print:hidden">
+                <a href="{{ route('products.index') }}" class="btn btn-outline">
+                    <i class="bi bi-arrow-left"></i> {{ __('product.back_to_list') }}
+                </a>
+                @can('print_barcodes')
+                    <a href="{{ route('barcode.print') }}" class="btn btn-outline">
+                        <i class="bi bi-upc"></i> {{ __('product.print_barcode') }}
+                    </a>
+                @endcan
+                @can('edit_products')
+                    <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary">
+                        <i class="bi bi-pencil"></i> {{ __('product.edit_product') }}
+                    </a>
+                @endcan
             </div>
         </div>
 
-        <div class="row">
-            <!-- Main Content -->
-            <div class="col-lg-9">
-                <!-- Basic Information -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> {{ __('product.product_details') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
-                                    <label class="text-muted small"><i class="bi bi-upc-scan"></i> Barcode Symbology</label>
-                                    <span class="fw-bold">{{ $product->product_barcode_symbology }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
-                                    <label class="text-muted small"><i class="bi bi-truck"></i> Supplier</label>
-                                    <span class="fw-bold">{{ optional($product->supplier)->supplier_name ?? '<span class="text-muted">N/A</span>' }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
-                                    <label class="text-muted small"><i class="bi bi-tags"></i> {{ __('tags.label') }}</label>
-                                    <span class="fw-bold small">{{ $product->tags->pluck('name')->implode(', ') ?: 'N/A' }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <label class="text-muted small"><i class="bi bi-file-text"></i> Note</label>
-                                    <span class="fw-bold small">{{ $product->product_note ?? 'N/A' }}</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
-                                    <label class="text-muted small"><i class="bi bi-brightness-high"></i> Unit</label>
-                                    <span class="fw-bold">{{ $product->product_unit }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        {{-- Key figures --}}
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <x-kpi-card :label="__('product.selling_price')" :value="format_currency($price)" />
+            <x-kpi-card :label="__('product.cost_price')" :value="format_currency($cost)" />
+            <x-kpi-card :label="__('product.profit_margin')" :value="$margin" />
+            <x-kpi-card :label="__('product.current_quantity')" :value="$quantity.' '.$unit" :tone="$stockTone === 'ok' ? 'default' : 'warn'" />
+        </div>
 
-                <!-- Pricing & Cost -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-cash-coin"></i> {{ __('product.pricing_and_cost') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <div class="p-3 bg-light rounded">
-                                    <small class="text-muted d-block mb-1">{{ __('product.cost_price') }}</small>
-                                    <h4 class="mb-0 text-success">{{ format_currency($product->product_cost) }}</h4>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="p-3 bg-light rounded">
-                                    <small class="text-muted d-block mb-1">{{ __('product.selling_price') }}</small>
-                                    <h4 class="mb-0 text-primary">{{ format_currency($product->product_price) }}</h4>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200 mb-0">
-                                    <i class="bi bi-percent"></i> Profit Margin: <strong>{{ $product->product_price > 0 ? number_format((($product->product_price - $product->product_cost) / $product->product_price * 100), 2) . '%' : 'N/A' }}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Stock Information -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-box2"></i> Stock Information</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
-                                    <small class="text-muted d-block mb-1">{{ __('product.current_quantity') }}</small>
-                                    <h4 class="mb-0">{{ $product->product_quantity }} <small class="text-muted">{{ $product->product_unit }}</small></h4>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
-                                    <small class="text-muted d-block mb-1">{{ __('product.alert_threshold') }}</small>
-                                    <h4 class="mb-0">{{ $product->product_stock_alert }} <small class="text-muted">{{ $product->product_unit }}</small></h4>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
-                                    <small class="text-muted d-block mb-1">{{ __('product.stock_alert_max') }}</small>
-                                    <h4 class="mb-0">{{ $product->product_stock_alert_max ?? '—' }} @if($product->product_stock_alert_max)<small class="text-muted">{{ $product->product_unit }}</small>@endif</h4>
-                                </div>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <label class="text-muted small d-block mb-2"><i class="bi bi-graph-up"></i> Stock Worth</label>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="p-3 bg-success bg-opacity-10 rounded">
-                                            <small class="text-white d-block mb-1">{{__('product.by_cost')}}</small>
-                                            <h5 class="mb-0 text-success">{{ format_currency($product->product_cost * $product->product_quantity) }}</h5>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="p-3 bg-primary bg-opacity-10 rounded">
-                                            <small class="text-white d-block mb-1">{{__('product.by_price')}}</small>
-                                            <h5 class="mb-0 text-primary">{{ format_currency($product->product_price * $product->product_quantity) }}</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tax Information -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-calculator"></i> {{ __('product.tax_information') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
-                                    <label class="text-muted small">{{ __('product.tax_rate') }}</label>
-                                    <span class="fw-bold">{{ $product->product_order_tax ?? 'N/A' }}%</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
-                                    <label class="text-muted small">{{ __('product.tax_type') }}</label>
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $product->product_tax_type == 1 ? 'warning' : 'success' }}">
-                                        @if($product->product_tax_type == 1)
-                                            Exclusive
-                                        @elseif($product->product_tax_type == 2)
-                                            Inclusive
-                                        @else
-                                            N/A
-                                        @endif
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        @if($product->taxes->isNotEmpty())
-                            <div class="pt-2 border-top">
-                                <label class="text-muted small d-block mb-2">{{ __('taxes.select_taxes') }}</label>
-                                @foreach($product->taxes as $tax)
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary me-1">
-                                        {{ $tax->name }} ({{ $tax->type === 'fixed' ? format_currency($tax->rate) : rtrim(rtrim(number_format($tax->rate, 2), '0'), '.').'%' }})
-                                    </span>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </div>
-
-                <!-- Orders -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="bi bi-receipt"></i> {{ __('product.orders') }}</h5>
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">{{ $orders->count() }}</span>
-                    </div>
-                    <div class="flex-auto p-2 p-0">
-                        @if($orders->isEmpty())
-                            <div class="text-center text-muted py-5">
-                                <i class="bi bi-inbox display-6 d-block mb-2"></i>
-                                {{ __('product.no_orders') }}
-                            </div>
-                        @else
-                            <div class="block w-full overflow-x-auto">
-                                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ __('product.date') }}</th>
-                                            <th>{{ __('product.type') }}</th>
-                                            <th>{{ __('product.reference') }}</th>
-                                            <th>{{ __('product.customer') }}</th>
-                                            <th>{{ __('product.status') }}</th>
-                                            <th class="text-end">{{ __('product.quantity') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($orders as $order)
-                                            <tr>
-                                                <td>
-                                                    <span class="d-block">{{ optional($order['date'])->format('d M Y') }}</span>
-                                                    <small class="text-muted">{{ optional($order['date'])->format('H:i') }}</small>
-                                                </td>
-                                                <td>
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $order['badge'] }}">{{ $order['label'] }}</span>
-                                                </td>
-                                                <td>
-                                                    @if($order['route'])
-                                                        <a href="{{ $order['route'] }}">{{ $order['reference'] ?? '—' }}</a>
-                                                    @else
-                                                        {{ $order['reference'] ?? '—' }}
-                                                    @endif
-                                                </td>
-                                                <td>{{ $order['party'] ?? '—' }}</td>
-                                                <td><span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-light text-dark text-capitalize">{{ $order['status'] ?? '—' }}</span></td>
-                                                <td class="text-end">{{ $order['quantity'] }}</td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-
-                <!-- Transaction History -->
-                <div class="card border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="bi bi-clock-history"></i> {{ __('product.transaction_history') }}</h5>
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">{{ $transactions->count() }}</span>
-                    </div>
-                    <div class="flex-auto p-2 p-0">
-                        @if($transactions->isEmpty())
-                            <div class="text-center text-muted py-5">
-                                <i class="bi bi-inbox display-6 d-block mb-2"></i>
-                                {{ __('product.no_transactions') }}
-                            </div>
-                        @else
-                            <div class="block w-full overflow-x-auto">
-                                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ __('product.date') }}</th>
-                                            <th>{{ __('product.type') }}</th>
-                                            <th>{{ __('product.reference') }}</th>
-                                            <th>{{ __('product.party') }}</th>
-                                            <th class="text-end">{{ __('product.quantity') }}</th>
-                                            <th class="text-end">{{ __('product.unit_price') }}</th>
-                                            <th class="text-end">{{ __('product.subtotal') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($transactions as $transaction)
-                                            <tr>
-                                                <td>
-                                                    <span class="d-block">{{ optional($transaction['date'])->format('d M Y') }}</span>
-                                                    <small class="text-muted">{{ optional($transaction['date'])->format('H:i') }}</small>
-                                                </td>
-                                                <td>
-                                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-{{ $transaction['badge'] }}">{{ $transaction['label'] }}</span>
-                                                </td>
-                                                <td>
-                                                    @if($transaction['route'])
-                                                        <a href="{{ $transaction['route'] }}">{{ $transaction['reference'] ?? '—' }}</a>
-                                                    @else
-                                                        {{ $transaction['reference'] ?? '—' }}
-                                                    @endif
-                                                </td>
-                                                <td>{{ $transaction['party'] ?? '—' }}</td>
-                                                <td class="text-end">{{ $transaction['quantity'] }}</td>
-                                                <td class="text-end">{{ format_currency($transaction['unit_price']) }}</td>
-                                                <td class="text-end fw-bold">{{ format_currency($transaction['sub_total']) }}</td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="col-lg-3">
-                <!-- Product Image -->
-                <div class="card mb-4 border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-image"></i> {{ __('product.product_image') }}</h5>
-                    </div>
-                    <div class="flex-auto p-2 text-center">
-                        @forelse($product->getMedia('images') as $media)
-                            <img src="{{ $media->getUrl() }}" alt="Product Image" class="img-contain-300 img-fluid rounded mb-2">
+        <div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
+            {{-- Side column: image, profile and barcode --}}
+            <div class="grid min-w-0 grid-cols-1 gap-4">
+                <x-report.panel :title="__('product.product_image')">
+                    <div class="flex flex-wrap items-center justify-center gap-3 p-5">
+                        @forelse($images as $media)
+                            <img src="{{ $media->getUrl() }}" alt="{{ $product->product_name }}" class="img-contain-300 max-w-full rounded-field border border-hairline">
                         @empty
-                            <img src="{{ $product->getFirstMediaUrl('images') }}" alt="Product Image" class="img-contain-300 img-fluid rounded mb-2">
+                            <img src="{{ $product->getFirstMediaUrl('images') }}" alt="{{ $product->product_name }}" class="img-contain-300 max-w-full rounded-field border border-hairline">
                         @endforelse
                     </div>
+                </x-report.panel>
+
+                <x-report.panel :title="__('app.general_information')">
+                    <dl class="m-0 space-y-2 px-5 py-4 text-sm">
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.category') }}</dt><dd class="m-0 min-w-0 break-words text-end">{{ $product->category->category_name }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.supplier') }}</dt><dd class="m-0 min-w-0 break-words text-end">{{ $product->supplier?->supplier_name ?? '—' }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.unit') }}</dt><dd class="m-0 min-w-0 break-words text-end">{{ $unit }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.barcode_symbology') }}</dt><dd class="m-0 min-w-0 break-words text-end font-mono">{{ $product->product_barcode_symbology }}</dd></div>
+                        @if($product->expiry_date)
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.expiry_date') }}</dt><dd class="m-0 min-w-0 break-words text-end font-mono">{{ \Illuminate\Support\Carbon::parse($product->expiry_date)->format('d M Y') }}</dd></div>
+                        @endif
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('tags.label') }}</dt>
+                            <dd class="m-0 flex min-w-0 flex-wrap justify-end gap-1">
+                                @forelse($product->tags as $tag)
+                                    <x-report.badge>{{ $tag->name }}</x-report.badge>
+                                @empty
+                                    —
+                                @endforelse
+                            </dd>
+                        </div>
+                        <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.note') }}</dt><dd class="m-0 min-w-0 break-words text-end">{{ $product->product_note ?: '—' }}</dd></div>
+                    </dl>
+                </x-report.panel>
+
+                <x-report.panel :title="__('product.barcode')">
+                    <div class="flex flex-col items-center gap-2 overflow-x-auto p-5">
+                        {{-- Bars stay dark on white so scanners can read them in any theme. --}}
+                        <div class="rounded-field bg-[#ffffff] p-3 [&_svg]:max-w-full">
+                            {!! \Milon\Barcode\Facades\DNS1DFacade::getBarCodeSVG($product->product_code, $product->product_barcode_symbology, 2, 80) !!}
+                        </div>
+                        <span class="font-mono text-[13px] text-body">{{ $product->product_code }}</span>
+                    </div>
+                </x-report.panel>
+            </div>
+
+            <div class="grid min-w-0 grid-cols-1 gap-4 xl:col-span-2">
+                {{-- Stock and tax --}}
+                <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+                    <x-report.panel :title="__('product.stock_information')">
+                        <dl class="m-0 space-y-2 px-5 py-4 text-sm">
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.alert_threshold') }}</dt><dd class="m-0 text-end font-mono">{{ $product->product_stock_alert }} {{ $unit }}</dd></div>
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.stock_alert_max') }}</dt><dd class="m-0 text-end font-mono">{{ $product->product_stock_alert_max ? $product->product_stock_alert_max.' '.$unit : '—' }}</dd></div>
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.stock_worth') }} · {{ __('product.by_cost') }}</dt><dd class="m-0 text-end font-mono font-semibold">{{ format_currency($cost * $quantity) }}</dd></div>
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.stock_worth') }} · {{ __('product.by_price') }}</dt><dd class="m-0 text-end font-mono font-semibold">{{ format_currency($price * $quantity) }}</dd></div>
+                        </dl>
+                    </x-report.panel>
+
+                    <x-report.panel :title="__('product.tax_information')">
+                        <dl class="m-0 space-y-2 px-5 py-4 text-sm">
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.tax_rate') }}</dt><dd class="m-0 text-end font-mono">{{ $product->product_order_tax !== null ? $product->product_order_tax.'%' : '—' }}</dd></div>
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.tax_type') }}</dt>
+                                <dd class="m-0 text-end">{{ match ((int) $product->product_tax_type) { 1 => __('product.exclusive'), 2 => __('product.inclusive'), default => '—' } }}</dd>
+                            </div>
+                            @if($product->taxes->isNotEmpty())
+                                <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('taxes.select_taxes') }}</dt>
+                                    <dd class="m-0 flex min-w-0 flex-wrap justify-end gap-1">
+                                        @foreach($product->taxes as $tax)
+                                            <x-report.badge>{{ $tax->name }} ({{ $tax->type === 'fixed' ? format_currency($tax->rate) : rtrim(rtrim(number_format($tax->rate, 2), '0'), '.').'%' }})</x-report.badge>
+                                        @endforeach
+                                    </dd>
+                                </div>
+                            @endif
+                        </dl>
+                    </x-report.panel>
                 </div>
 
-                <!-- Barcode Section -->
-                <div class="card border-0 shadow-sm">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl bg-light border-bottom">
-                        <h5 class="mb-0"><i class="bi bi-qr-code"></i> {{ __('product.barcode') }}</h5>
+                {{-- Orders --}}
+                <x-report.panel :title="__('product.orders').' ('.$orders->count().')'">
+                    <div class="overflow-x-auto max-md:p-3">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ __('product.date') }}</th>
+                                    <th scope="col">{{ __('product.type') }}</th>
+                                    <th scope="col">{{ __('product.reference') }}</th>
+                                    <th scope="col">{{ __('product.customer') }}</th>
+                                    <th scope="col">{{ __('product.status') }}</th>
+                                    <th scope="col" class="!text-end">{{ __('product.quantity') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($orders as $order)
+                                    <tr>
+                                        <td data-label="{{ __('product.date') }}">{{ optional($order['date'])->format('d M Y H:i') }}</td>
+                                        <td data-label="{{ __('product.type') }}"><x-report.badge :tone="$tones[$order['badge']] ?? 'neutral'">{{ __('product.types.'.$order['type']) }}</x-report.badge></td>
+                                        <td class="font-mono font-semibold" data-label="{{ __('product.reference') }}">
+                                            @if($order['route'])
+                                                <a href="{{ $order['route'] }}">{{ $order['reference'] ?? '—' }}</a>
+                                            @else
+                                                {{ $order['reference'] ?? '—' }}
+                                            @endif
+                                        </td>
+                                        <td data-label="{{ __('product.customer') }}">{{ $order['party'] ?? '—' }}</td>
+                                        <td data-label="{{ __('product.status') }}"><x-report.badge><span class="capitalize">{{ $order['status'] ?? '—' }}</span></x-report.badge></td>
+                                        <td class="text-end font-mono" data-label="{{ __('product.quantity') }}">{{ $order['quantity'] }}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="6" class="report-empty">{{ __('product.no_orders') }}</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="flex-auto p-2 text-center">
-                        <div class="mb-3">
-                            {!! \Milon\Barcode\Facades\DNS1DFacade::getBarCodeSVG($product->product_code, $product->product_barcode_symbology, 2, 110) !!}
-                        </div>
-                        <small class="text-muted d-block">{{ $product->product_code }}</small>
+                </x-report.panel>
+
+                {{-- Transaction history --}}
+                <x-report.panel :title="__('product.transaction_history').' ('.$transactions->count().')'">
+                    <div class="overflow-x-auto max-md:p-3">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ __('product.date') }}</th>
+                                    <th scope="col">{{ __('product.type') }}</th>
+                                    <th scope="col">{{ __('product.reference') }}</th>
+                                    <th scope="col">{{ __('product.party') }}</th>
+                                    <th scope="col" class="!text-end">{{ __('product.quantity') }}</th>
+                                    <th scope="col" class="!text-end">{{ __('product.unit_price') }}</th>
+                                    <th scope="col" class="!text-end">{{ __('product.subtotal') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($transactions as $transaction)
+                                    <tr>
+                                        <td data-label="{{ __('product.date') }}">{{ optional($transaction['date'])->format('d M Y H:i') }}</td>
+                                        <td data-label="{{ __('product.type') }}"><x-report.badge :tone="$tones[$transaction['badge']] ?? 'neutral'">{{ __('product.types.'.$transaction['type']) }}</x-report.badge></td>
+                                        <td class="font-mono font-semibold" data-label="{{ __('product.reference') }}">
+                                            @if($transaction['route'])
+                                                <a href="{{ $transaction['route'] }}">{{ $transaction['reference'] ?? '—' }}</a>
+                                            @else
+                                                {{ $transaction['reference'] ?? '—' }}
+                                            @endif
+                                        </td>
+                                        <td data-label="{{ __('product.party') }}">{{ $transaction['party'] ?? '—' }}</td>
+                                        <td class="text-end font-mono" data-label="{{ __('product.quantity') }}">{{ $transaction['quantity'] }}</td>
+                                        <td class="text-end font-mono" data-label="{{ __('product.unit_price') }}">{{ format_currency($transaction['unit_price']) }}</td>
+                                        <td class="text-end font-mono font-semibold" data-label="{{ __('product.subtotal') }}">{{ format_currency($transaction['sub_total']) }}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="7" class="report-empty">{{ __('product.no_transactions') }}</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
-                </div>
+                </x-report.panel>
             </div>
         </div>
-    </div>
+    </x-report.page>
 @endsection
-
-
-

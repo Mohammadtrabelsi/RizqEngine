@@ -1,6 +1,6 @@
 <div class="d-inline-block">
     <!-- Button trigger Discount Modal -->
-    <span wire:click="$dispatch('discountModalRefresh', { product_id: {{ $cart_item->id }}, row_id: '{{ $cart_item->rowId }}' })" role="button" class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-amber-100 text-amber-700 pointer-event" data-toggle="modal" data-target="#discountModal{{ $cart_item->id }}">
+    <span wire:click="$dispatch('discountModalRefresh', { product_id: {{ $cart_item->id }}, row_id: '{{ $cart_item->rowId }}' })" role="button" class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-warning-soft text-tone-warning pointer-event" data-toggle="modal" data-target="#discountModal{{ $cart_item->id }}">
         <i class="bi bi-pencil-square"></i>
     </span>
     <!-- Discount Modal -->
@@ -11,7 +11,7 @@
                     <h5 class="modal-title" id="discountModalLabel">
                         {{ $cart_item->name }}
                         <br>
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-emerald-100 text-emerald-700">
+                        <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-success-soft text-tone-success">
                         {{ $cart_item->options->code }}
                     </span>
                     </h5>

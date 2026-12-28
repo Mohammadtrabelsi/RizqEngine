@@ -141,4 +141,18 @@ return [
     'update_product' => 'Update Product',
     'pricing_and_stock' => 'Pricing & stock',
     'additional_details' => 'Additional details',
+    'back_to_list' => 'Back to list',
+    'in_stock' => 'In stock',
+    'low_stock' => 'Low stock',
+    'out_of_stock' => 'Out of stock',
+    'profit_margin' => 'Profit margin',
+    'stock_information' => 'Stock information',
+    'types' => [
+        'sale' => 'Sale',
+        'purchase' => 'Purchase',
+        'sale_return' => 'Sale return',
+        'purchase_return' => 'Purchase return',
+        'bon_commande' => 'Bon de commande',
+        'commande' => 'Commande',
+    ],
 ];

@@ -1,7 +1,7 @@
 <div>
     {{-- Filters container --}}
     <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
             <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
         </div>
         <div class="flex-auto p-2">
@@ -45,7 +45,7 @@
         @forelse($bonLivraisons as $bonLivraison)
             <div class="col-xl-4 col-lg-6 mb-4" wire:key="bon-livraison-{{ $bonLivraison->id }}">
                 <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
+                    <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card d-flex justify-content-between align-items-center">
                         <span class="fw-bold me-2">{{ $bonLivraison->reference }}</span>
                         @include('bonlivraison.partials.status', ['data' => $bonLivraison])
                     </div>
@@ -59,7 +59,7 @@
                             @endif
                         </ul>
                     </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                    <div class="px-4 py-3 bg-canvas border-t border-hairline">
                         @include('bonlivraison.partials.actions', ['data' => $bonLivraison])
                     </div>
                 </div>

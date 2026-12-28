@@ -3,54 +3,52 @@
 @section('title', __('stockexit.exit_details'))
 
 @section('content')
-    <div class="container-fluid">
+    <x-report.page class="grid-cols-1">
         @include('utils.alerts')
-        <div class="card">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex flex-wrap align-items-center">
-                <div>
-                    {{ __('stockexit.bon_de_sortie') }} — {{ __('stockexit.reference') }}: <strong>{{ $stockExit->reference }}</strong>
-                    @include('stockexit.partials.status', ['data' => $stockExit])
-                </div>
-                <div class="mfs-auto d-print-none">
-                    @can('create_stock_entries')
-                        @if($stockExit->status !== \App\Models\StockExit::STATUS_CLOSED)
-                            <a href="{{ route('stock-entries.create', $stockExit->id) }}" class="btn btn-sm btn-success">
-                                <i class="bi bi-box-arrow-in-down"></i> {{ __('stockexit.declare_return') }}
-                            </a>
-                        @endif
-                    @endcan
-                </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <h2 class="m-0 me-2 font-mono !text-xl font-semibold">{{ $stockExit->reference }}</h2>
+                @include('stockexit.partials.status', ['data' => $stockExit])
             </div>
-            <div class="flex-auto p-2">
-                <div class="row mb-4">
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.date') }}</span>{{ \Illuminate\Support\Carbon::parse($stockExit->date)->format('d M, Y') }}</div>
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.reason') }}</span>{{ $stockExit->reason ?: '—' }}</div>
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.destination') }}</span>{{ $stockExit->destination ?: '—' }}</div>
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.responsible') }}</span>{{ $stockExit->responsible ?: '—' }}</div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.driver') }}</span>{{ $stockExit->driver?->name ?: '—' }}</div>
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.vehicle') }}</span>{{ $stockExit->vehicle?->label ?: '—' }}</div>
-                    <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.kind') }}</span>{{ $stockExit->isConsignment() ? __('stockexit.kind_consignment') : __('stockexit.kind_standard') }}</div>
-                    @if($stockExit->isConsignment())
-                        <div class="col-md-3"><span class="fw-bold d-block">{{ __('stockexit.consignee') }}</span>{{ $stockExit->customer?->customer_name ?: '—' }}</div>
+            <div class="flex flex-wrap items-center gap-2 print:hidden">
+                @can('create_stock_entries')
+                    @if($stockExit->status !== \App\Models\StockExit::STATUS_CLOSED)
+                        <a href="{{ route('stock-entries.create', $stockExit->id) }}" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-down"></i> {{ __('stockexit.declare_return') }}
+                        </a>
                     @endif
-                </div>
-
-                <div class="block w-full overflow-x-auto">
-                    <table class="w-full mb-4 text-slate-900 border-collapse table-bordered">
+                @endcan
+            </div>
+        </div>
+        <x-report.panel :title="__('app.general_information')">
+            <dl class="m-0 grid gap-x-10 gap-y-2 px-5 py-4 text-sm md:grid-cols-2">
+                    <x-doc.row :label="__('stockexit.date')">{{ \Illuminate\Support\Carbon::parse($stockExit->date)->format('d M, Y') }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.reason')">{{ $stockExit->reason ?: '—' }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.destination')">{{ $stockExit->destination ?: '—' }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.responsible')">{{ $stockExit->responsible ?: '—' }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.driver')">{{ $stockExit->driver?->name ?: '—' }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.vehicle')">{{ $stockExit->vehicle?->label ?: '—' }}</x-doc.row>
+                    <x-doc.row :label="__('stockexit.kind')">{{ $stockExit->isConsignment() ? __('stockexit.kind_consignment') : __('stockexit.kind_standard') }}</x-doc.row>
+                    @if($stockExit->isConsignment())
+                        <x-doc.row :label="__('stockexit.consignee')">{{ $stockExit->customer?->customer_name ?: '—' }}</x-doc.row>
+                    @endif
+            </dl>
+        </x-report.panel>
+        <x-report.panel :title="__('general.products')">
+            <div class="overflow-x-auto max-md:p-3">
+                    <table class="report-table">
                         <thead>
                             <tr>
                                 <th>{{ __('product.code') }}</th>
                                 <th>{{ __('product.name') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_out') }}</th>
-                                <th class="text-end">{{ __('stockexit.quantity_returned') }}</th>
+                                <th class="!text-end font-mono">{{ __('stockexit.quantity_out') }}</th>
+                                <th class="!text-end font-mono">{{ __('stockexit.quantity_returned') }}</th>
                                 @if($stockExit->isConsignment())
-                                    <th class="text-end">{{ __('stockexit.quantity_sold') }}</th>
+                                    <th class="!text-end font-mono">{{ __('stockexit.quantity_sold') }}</th>
                                 @else
-                                    <th class="text-end">{{ __('stockexit.quantity_lost') }}</th>
-                                    <th class="text-end">{{ __('stockexit.quantity_outstanding') }}</th>
+                                    <th class="!text-end font-mono">{{ __('stockexit.quantity_lost') }}</th>
+                                    <th class="!text-end font-mono">{{ __('stockexit.quantity_outstanding') }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -59,60 +57,58 @@
                                 <tr>
                                     <td>{{ $detail->product->product_code }}</td>
                                     <td>{{ translatable_string($detail->product->product_name) }}</td>
-                                    <td class="text-end">{{ $detail->quantity }}</td>
-                                    <td class="text-end">{{ $detail->returned_quantity }}</td>
+                                    <td class="!text-end font-mono">{{ $detail->quantity }}</td>
+                                    <td class="!text-end font-mono">{{ $detail->returned_quantity }}</td>
                                     @if($stockExit->isConsignment())
-                                        <td class="text-end">{{ $detail->sold_quantity }}</td>
+                                        <td class="!text-end font-mono">{{ $detail->sold_quantity }}</td>
                                     @else
-                                        <td class="text-end">{{ $detail->lost_quantity }}</td>
-                                        <td class="text-end">{{ $detail->outstanding_quantity }}</td>
+                                        <td class="!text-end font-mono">{{ $detail->lost_quantity }}</td>
+                                        <td class="!text-end font-mono">{{ $detail->outstanding_quantity }}</td>
                                     @endif
                                 </tr>
                             @endforeach
                         </tbody>
                         <tfoot>
-                            <tr class="fw-bold border-t-2 border-slate-300">
-                                <td colspan="2" class="text-end">{{ __('stockexit.total') }}</td>
-                                <td class="text-end">{{ $stockExit->details->sum('quantity') }}</td>
-                                <td class="text-end">{{ $stockExit->details->sum('returned_quantity') }}</td>
+                            <tr class="font-semibold">
+                                <td colspan="2" class="!text-end font-mono">{{ __('stockexit.total') }}</td>
+                                <td class="!text-end font-mono">{{ $stockExit->details->sum('quantity') }}</td>
+                                <td class="!text-end font-mono">{{ $stockExit->details->sum('returned_quantity') }}</td>
                                 @if($stockExit->isConsignment())
-                                    <td class="text-end">{{ $stockExit->details->sum('sold_quantity') }}</td>
+                                    <td class="!text-end font-mono">{{ $stockExit->details->sum('sold_quantity') }}</td>
                                 @else
-                                    <td class="text-end">{{ $stockExit->details->sum('lost_quantity') }}</td>
-                                    <td class="text-end">{{ $stockExit->details->sum('outstanding_quantity') }}</td>
+                                    <td class="!text-end font-mono">{{ $stockExit->details->sum('lost_quantity') }}</td>
+                                    <td class="!text-end font-mono">{{ $stockExit->details->sum('outstanding_quantity') }}</td>
                                 @endif
                             </tr>
                         </tfoot>
                     </table>
                 </div>
+        </x-report.panel>
 
-                @if($stockExit->note)
-                    <p class="mt-3"><span class="fw-bold">{{ __('stockexit.note') }}:</span> {{ $stockExit->note }}</p>
-                @endif
-            </div>
-        </div>
+        @if($stockExit->note)
+            <x-report.panel :title="__('stockexit.note')">
+                <p class="m-0 whitespace-pre-line px-5 py-4 text-sm text-body">{{ $stockExit->note }}</p>
+            </x-report.panel>
+        @endif
 
         @if($stockExit->entries->isNotEmpty())
-            <div class="card mt-4">
-                <div class="flex-auto p-2">
-                    <h5 class="mb-3">{{ __('stockexit.linked_entries') }}</h5>
-                    <ul class="list-group">
-                        @foreach($stockExit->entries as $entry)
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <a href="{{ route('stock-entries.show', $entry->id) }}">{{ $entry->reference }}</a>
-                                <span>
-                                    @if($entry->sale)
-                                        <a href="{{ route('sales.show', $entry->sale_id) }}" class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-info text-dark text-decoration-none me-2">
-                                            <i class="bi bi-receipt"></i> {{ __('stockexit.generated_invoice') }}: {{ $entry->sale->reference }}
-                                        </a>
-                                    @endif
-                                    {{ \Illuminate\Support\Carbon::parse($entry->date)->format('d M, Y') }}
-                                </span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
+            <x-report.panel :title="__('stockexit.linked_entries')">
+                <ul class="m-0 list-none divide-y divide-hairline p-0 text-sm">
+                    @foreach($stockExit->entries as $entry)
+                        <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+                            <a href="{{ route('stock-entries.show', $entry->id) }}" class="font-mono font-semibold">{{ $entry->reference }}</a>
+                            <span class="flex flex-wrap items-center gap-2 text-body">
+                                @if($entry->sale)
+                                    <a href="{{ route('sales.show', $entry->sale_id) }}" class="no-underline">
+                                        <x-report.badge tone="accent"><i class="bi bi-receipt"></i> {{ __('stockexit.generated_invoice') }}: {{ $entry->sale->reference }}</x-report.badge>
+                                    </a>
+                                @endif
+                                {{ \Illuminate\Support\Carbon::parse($entry->date)->format('d M, Y') }}
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-report.panel>
         @endif
-    </div>
+    </x-report.page>
 @endsection

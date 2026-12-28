@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         @include('utils.alerts')
         <div class="flex flex-wrap items-center gap-2 mb-4">
             <div class="min-w-0 flex-1 basis-56 max-w-xl">
@@ -18,14 +18,14 @@
             @forelse($categories as $category)
                 <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="expense-category-{{ $category->id }}">
                     <div class="card h-100">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
+                        <div class="border-b border-hairline px-5 py-4 font-display font-bold text-ink rounded-t-card">
                             <h5 class="mb-0">{{ $category->category_name }}</h5>
                         </div>
                         <div class="flex-auto p-2">
-                            <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-info mb-2">{{ $category->expenses_count }} expenses</span>
+                            <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold bg-tone-info-soft text-tone-info mb-2">{{ $category->expenses_count }} expenses</span>
                             <p class="text-muted">{{ $category->category_description }}</p>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
+                        <div class="px-4 py-3 bg-canvas border-t border-hairline text-center">
                             <div class="flex w-full gap-2">
                                 <a href="{{ route('expense-categories.edit', $category->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
                                 <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $category->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>

@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 @if ($sales->isEmpty())
-                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-slate-200 text-slate-700">{{ __('customer.no_orders') }}</span>
+                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-surface-2 text-ink">{{ __('customer.no_orders') }}</span>
                 @elseif ($profile['unpaid_orders'] === 0)
                     <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.payment_completed') }}</span>
                 @else
@@ -97,7 +97,7 @@
                                 @if ($credit['allowed'])
                                     <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">{{ __('customer.allowed') }}</span>
                                 @else
-                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-slate-200 text-slate-700">{{ __('customer.not_allowed') }}</span>
+                                    <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold bg-surface-2 text-ink">{{ __('customer.not_allowed') }}</span>
                                 @endif
                             </dd>
                         </div>

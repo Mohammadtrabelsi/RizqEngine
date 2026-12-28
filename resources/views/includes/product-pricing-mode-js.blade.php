@@ -74,7 +74,7 @@
 
             marginWrapper.style.display = margin ? '' : 'none';
             priceInput.readOnly = margin;
-            priceInput.classList.toggle('bg-slate-100', margin);
+            priceInput.classList.toggle('bg-canvas', margin);
             marginInput.disabled = !margin;
 
             if (margin) {

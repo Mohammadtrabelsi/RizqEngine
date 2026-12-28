@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <form wire:submit="save">
             <x-form-card :title="__('app.general_information')" icon="bi-percent">
                 <div class="form-row">
@@ -44,7 +44,7 @@
                         <div class="mb-4">
                             <label for="order">{{ __('taxes.order') }} <span class="text-danger">*</span></label>
                             <input type="number" step="1" min="0" class="form-control @error('order') !border-red-500 @enderror" wire:model="order">
-                            <small class="block mt-1 text-xs text-slate-500 text-muted">{{ __('taxes.order_help') }}</small>
+                            <small class="block mt-1 text-xs text-body text-muted">{{ __('taxes.order_help') }}</small>
                             @error('order') <span class="block w-full mt-1 text-xs text-red-500 d-block">{{ $message }}</span> @enderror
                         </div>
                     </div>

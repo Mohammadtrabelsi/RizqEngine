@@ -1,6 +1,6 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-    <div class="container-fluid">
+    <div class="px-5 pb-12 pt-5 lg:px-8">
         <x-ui.card class="mb-4" :padding="false">
             <x-slot:header>
                 <label class="relative !m-0 min-w-0 flex-1 basis-56">
