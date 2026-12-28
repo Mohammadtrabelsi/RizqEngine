@@ -114,4 +114,20 @@ class AdminNotificationTest extends TestCase
             ->get(route('notifications.open', $this->admin->notifications()->sole()->id))
             ->assertNotFound();
     }
+
+    public function test_all_clear_empties_the_header_dropdown(): void
+    {
+        $this->actingAs($this->admin);
+        Category::create(['category_code' => 'C6', 'category_name' => 'Meat']);
+
+        $this->get(route('notifications.index'))
+            ->assertSee(__('app.all-clear'))
+            ->assertDontSee(__('app.all-good'));
+
+        $this->post(route('notifications.read-all'))->assertRedirect();
+
+        $this->get(route('notifications.index'))
+            ->assertDontSee(__('app.all-clear'))
+            ->assertSee(__('app.all-good'));
+    }
 }

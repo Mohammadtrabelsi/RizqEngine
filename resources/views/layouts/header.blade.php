@@ -48,10 +48,18 @@
 
                 <div x-show="open" x-cloak x-transition
                      class="absolute end-0 z-40 mt-2 w-[340px] overflow-hidden rounded-card border border-hairline bg-white shadow-xl">
-                    @if(($admin_notifications ?? collect())->isNotEmpty())
+                    @if($has_activity ?? false)
                         <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
                             <p class="font-display text-sm font-bold">{{ __('notifications.activity') }}</p>
-                            <a href="{{ route('notifications.index') }}" class="text-[12.5px] font-semibold text-accent hover:text-accent-hover">{{ __('notifications.view_all') }}</a>
+                            <div class="flex items-center gap-3">
+                                @if($admin_notifications->isNotEmpty())
+                                    <form action="{{ route('notifications.read-all') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="rounded-full bg-ok-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-ok">{{ __('app.all-clear') }}</button>
+                                    </form>
+                                @endif
+                                <a href="{{ route('notifications.index') }}" class="text-[12.5px] font-semibold text-accent hover:text-accent-hover">{{ __('notifications.view_all') }}</a>
+                            </div>
                         </div>
                         <div class="max-h-[260px] overflow-y-auto">
                             @foreach($admin_notifications as $notification)
@@ -60,55 +68,53 @@
                         </div>
                     @endif
 
-                    <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3.5">
-                        <div>
-                            <p class="font-display text-sm font-bold">{{ __('app.notifications') }}</p>
-                            <p class="text-[12px] text-body">{{ __('app.low-stock-alerts') }}</p>
-                        </div>
-                        @if(($low_quantity_products ?? collect())->count() > 0)
+                    @if(($low_quantity_products ?? collect())->isNotEmpty())
+                        <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3.5">
+                            <div>
+                                <p class="font-display text-sm font-bold">{{ __('app.notifications') }}</p>
+                                <p class="text-[12px] text-body">{{ __('app.low-stock-alerts') }}</p>
+                            </div>
                             <span class="rounded-full bg-warn-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-warn">
                                 {{ $low_quantity_products->count() }} {{ __('app.alerts') }}
                             </span>
-                        @else
-                            <span class="rounded-full bg-ok-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-ok">{{ __('app.all-clear') }}</span>
-                        @endif
-                    </div>
+                        </div>
 
-                    <div class="max-h-[320px] overflow-y-auto">
-                        @forelse(($low_quantity_products ?? collect()) as $product)
-                            <a href="{{ route('products.show', $product->id) }}"
-                               class="flex items-center gap-3 border-b border-hairline px-4 py-3 transition-colors hover:bg-canvas">
-                                <span @class([
-                                    'grid h-9 w-9 shrink-0 place-items-center rounded-ctl',
-                                    'bg-warn-bg text-warn' => $product->product_quantity <= $product->product_stock_alert,
-                                    'bg-ok-bg text-ok' => $product->product_quantity > $product->product_stock_alert,
-                                ])>
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                </span>
-                                <div class="min-w-0 flex-1">
-                                    <p class="truncate text-[13.5px] font-semibold">{{ $product->product_name }}</p>
-                                    <p class="font-mono text-[11.5px] text-muted">{{ $product->product_code }}</p>
-                                    <p class="mt-1 text-[11.5px] leading-snug text-body">
-                                        {{ __($product->stockAlertKey(), [
-                                            'qty' => $product->product_quantity,
-                                            'unit' => $product->product_unit,
-                                            'alert' => $product->product_stock_alert,
-                                        ]) }}
-                                    </p>
-                                </div>
-                                <span @class([
-                                    'font-mono text-sm font-semibold',
-                                    'text-danger' => $product->product_quantity <= $product->product_stock_alert,
-                                    'text-warn' => $product->product_quantity > $product->product_stock_alert,
-                                ])>{{ $product->product_quantity }}</span>
-                            </a>
-                        @empty
-                            <div class="px-4 py-8 text-center">
-                                <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
-                                <p class="mt-1 text-[12.5px] text-muted">{{ __('app.no-notifications') }}</p>
-                            </div>
-                        @endforelse
-                    </div>
+                        <div class="max-h-[320px] overflow-y-auto">
+                            @foreach($low_quantity_products as $product)
+                                <a href="{{ route('products.show', $product->id) }}"
+                                   class="flex items-center gap-3 border-b border-hairline px-4 py-3 transition-colors hover:bg-canvas">
+                                    <span @class([
+                                        'grid h-9 w-9 shrink-0 place-items-center rounded-ctl',
+                                        'bg-warn-bg text-warn' => $product->product_quantity <= $product->product_stock_alert,
+                                        'bg-ok-bg text-ok' => $product->product_quantity > $product->product_stock_alert,
+                                    ])>
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="truncate text-[13.5px] font-semibold">{{ $product->product_name }}</p>
+                                        <p class="font-mono text-[11.5px] text-muted">{{ $product->product_code }}</p>
+                                        <p class="mt-1 text-[11.5px] leading-snug text-body">
+                                            {{ __($product->stockAlertKey(), [
+                                                'qty' => $product->product_quantity,
+                                                'unit' => $product->product_unit,
+                                                'alert' => $product->product_stock_alert,
+                                            ]) }}
+                                        </p>
+                                    </div>
+                                    <span @class([
+                                        'font-mono text-sm font-semibold',
+                                        'text-danger' => $product->product_quantity <= $product->product_stock_alert,
+                                        'text-warn' => $product->product_quantity > $product->product_stock_alert,
+                                    ])>{{ $product->product_quantity }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    @elseif(($admin_notifications ?? collect())->isEmpty())
+                        <div class="px-4 py-8 text-center">
+                            <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
+                            <p class="mt-1 text-[12.5px] text-muted">{{ __('app.no-notifications') }}</p>
+                        </div>
+                    @endif
 
                     @if(($low_quantity_products ?? collect())->count() > 0)
                         <a href="{{ route('products.index') }}" class="block border-t border-hairline px-4 py-3 text-center text-[13px] font-semibold text-accent hover:text-accent-hover">
