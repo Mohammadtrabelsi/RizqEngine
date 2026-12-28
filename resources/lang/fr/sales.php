@@ -63,4 +63,5 @@ return [
     'total' => 'Total',
     'update_payment' => 'Mettre à jour le paiement',
     'update_sale_return' => 'Mettre à jour le retour de vente',
+    'fiscal_stamp' => 'Timbre fiscal',
 ];

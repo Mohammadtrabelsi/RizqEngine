@@ -63,4 +63,5 @@ return [
     'total' => 'Total',
     'update_payment' => 'Update payment',
     'update_sale_return' => 'Update sale return',
+    'fiscal_stamp' => 'Fiscal stamp',
 ];
