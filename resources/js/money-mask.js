@@ -1,7 +1,7 @@
 // Money input masking (moved out of the per-form inline <script> blocks).
 //
-// Any <input data-money-mask> is masked with the store currency (read from the
-// #money-mask-config element's data-* attributes). Add:
+// Any <input data-money-mask> is masked with the store currency's separators (read from the
+// #money-mask-config element's data-* attributes), without a symbol. Add:
 //   data-money-allow-zero   to allow a zero value,
 //   data-money-prefill      to mask the value already present (edit screens).
 // A control with data-money-fill="<selector>" masks that target on click,
@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const base = {
-        prefix: config.dataset.prefix || '',
         thousands: config.dataset.thousands || '',
         decimal: config.dataset.decimal || '',
     };

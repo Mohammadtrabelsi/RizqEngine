@@ -2,7 +2,6 @@
 
 <span id="money-mask-config"
       class="d-none"
-      data-prefix="{{ settings()->currency->symbol }}"
       data-thousands="{{ settings()->currency->thousand_separator }}"
       data-decimal="{{ settings()->currency->decimal_separator }}"></span>
 

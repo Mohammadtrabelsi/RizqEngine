@@ -28,7 +28,7 @@
                     <div class="col-lg-4">
                         <div class="mb-4">
                             <label for="due_amount">{{ __('sales.due_amount') }} <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="due_amount" required value="{{ format_currency($sale->due_amount) }}" readonly>
+                            <input type="text" class="form-control" name="due_amount" required value="{{ number_format((float) $sale->due_amount, 2, settings()->currency->decimal_separator, settings()->currency->thousand_separator) }}" readonly>
                         </div>
                     </div>
                     <div class="col-lg-4">
