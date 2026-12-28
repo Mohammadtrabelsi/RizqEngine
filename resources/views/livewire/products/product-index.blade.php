@@ -157,18 +157,13 @@
                     </div>
 
                     <div class="flex-auto p-2 d-flex flex-column">
-                        <!-- Category & Supplier -->
+                        <!-- Category & Tags -->
                         <div class="mb-3">
                             <div class="mb-1">
                                 <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-secondary">
                                     <i class="bi bi-tag"></i> {{ optional($product->category)->category_name }}
                                 </span>
                             </div>
-                            @if($product->supplier)
-                                <p class="text-muted mb-0">
-                                    <small><i class="bi bi-truck"></i> {{ $product->supplier->supplier_name }}</small>
-                                </p>
-                            @endif
                             @if($product->tags->isNotEmpty())
                                 <div class="mt-1 d-flex flex-wrap gap-1">
                                     @foreach($product->tags as $productTag)
@@ -178,42 +173,15 @@
                             @endif
                         </div>
 
-                        <!-- Pricing Section -->
-                        <div class="border-top pt-2 mb-3">
-                            <div class="row g-2">
-                                <div class="col-6">
-                                    <small class="text-muted d-block">Cost</small>
-                                    <span class="fw-bold text-success">{{ format_currency($product->product_cost) }}</span>
-                                </div>
-                                <div class="col-6">
-                                    <small class="text-muted d-block">Price</small>
-                                    <span class="fw-bold text-primary">{{ format_currency($product->product_price) }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Profit Margin -->
-                        @if($product->product_cost > 0)
-                            <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200 py-2 px-3 mb-3">
-                                <small>
-                                    <i class="bi bi-percent"></i> Profit Margin: <strong>{{ number_format((($product->product_price - $product->product_cost) / $product->product_price * 100), 1) }}%</strong>
-                                </small>
-                            </div>
-                        @endif
-
-                        <!-- Stock Information -->
-                        <div class="bg-light rounded p-2 mb-3">
+                        <!-- Price & Stock -->
+                        <div class="border-top pt-2 mt-auto">
                             <div class="d-flex justify-content-between mb-1">
-                                <small class="text-muted">Quantity</small>
-                                <small class="fw-bold">{{ $product->product_quantity }} {{ $product->product_unit }}</small>
-                            </div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <small class="text-muted">Stock Worth</small>
-                                <small class="fw-bold text-primary">{{ format_currency($product->product_price * $product->product_quantity) }}</small>
+                                <small class="text-muted">{{ __('product.price') }}</small>
+                                <span class="fw-bold text-primary">{{ format_currency($product->product_price) }}</span>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <small class="text-muted">Alert Level</small>
-                                <small class="fw-bold">{{ $product->product_stock_alert }}</small>
+                                <small class="text-muted">{{ __('product.quantity') }}</small>
+                                <small class="fw-bold">{{ $product->product_quantity }} {{ $product->product_unit }}</small>
                             </div>
                             @if($product->expiry_date)
                                 <div class="d-flex justify-content-between mt-1">
