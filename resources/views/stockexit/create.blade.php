@@ -37,10 +37,10 @@
                                         <div class="mb-4">
                                             <label for="reason">{{ __('stockexit.reason') }}</label>
                                             <select name="reason" id="reason" class="form-control">
-                                                <option value="Prêt">{{ __('stockexit.reason_loan') }}</option>
-                                                <option value="Chantier">{{ __('stockexit.reason_jobsite') }}</option>
-                                                <option value="Sous-traitance">{{ __('stockexit.reason_subcontracting') }}</option>
-                                                <option value="Transfert">{{ __('stockexit.reason_transfer') }}</option>
+                                                <option value="Prêt" @selected(old('reason') === 'Prêt')>{{ __('stockexit.reason_loan') }}</option>
+                                                <option value="Chantier" @selected(old('reason') === 'Chantier')>{{ __('stockexit.reason_jobsite') }}</option>
+                                                <option value="Sous-traitance" @selected(old('reason') === 'Sous-traitance')>{{ __('stockexit.reason_subcontracting') }}</option>
+                                                <option value="Transfert" @selected(old('reason') === 'Transfert')>{{ __('stockexit.reason_transfer') }}</option>
                                             </select>
                                         </div>
                                     </div>

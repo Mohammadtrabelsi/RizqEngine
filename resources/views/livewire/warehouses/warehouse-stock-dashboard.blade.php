@@ -102,7 +102,7 @@
                                     <td class="text-end">{{ number_format((int) $exit->outstanding_quantity) }}</td>
                                     <td class="text-end">
                                         @can('access_stock_exits')
-                                            <a href="{{ route('stock-exits.show', $exit) }}" class="btn btn-sm btn-secondary"><i class="bi bi-eye"></i></a>
+                                            <a href="{{ route('stock-exits.show', $exit) }}" class="btn btn-sm btn-outline"><i class="bi bi-eye"></i></a>
                                         @endcan
                                     </td>
                                 </tr>

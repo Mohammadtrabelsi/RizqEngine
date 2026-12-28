@@ -55,11 +55,11 @@
                                     <div class="mb-4">
                                         <label for="payment_method">{{ __('purchase-returns.payment_method') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="payment_method" id="payment_method" required>
-                                            <option value="Cash">{{ __('purchase-returns.cash') }}</option>
-                                            <option value="Credit Card">{{ __('purchase-returns.credit_card') }}</option>
-                                            <option value="Bank Transfer">{{ __('purchase-returns.bank_transfer') }}</option>
-                                            <option value="Cheque">{{ __('purchase-returns.cheque') }}</option>
-                                            <option value="Other">{{ __('purchase-returns.other') }}</option>
+                                            <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase-returns.cash') }}</option>
+                                            <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase-returns.credit_card') }}</option>
+                                            <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase-returns.bank_transfer') }}</option>
+                                            <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase-returns.cheque') }}</option>
+                                            <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase-returns.other') }}</option>
                                         </select>
                                     </div>
                                 </div>

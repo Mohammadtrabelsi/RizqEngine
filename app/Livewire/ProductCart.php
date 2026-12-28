@@ -120,6 +120,12 @@ class ProductCart extends Component
             $this->discount_type = [];
             $this->item_discount = [];
         }
+
+        // Keep the customer the user had picked when validation failed, so
+        // lines added afterwards still use that customer's price list.
+        if (in_array($this->cart_instance, Tax::SALE_CART_INSTANCES, true)) {
+            $this->customer_id = old('customer_id', $this->customer_id) ?: null;
+        }
     }
 
     public function render()

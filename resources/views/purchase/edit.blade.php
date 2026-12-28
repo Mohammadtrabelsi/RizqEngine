@@ -31,7 +31,7 @@
                                             <label for="supplier_id">{{ __('purchase.supplier') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="supplier_id" id="supplier_id" required>
                                                 @foreach(\App\Models\Supplier::all() as $supplier)
-                                                    <option {{ $purchase->supplier_id == $supplier->id ? 'selected' : '' }} value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
+                                                    <option value="{{ $supplier->id }}" @selected((string) old('supplier_id', $purchase->supplier_id == $supplier->id ? $supplier->id : null) === (string) $supplier->id)>{{ $supplier->supplier_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -50,7 +50,7 @@
                                         <label for="warehouse_id">{{ __('warehouses.warehouse') }}</label>
                                         <select class="form-control" name="warehouse_id" id="warehouse_id">
                                             @foreach(\App\Models\Warehouse::active()->orderByDesc('is_default')->get() as $warehouse)
-                                                <option value="{{ $warehouse->id }}" {{ $purchase->warehouse_id == $warehouse->id ? 'selected' : '' }}>{{ $warehouse->name }}{{ $warehouse->is_default ? ' ('.__('warehouses.default').')' : '' }}</option>
+                                                <option value="{{ $warehouse->id }}" @selected((string) old('warehouse_id', $purchase->warehouse_id == $warehouse->id ? $warehouse->id : null) === (string) $warehouse->id)>{{ $warehouse->name }}{{ $warehouse->is_default ? ' ('.__('warehouses.default').')' : '' }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -64,9 +64,9 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('purchase.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option {{ $purchase->status == 'Pending' ? 'selected' : '' }} value="Pending">{{ __('purchase.pending') }}</option>
-                                            <option {{ $purchase->status == 'Ordered' ? 'selected' : '' }} value="Ordered">{{ __('purchase.ordered') }}</option>
-                                            <option {{ $purchase->status == 'Completed' ? 'selected' : '' }} value="Completed">{{ __('purchase.completed') }}</option>
+                                            <option value="Pending" @selected((string) old('status', $purchase->status == 'Pending' ? 'Pending' : null) === 'Pending')>{{ __('purchase.pending') }}</option>
+                                            <option value="Ordered" @selected((string) old('status', $purchase->status == 'Ordered' ? 'Ordered' : null) === 'Ordered')>{{ __('purchase.ordered') }}</option>
+                                            <option value="Completed" @selected((string) old('status', $purchase->status == 'Completed' ? 'Completed' : null) === 'Completed')>{{ __('purchase.completed') }}</option>
                                         </select>
                                     </div>
                                 </div>

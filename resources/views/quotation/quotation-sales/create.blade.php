@@ -31,7 +31,7 @@
                                             <label for="customer_id">{{ __('sales.customer') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="customer_id" id="customer_id" required>
                                                 @foreach(\App\Models\Customer::all() as $customer)
-                                                    <option {{ $sale->customer_id == $customer->id ? 'selected' : '' }} value="{{ $customer->id }}">{{ $customer->customer_name }}</option>
+                                                    <option value="{{ $customer->id }}" @selected((string) old('customer_id', $sale->customer_id == $customer->id ? $customer->id : null) === (string) $customer->id)>{{ $customer->customer_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -54,9 +54,9 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('sales.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option value="Pending">{{ __('sales.pending') }}</option>
-                                            <option value="Shipped">{{ __('sales.shipped') }}</option>
-                                            <option value="Completed">{{ __('sales.completed') }}</option>
+                                            <option value="Pending" @selected(old('status') === 'Pending')>{{ __('sales.pending') }}</option>
+                                            <option value="Shipped" @selected(old('status') === 'Shipped')>{{ __('sales.shipped') }}</option>
+                                            <option value="Completed" @selected(old('status') === 'Completed')>{{ __('sales.completed') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -65,11 +65,11 @@
                                         <div class="mb-4">
                                             <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="payment_method" id="payment_method" required>
-                                                <option value="Cash">{{ __('sales.cash') }}</option>
-                                                <option value="Credit Card">{{ __('sales.credit_card') }}</option>
-                                                <option value="Bank Transfer">{{ __('sales.bank_transfer') }}</option>
-                                                <option value="Cheque">{{ __('sales.cheque') }}</option>
-                                                <option value="Other">{{ __('sales.other') }}</option>
+                                                <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('sales.cash') }}</option>
+                                                <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('sales.credit_card') }}</option>
+                                                <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('sales.bank_transfer') }}</option>
+                                                <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('sales.cheque') }}</option>
+                                                <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('sales.other') }}</option>
                                             </select>
                                         </div>
                                     </div>

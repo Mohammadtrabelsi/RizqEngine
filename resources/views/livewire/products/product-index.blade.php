@@ -1,17 +1,17 @@
 <div>
-    @if (session()->has('success'))
+    @if (Livewire::isLivewireRequest() && session()->has('success'))
         <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-emerald-50 text-emerald-700 border-emerald-200 pr-12 fade show" role="alert">
             {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-    @if (session()->has('info'))
+    @if (Livewire::isLivewireRequest() && session()->has('info'))
         <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200 pr-12 fade show" role="alert">
             {{ session('info') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-    @if (session()->has('warning'))
+    @if (Livewire::isLivewireRequest() && session()->has('warning'))
         <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-amber-50 text-amber-700 border-amber-200 pr-12 fade show" role="alert">
             {{ session('warning') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -226,7 +226,7 @@
                         </div>
                     </div>
                     <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="flex gap-2" role="group">
+                        <div class="flex w-full gap-2" role="group">
                             @can('edit_products')
                                 <a href="{{ route('products.edit', $product->id) }}" class="btn btn-outline btn-sm flex-1" title="Edit">
                                     <i class="bi bi-pencil"></i>

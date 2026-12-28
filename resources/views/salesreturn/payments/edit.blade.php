@@ -48,11 +48,11 @@
                         <div class="mb-4">
                             <label for="payment_method">{{ __('sales.payment_method') }} <span class="text-danger">*</span></label>
                             <select class="form-control" name="payment_method" id="payment_method" required>
-                                <option {{ $saleReturnPayment->payment_method == 'Cash' ? 'selected' : '' }} value="Cash">{{ __('sales.cash') }}</option>
-                                <option {{ $saleReturnPayment->payment_method == 'Credit Card' ? 'selected' : '' }} value="Credit Card">{{ __('sales.credit_card') }}</option>
-                                <option {{ $saleReturnPayment->payment_method == 'Bank Transfer' ? 'selected' : '' }} value="Bank Transfer">{{ __('sales.bank_transfer') }}</option>
-                                <option {{ $saleReturnPayment->payment_method == 'Cheque' ? 'selected' : '' }} value="Cheque">{{ __('sales.cheque') }}</option>
-                                <option {{ $saleReturnPayment->payment_method == 'Other' ? 'selected' : '' }} value="Other">{{ __('sales.other') }}</option>
+                                <option value="Cash" @selected((string) old('payment_method', $saleReturnPayment->payment_method == 'Cash' ? 'Cash' : null) === 'Cash')>{{ __('sales.cash') }}</option>
+                                <option value="Credit Card" @selected((string) old('payment_method', $saleReturnPayment->payment_method == 'Credit Card' ? 'Credit Card' : null) === 'Credit Card')>{{ __('sales.credit_card') }}</option>
+                                <option value="Bank Transfer" @selected((string) old('payment_method', $saleReturnPayment->payment_method == 'Bank Transfer' ? 'Bank Transfer' : null) === 'Bank Transfer')>{{ __('sales.bank_transfer') }}</option>
+                                <option value="Cheque" @selected((string) old('payment_method', $saleReturnPayment->payment_method == 'Cheque' ? 'Cheque' : null) === 'Cheque')>{{ __('sales.cheque') }}</option>
+                                <option value="Other" @selected((string) old('payment_method', $saleReturnPayment->payment_method == 'Other' ? 'Other' : null) === 'Other')>{{ __('sales.other') }}</option>
                             </select>
                         </div>
                     </div>

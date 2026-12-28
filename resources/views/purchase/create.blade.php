@@ -31,7 +31,7 @@
                                             <label for="supplier_id">{{ __('purchase.supplier') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="supplier_id" id="supplier_id" required>
                                                 @foreach(\App\Models\Supplier::all() as $supplier)
-                                                    <option value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
+                                                    <option value="{{ $supplier->id }}" @selected((string) old('supplier_id') === (string) $supplier->id)>{{ $supplier->supplier_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -50,7 +50,7 @@
                                         <label for="warehouse_id">{{ __('warehouses.warehouse') }}</label>
                                         <select class="form-control" name="warehouse_id" id="warehouse_id">
                                             @foreach(\App\Models\Warehouse::active()->orderByDesc('is_default')->get() as $warehouse)
-                                                <option value="{{ $warehouse->id }}" {{ $warehouse->is_default ? 'selected' : '' }}>{{ $warehouse->name }}{{ $warehouse->is_default ? ' ('.__('warehouses.default').')' : '' }}</option>
+                                                <option value="{{ $warehouse->id }}" @selected((string) old('warehouse_id', $warehouse->is_default ? $warehouse->id : null) === (string) $warehouse->id)>{{ $warehouse->name }}{{ $warehouse->is_default ? ' ('.__('warehouses.default').')' : '' }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -64,9 +64,9 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('purchase.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option value="Pending">{{ __('purchase.pending') }}</option>
-                                            <option value="Ordered">{{ __('purchase.ordered') }}</option>
-                                            <option value="Completed">{{ __('purchase.completed') }}</option>
+                                            <option value="Pending" @selected(old('status') === 'Pending')>{{ __('purchase.pending') }}</option>
+                                            <option value="Ordered" @selected(old('status') === 'Ordered')>{{ __('purchase.ordered') }}</option>
+                                            <option value="Completed" @selected(old('status') === 'Completed')>{{ __('purchase.completed') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -75,11 +75,11 @@
                                         <div class="mb-4">
                                             <label for="payment_method">{{ __('purchase.payment_method') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="payment_method" id="payment_method" required>
-                                                <option value="Cash">{{ __('purchase.cash') }}</option>
-                                                <option value="Credit Card">{{ __('purchase.credit_card') }}</option>
-                                                <option value="Bank Transfer">{{ __('purchase.bank_transfer') }}</option>
-                                                <option value="Cheque">{{ __('purchase.cheque') }}</option>
-                                                <option value="Other">{{ __('purchase.other') }}</option>
+                                                <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase.cash') }}</option>
+                                                <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase.credit_card') }}</option>
+                                                <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase.bank_transfer') }}</option>
+                                                <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase.cheque') }}</option>
+                                                <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase.other') }}</option>
                                             </select>
                                         </div>
                                     </div>

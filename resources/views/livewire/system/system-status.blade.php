@@ -1,7 +1,7 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
     <div class="container-fluid">
-        @if (session()->has('success'))
+        @if (Livewire::isLivewireRequest() && session()->has('success'))
             <div class="relative px-5 py-3 mb-4 rounded-md border bg-emerald-50 text-emerald-700 border-emerald-200" role="alert">
                 {{ session('success') }}
             </div>

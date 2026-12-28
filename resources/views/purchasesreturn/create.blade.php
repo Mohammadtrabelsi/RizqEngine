@@ -30,7 +30,7 @@
                                             <label for="supplier_id">{{ __('purchase-returns.supplier') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="supplier_id" id="supplier_id" required>
                                                 @foreach(\App\Models\Supplier::all() as $supplier)
-                                                    <option value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
+                                                    <option value="{{ $supplier->id }}" @selected((string) old('supplier_id') === (string) $supplier->id)>{{ $supplier->supplier_name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -53,9 +53,9 @@
                                     <div class="mb-4">
                                         <label for="status">{{ __('purchase-returns.status') }} <span class="text-danger">*</span></label>
                                         <select class="form-control" name="status" id="status" required>
-                                            <option value="Pending">{{ __('purchase-returns.pending') }}</option>
-                                            <option value="Shipped">{{ __('purchase-returns.shipped') }}</option>
-                                            <option value="Completed">{{ __('purchase-returns.completed') }}</option>
+                                            <option value="Pending" @selected(old('status') === 'Pending')>{{ __('purchase-returns.pending') }}</option>
+                                            <option value="Shipped" @selected(old('status') === 'Shipped')>{{ __('purchase-returns.shipped') }}</option>
+                                            <option value="Completed" @selected(old('status') === 'Completed')>{{ __('purchase-returns.completed') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -64,11 +64,11 @@
                                         <div class="mb-4">
                                             <label for="payment_method">{{ __('purchase-returns.payment_method') }} <span class="text-danger">*</span></label>
                                             <select class="form-control" name="payment_method" id="payment_method" required>
-                                                <option value="Cash">{{ __('purchase-returns.cash') }}</option>
-                                                <option value="Credit Card">{{ __('purchase-returns.credit_card') }}</option>
-                                                <option value="Bank Transfer">{{ __('purchase-returns.bank_transfer') }}</option>
-                                                <option value="Cheque">{{ __('purchase-returns.cheque') }}</option>
-                                                <option value="Other">{{ __('purchase-returns.other') }}</option>
+                                                <option value="Cash" @selected(old('payment_method') === 'Cash')>{{ __('purchase-returns.cash') }}</option>
+                                                <option value="Credit Card" @selected(old('payment_method') === 'Credit Card')>{{ __('purchase-returns.credit_card') }}</option>
+                                                <option value="Bank Transfer" @selected(old('payment_method') === 'Bank Transfer')>{{ __('purchase-returns.bank_transfer') }}</option>
+                                                <option value="Cheque" @selected(old('payment_method') === 'Cheque')>{{ __('purchase-returns.cheque') }}</option>
+                                                <option value="Other" @selected(old('payment_method') === 'Other')>{{ __('purchase-returns.other') }}</option>
                                             </select>
                                         </div>
                                     </div>
