@@ -1,39 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Barcodes</title>
-    <link rel="stylesheet" href="{{ public_path('css/print.css') }}">
+    <title>{{ __('product.barcode') }}</title>
+    <style>
+        body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: #000; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        tr { page-break-inside: avoid; }
+        td { border: 1px dashed #bbb; padding: 10px 6px; text-align: center; vertical-align: middle; overflow: hidden; }
+        td.empty { border: 0; }
+        p { margin: 0; }
+        svg { max-width: 100%; }
+        .name { font-size: 13px; font-weight: bold; margin-bottom: 6px; white-space: nowrap; overflow: hidden; }
+        .code { font-size: 12px; margin-top: 4px; }
+        .price { font-size: 14px; font-weight: bold; margin-top: 4px; }
+    </style>
 </head>
 <body>
-<div class="container">
-    <div class="row">
-        @foreach($labels as $label)
-            <div class="col-xs-3" style="border: 1px solid #dddddd;border-style: dashed;">
-                @if($showName)
-                    <p style="font-size: 15px;color: #000;margin-top: 15px;margin-bottom: 5px;">
-                        {{ $label['name'] }}
-                    </p>
-                @endif
-                <div>
-                    {!! $label['svg'] !!}
-                </div>
-                @if($showCode)
-                    <p style="font-size: 13px;color: #000;margin-bottom: 5px;">
-                        {{ $label['code'] }}
-                    </p>
-                @endif
-                @if($showPrice)
-                    <p style="font-size: 15px;color: #000;font-weight: bold;">
-                        {{ __('product.price') }}: {{ format_currency($label['price']) }}
-                    </p>
-                @endif
-            </div>
-        @endforeach
-    </div>
-</div>
+<table>
+    @foreach(array_chunk($labels, 4) as $row)
+        <tr>
+            @foreach($row as $label)
+                <td>
+                    @if($showName)
+                        <p class="name">{{ $label['name'] }}</p>
+                    @endif
+                    <div>{!! $label['svg'] !!}</div>
+                    @if($showCode)
+                        <p class="code">{{ $label['code'] }}</p>
+                    @endif
+                    @if($showPrice)
+                        <p class="price">{{ __('product.price') }}: {{ format_currency($label['price']) }}</p>
+                    @endif
+                </td>
+            @endforeach
+            @for($i = count($row); $i < 4; $i++)
+                <td class="empty"></td>
+            @endfor
+        </tr>
+    @endforeach
+</table>
 </body>
 </html>

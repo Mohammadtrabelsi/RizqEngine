@@ -1,133 +1,114 @@
-<div>
+<div class="grid min-w-0 grid-cols-1 gap-5">
     @if (session()->has('error'))
-        <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-red-50 text-red-700 border-red-200 pr-12 fade show" role="alert">
-            <div class="alert-body">
-                <span>{{ session('error') }}</span>
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            </div>
+        <div class="rounded-card border border-danger bg-danger-bg px-5 py-3 text-sm text-danger" role="alert">
+            {{ session('error') }}
         </div>
     @endif
     @if (session()->has('message'))
-        <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-amber-50 text-amber-700 border-amber-200 pr-12 fade show" role="alert">
-            <div class="alert-body">
-                <span>{{ session('message') }}</span>
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            </div>
+        <div class="rounded-card border border-warn-border bg-warn-bg px-5 py-3 text-sm text-warn" role="alert">
+            {{ session('message') }}
         </div>
     @endif
 
-    {{-- Explanation of how the barcode is generated --}}
-    <div class="relative px-5 py-3 mb-4 rounded-md border border-transparent bg-indigo-50 text-indigo-700 border-indigo-200">
-        <p class="mb-0 small">{{ __('product.barcode_generation_explanation') }}</p>
-    </div>
-
-    {{-- Products queued for printing --}}
-    <div class="card">
-        <div class="flex-auto p-2">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold">{{ __('product.selected_products') }}</span>
-                @if(!empty($items))
-                    <button wire:click="clearItems" type="button" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-trash"></i> {{ __('product.clear_all') }}
-                    </button>
-                @endif
+    <div class="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        {{-- Products queued for printing --}}
+        <x-report.panel :title="__('product.selected_products')">
+            <div class="overflow-x-auto max-md:p-3">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ __('product.product_name') }}</th>
+                            <th scope="col">{{ __('product.product_code') }}</th>
+                            <th scope="col" class="!text-center">{{ __('product.quantity') }}</th>
+                            <th scope="col"><span class="sr-only">{{ __('general.action') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($items as $productId => $item)
+                            <tr wire:key="barcode-item-{{ $productId }}">
+                                <td class="font-semibold" data-label="{{ __('product.product_name') }}">{{ $item['product']->product_name }}</td>
+                                <td class="font-mono text-body" data-label="{{ __('product.product_code') }}">{{ $item['product']->product_code }}</td>
+                                <td class="!text-center" data-label="{{ __('product.quantity') }}">
+                                    <input wire:model.live="items.{{ $productId }}.quantity"
+                                           class="form-control mx-auto !w-[90px] text-center font-mono" type="number" min="1" max="100"
+                                           aria-label="{{ __('product.quantity') }}">
+                                </td>
+                                <td class="!text-end" data-label="{{ __('general.action') }}">
+                                    <button wire:click="removeItem('{{ $productId }}')" type="button" class="btn btn-ghost btn-sm !text-danger" aria-label="{{ __('app.delete') }}">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="4" class="report-empty">{{ __('general.please-search-and-select-products') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
 
             @if(!empty($items))
-                <ul class="list-group list-group-flush mb-0">
-                    @foreach($items as $productId => $item)
-                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
-                            <div class="flex-grow-1 min-w-0">
-                                <div class="fw-bold text-truncate">{{ $item['product']->product_name }}</div>
-                                <div class="small text-muted"><i class="bi bi-upc-scan"></i> {{ $item['product']->product_code }}</div>
-                            </div>
-                            <input wire:model.live="items.{{ $productId }}.quantity"
-                                   class="form-control w-auto" type="number" min="1" max="100"
-                                   style="max-width: 90px;"
-                                   title="{{ __('product.quantity') }}">
-                            <button wire:click="removeItem('{{ $productId }}')" type="button" class="btn btn-sm btn-outline-danger">
-                                <i class="bi bi-x-lg"></i>
-                            </button>
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                <p class="text-center text-muted mb-0">{{ __('product.no-products-found') }}</p>
-            @endif
-
-            {{-- Label configuration --}}
-            <div class="mt-3">
-                <span class="fw-bold d-block mb-2">{{ __('product.label_configuration') }}</span>
-                <div class="d-flex flex-wrap gap-3">
-                    <div class="form-check">
-                        <input wire:model.live="showName" class="form-check-input" type="checkbox" id="barcode-show-name">
-                        <label class="form-check-label" for="barcode-show-name">{{ __('product.show_name') }}</label>
-                    </div>
-                    <div class="form-check">
-                        <input wire:model.live="showPrice" class="form-check-input" type="checkbox" id="barcode-show-price">
-                        <label class="form-check-label" for="barcode-show-price">{{ __('product.show_price') }}</label>
-                    </div>
-                    <div class="form-check">
-                        <input wire:model.live="showCode" class="form-check-input" type="checkbox" id="barcode-show-code">
-                        <label class="form-check-label" for="barcode-show-code">{{ __('product.show_code') }}</label>
-                    </div>
+                <div class="flex justify-end border-t border-hairline px-5 py-3">
+                    <button wire:click="clearItems" type="button" class="btn btn-ghost btn-sm !text-danger">
+                        <i class="bi bi-trash"></i> {{ __('product.clear_all') }}
+                    </button>
                 </div>
-            </div>
+            @endif
+        </x-report.panel>
 
-            <div class="mt-3">
-                <button wire:click="generateBarcodes" type="button" class="btn btn-primary" @disabled(empty($items))>
-                    <i class="bi bi-upc-scan"></i> {{ __('product.generate-barcodes') }}
+        {{-- Label configuration --}}
+        <section class="rounded-card border border-hairline bg-white">
+            <div class="border-b border-hairline px-5 py-[18px]">
+                <h2 class="m-0 font-display !text-base font-bold">{{ __('product.label_configuration') }}</h2>
+            </div>
+            <div class="grid gap-3 p-[18px]">
+                @foreach(['showName' => 'show_name', 'showPrice' => 'show_price', 'showCode' => 'show_code'] as $property => $key)
+                    <label class="m-0 flex cursor-pointer items-center gap-2 rounded-ctl bg-canvas-2 px-3.5 py-2 text-xs font-semibold text-ink-3">
+                        <input wire:model.live="{{ $property }}" type="checkbox">
+                        {{ __('product.'.$key) }}
+                    </label>
+                @endforeach
+
+                <button wire:click="generateBarcodes" wire:loading.attr="disabled" type="button" class="btn btn-primary mt-2 w-full justify-center" @disabled(empty($items))>
+                    <span wire:loading wire:target="generateBarcodes" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <i wire:loading.remove wire:target="generateBarcodes" class="bi bi-upc-scan"></i>
+                    {{ __('product.generate-barcodes') }}
+                </button>
+
+                <p class="m-0 text-xs font-semibold text-warn">{{ __('product.note') }}: {{ __('product.product_code_must_be_number') }}</p>
+                <p class="m-0 text-xs leading-relaxed text-body">{{ __('product.barcode_generation_explanation') }}</p>
+            </div>
+        </section>
+    </div>
+
+    {{-- Label preview --}}
+    @if(!empty($labels))
+        <section class="rounded-card border border-hairline bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-3">
+                <h2 class="m-0 font-display !text-base font-bold">
+                    {{ __('product.barcode') }} <span class="font-mono text-body">({{ count($labels) }})</span>
+                </h2>
+                <button wire:click="getPdf" wire:loading.attr="disabled" type="button" class="btn btn-primary">
+                    <span wire:loading wire:target="getPdf" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <i wire:loading.remove wire:target="getPdf" class="bi bi-file-earmark-pdf"></i> {{ __('product.download-pdf') }}
                 </button>
             </div>
-        </div>
-    </div>
-
-    <div wire:loading wire:target="generateBarcodes" class="w-100">
-        <div class="d-flex justify-content-center">
-            <div class="spinner-border text-primary" role="status">
-                <span class="sr-only">{{ __('product.loading') }}</span>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-[18px]">
+                @foreach($labels as $label)
+                    {{-- Always white with black ink, so the preview matches the printed label. --}}
+                    <div class="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-ctl border border-dashed border-line-2 bg-[#fff] p-3 text-center text-[#000]">
+                        @if($showName)
+                            <p class="m-0 w-full truncate text-sm font-semibold">{{ $label['name'] }}</p>
+                        @endif
+                        <div class="max-w-full overflow-hidden [&>svg]:h-auto [&>svg]:max-w-full">{!! $label['svg'] !!}</div>
+                        @if($showCode)
+                            <p class="m-0 font-mono text-xs">{{ $label['code'] }}</p>
+                        @endif
+                        @if($showPrice)
+                            <p class="m-0 font-mono text-sm font-semibold">{{ __('product.price') }}: {{ format_currency($label['price']) }}</p>
+                        @endif
+                    </div>
+                @endforeach
             </div>
-        </div>
-    </div>
-
-    @if(!empty($labels))
-        <div class="text-right my-3">
-            <button wire:click="getPdf" wire:loading.attr="disabled" type="button" class="btn btn-primary">
-                <span wire:loading wire:target="getPdf" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                <i wire:loading.remove wire:target="getPdf" class="bi bi-file-earmark-pdf"></i> {{ __('product.download-pdf') }}
-            </button>
-        </div>
-        <div class="card">
-            <div class="flex-auto p-2">
-                <div class="row justify-content-center">
-                    @foreach($labels as $label)
-                        <div class="col-lg-3 col-md-4 col-sm-6 barcode-label">
-                            @if($showName)
-                                <p class="mt-3 mb-1 barcode-label-text">
-                                    {{ $label['name'] }}
-                                </p>
-                            @endif
-                            <div>
-                                {!! $label['svg'] !!}
-                            </div>
-                            @if($showCode)
-                                <p class="barcode-label-text mb-1">
-                                    {{ $label['code'] }}
-                                </p>
-                            @endif
-                            @if($showPrice)
-                                <p class="barcode-label-text">
-                                    {{ __('product.price') }}: {{ format_currency($label['price']) }}
-                                </p>
-                            @endif
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
+        </section>
     @endif
 </div>

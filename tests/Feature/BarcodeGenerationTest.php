@@ -6,11 +6,20 @@ use App\Livewire\Barcode\ProductTable;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Tests\Concerns\SeedsStoreSettings;
 use Tests\TestCase;
 
 class BarcodeGenerationTest extends TestCase
 {
     use RefreshDatabase;
+    use SeedsStoreSettings;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seedStoreSettings();
+    }
 
     public function test_barcodes_are_generated_for_a_numeric_product_code(): void
     {
@@ -45,7 +54,7 @@ class BarcodeGenerationTest extends TestCase
             ->call('productSelected', $product)
             ->call('generateBarcodes')
             ->assertCount('labels', 0)
-            ->assertSessionHas('error');
+            ->assertSee(trans('product.invalid-product-code'));
     }
 
     public function test_label_configuration_defaults_can_be_toggled(): void
