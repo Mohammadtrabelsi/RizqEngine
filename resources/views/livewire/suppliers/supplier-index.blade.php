@@ -1,115 +1,102 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
-<div class="container-fluid">
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-        <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
-            <a href="{{ route('suppliers.create') }}" class="btn btn-primary">
-                {{ __('supplier.create_supplier') }} <i class="bi bi-plus"></i>
-            </a>
-            @can('create_suppliers')
-            <a href="{{ route('suppliers.import') }}" class="btn btn-outline">
-                {{ __('nav.import_suppliers') }} <i class="bi bi-upload"></i>
-            </a>
-            @endcan
-        </div>
-    </div>
-
-    {{-- Filters container --}}
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-            <h5 class="mb-0"><i class="bi bi-funnel text-primary"></i> {{ __('app.filters') }}</h5>
-        </div>
-        <div class="flex-auto p-2">
-            <div class="row align-items-end">
-                <div class="col-12 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('app.search') }}</label>
-                    <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
+    <x-report.page>
+        <x-report.panel :paginator="$suppliers">
+            <div class="flex flex-wrap items-center gap-3 border-b border-hairline px-5 py-[18px]">
+                <div class="min-w-0 max-w-xl flex-1 basis-56">
+                    <input type="search" wire:model.live.debounce.300ms="search" class="report-input w-full"
+                           placeholder="{{ __('app.search') }}" aria-label="{{ __('app.search') }}">
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('supplier.city') }}</label>
-                    <select wire:model.live="city" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
+                <div class="ms-auto flex flex-wrap items-center gap-2">
+                    @can('create_suppliers')
+                        <a href="{{ route('suppliers.import') }}" class="btn btn-outline">
+                            <i class="bi bi-upload"></i> {{ __('nav.import_suppliers') }}
+                        </a>
+                    @endcan
+                    <a href="{{ route('suppliers.create') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i> {{ __('supplier.create_supplier') }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 border-b border-hairline px-5 py-3">
+                <div class="basis-48">
+                    <select wire:model.live="city" class="report-input" aria-label="{{ __('supplier.city') }}">
+                        <option value="">{{ __('supplier.city') }}: {{ __('app.all') }}</option>
                         @foreach($cities as $c)
                             <option value="{{ $c }}">{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('supplier.country') }}</label>
-                    <select wire:model.live="country" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
+                <div class="basis-48">
+                    <select wire:model.live="country" class="report-input" aria-label="{{ __('supplier.country') }}">
+                        <option value="">{{ __('supplier.country') }}: {{ __('app.all') }}</option>
                         @foreach($countries as $c)
                             <option value="{{ $c }}">{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <label class="form-label small text-muted mb-1">{{ __('supplier.tax_identification_number') }}</label>
-                    <select wire:model.live="hasTaxId" class="form-select">
-                        <option value="">{{ __('app.all') }}</option>
-                        <option value="yes">{{ __('app.yes') }}</option>
-                        <option value="no">{{ __('app.no') }}</option>
+                <div class="basis-96 max-w-full">
+                    <select wire:model.live="hasTaxId" class="report-input" aria-label="{{ __('supplier.tax_identification_number') }}">
+                        <option value="">{{ __('supplier.tax_identification_number') }}: {{ __('app.all') }}</option>
+                        <option value="yes">{{ __('supplier.tax_identification_number') }}: {{ __('app.yes') }}</option>
+                        <option value="no">{{ __('supplier.tax_identification_number') }}: {{ __('app.no') }}</option>
                     </select>
                 </div>
-                <div class="col-12 col-lg-6 mb-3">
-                    <button type="button" wire:click="resetFilters" class="btn btn-secondary w-100">
+                @if ($search !== '' || $city !== '' || $country !== '' || $hasTaxId !== '')
+                    <button type="button" wire:click="resetFilters" class="btn btn-outline">
                         <i class="bi bi-x-circle"></i> {{ __('app.reset') }}
                     </button>
-                </div>
+                @endif
             </div>
-        </div>
-    </div>
 
-    <div class="d-flex justify-content-center mb-3">{{ $suppliers->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
-        @forelse($suppliers as $supplier)
-            <div class="col-xl-3 col-lg-4 col-md-6 mb-4" wire:key="supplier-{{ $supplier->id }}">
-                <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl">
-                        <h5 class="mb-0">{{ $supplier->supplier_name }}</h5>
-                    </div>
-                    <div class="position-relative overflow-hidden media-thumb">
-                        @if ($supplier->image_url)
-                            <img src="{{ $supplier->image_url }}" class="w-100 h-100 thumb-cover" alt="{{ $supplier->supplier_name }}">
-                        @else
-                            <div class="d-flex align-items-center justify-content-center w-100 h-100 text-muted">
-                                <i class="bi bi-person-circle thumb-placeholder-icon"></i>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="flex-auto p-2">
-                        <ul class="list-group list-group-flush mb-3">
-                            <li class="list-group-item px-0"><i class="bi bi-envelope"></i> {{ $supplier->supplier_email }}</li>
-                            <li class="list-group-item px-0"><i class="bi bi-telephone"></i> {{ $supplier->supplier_phone }}</li>
-                            @if ($supplier->tax_identification_number)
-                                <li class="list-group-item px-0"><i class="bi bi-receipt"></i> {{ $supplier->tax_identification_number }}</li>
-                            @endif
-                        </ul>
-                    </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="flex w-full gap-2">
-                            @can('edit_suppliers')
-                                <a href="{{ route('suppliers.edit', $supplier->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-pencil"></i></a>
-                            @endcan
-                            @can('show_suppliers')
-                                <a href="{{ route('suppliers.show', $supplier->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
-                            @endcan
-                            @can('delete_suppliers')
-                                <button type="button" class="btn btn-outline-danger btn-sm flex-1" wire:click="delete({{ $supplier->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
-                            @endcan
-                        </div>
-                    </div>
-                </div>
+            <div class="overflow-x-auto max-md:p-3">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ __('supplier.supplier_name') }}</th>
+                            <th scope="col">{{ __('supplier.supplier_email') }}</th>
+                            <th scope="col">{{ __('supplier.supplier_phone') }}</th>
+                            <th scope="col">{{ __('supplier.tax_identification_number') }}</th>
+                            <th scope="col" class="text-end"><span class="sr-only">{{ __('app.actions') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($suppliers as $supplier)
+                            <tr wire:key="supplier-{{ $supplier->id }}">
+                                <td class="font-semibold" data-label="{{ __('supplier.supplier_name') }}">
+                                    <div class="flex items-center gap-3">
+                                        @if ($supplier->image_url)
+                                            <img src="{{ $supplier->image_url }}" class="size-9 shrink-0 rounded-full border border-hairline object-cover" alt="">
+                                        @else
+                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent" aria-hidden="true"><i class="bi bi-truck"></i></span>
+                                        @endif
+                                        <span>{{ $supplier->supplier_name }}</span>
+                                    </div>
+                                </td>
+                                <td class="break-all" data-label="{{ __('supplier.supplier_email') }}">{{ $supplier->supplier_email }}</td>
+                                <td class="font-mono" data-label="{{ __('supplier.supplier_phone') }}">{{ $supplier->supplier_phone }}</td>
+                                <td class="font-mono text-ink-3" data-label="{{ __('supplier.tax_identification_number') }}">{{ $supplier->tax_identification_number ?: '—' }}</td>
+                                <td class="text-end">
+                                    <div class="inline-flex gap-2">
+                                        @can('show_suppliers')
+                                            <a href="{{ route('suppliers.show', $supplier->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('supplier.details') }}"><i class="bi bi-eye"></i></a>
+                                        @endcan
+                                        @can('edit_suppliers')
+                                            <a href="{{ route('suppliers.edit', $supplier->id) }}" class="btn btn-outline btn-sm" aria-label="{{ __('app.edit') }}"><i class="bi bi-pencil"></i></a>
+                                        @endcan
+                                        @can('delete_suppliers')
+                                            <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $supplier->id }})" wire:confirm="{{ __('app.are_you_sure') }}" aria-label="{{ __('app.delete') }}"><i class="bi bi-trash"></i></button>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="5" class="report-empty">{{ __('supplier.no_suppliers_found') }}</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        @empty
-            <div class="col-12">
-                <div class="card"><div class="flex-auto p-2 text-center text-muted">{{ __('supplier.no_suppliers_found') }}</div></div>
-            </div>
-        @endforelse
-    </div>
-
-    <div class="d-flex justify-content-center">
-        {{ $suppliers->links('pagination::bootstrap-5') }}
-    </div>
-</div>
+        </x-report.panel>
+    </x-report.page>
 </div>
