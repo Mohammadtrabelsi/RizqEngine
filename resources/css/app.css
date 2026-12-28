@@ -2141,6 +2141,7 @@ hr { display: none; }
 /* Scrollable nav area */
 .app-sidebar-nav {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 0.4rem 0.6rem 1rem;
     scrollbar-width: thin;
@@ -2280,6 +2281,9 @@ hr { display: none; }
     margin-top: 2px;
     margin-bottom: 4px;
 }
+/* A section holding nested groups must fit all of them expanded. */
+.app-sidebar-sublist--grouped.is-open { max-height: 70rem; }
+.app-sidebar-subtoggle { display: flex; align-items: center; }
 .app-sidebar-sublink {
     display: block;
     padding: 0.4rem 0.6rem;
@@ -2303,36 +2307,6 @@ hr { display: none; }
     color: #ffffff;
     font-weight: 600;
     box-shadow: 0 4px 12px rgba(79, 57, 224, 0.35);
-}
-
-/* Shift card pinned to the bottom of the sidebar (matches the dashboard). */
-.app-sidebar-shift {
-    margin: 0 0.75rem 0.9rem;
-    padding: 0.85rem 0.9rem;
-    border-radius: var(--radius-ctl);
-    background: var(--color-ink-2);
-    flex: 0 0 auto;
-}
-.app-sidebar-shift-label {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
-}
-.app-sidebar-shift-time {
-    margin: 0.35rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.94rem;
-    font-weight: 600;
-    color: #ffffff;
-}
-.app-sidebar-shift-meta {
-    margin: 0.2rem 0 0;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.6);
 }
 
 /* Backdrop for mobile off-canvas */
@@ -2644,7 +2618,6 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
     line-height: 1.55;
 }
 
-
 /* -------------------------------------------------------------------------
  * Report screens — filter fields and data tables in the dashboard's style.
  * ---------------------------------------------------------------------- */
@@ -2827,22 +2800,6 @@ ul:not(.app-topnav-list):not(.app-subnav-list):not(.dropdown-menu):not(.paginati
     background: rgba(124, 92, 255, 0.9);
     box-shadow: var(--aurora-glow);
 }
-
-.app-sidebar-shift {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--aurora-ring);
-    border-radius: 8px;
-    position: relative;
-    overflow: hidden;
-}
-.app-sidebar-shift::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(80% 120% at 100% 0%, rgba(124, 92, 255, 0.28) 0%, transparent 60%);
-    pointer-events: none;
-}
-.app-sidebar-shift-label { color: #b6a6ff; }
 
 /* -------------------------------------------------------------------------
  * NAVBAR — frosted glass sticky header

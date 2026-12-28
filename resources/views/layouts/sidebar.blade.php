@@ -299,23 +299,20 @@
                     <span class="app-sidebar-link-group"><i class="bi bi-bar-chart-line"></i> <span>{{ __('nav.reports') }}</span></span>
                     <i class="bi bi-chevron-down app-sidebar-caret"></i>
                 </button>
-                <ul class="app-sidebar-sublist {{ $inReports ? 'is-open' : '' }}">
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('periodic-summary-report.index') ? 'is-active' : '' }}" href="{{ route('periodic-summary-report.index') }}">{{ __('menu.periodic-summary-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('benefit-report.index') ? 'is-active' : '' }}" href="{{ route('benefit-report.index') }}">{{ __('menu.benefit-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('profit-loss-report.index') ? 'is-active' : '' }}" href="{{ route('profit-loss-report.index') }}">{{ __('menu.profit-loss-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('payments-report.index') ? 'is-active' : '' }}" href="{{ route('payments-report.index') }}">{{ __('menu.payments-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('sales-report.index') ? 'is-active' : '' }}" href="{{ route('sales-report.index') }}">{{ __('menu.sales-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('purchases-report.index') ? 'is-active' : '' }}" href="{{ route('purchases-report.index') }}">{{ __('menu.purchases-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('sales-return-report.index') ? 'is-active' : '' }}" href="{{ route('sales-return-report.index') }}">{{ __('menu.sales-return-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('purchases-return-report.index') ? 'is-active' : '' }}" href="{{ route('purchases-return-report.index') }}">{{ __('menu.purchases-return-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('inventory-valuation-report.index') ? 'is-active' : '' }}" href="{{ route('inventory-valuation-report.index') }}">{{ __('menu.inventory-valuation-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('low-stock-report.index') ? 'is-active' : '' }}" href="{{ route('low-stock-report.index') }}">{{ __('menu.low-stock-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('high-stock-report.index') ? 'is-active' : '' }}" href="{{ route('high-stock-report.index') }}">{{ __('menu.high-stock-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('stock-movement-report.index') ? 'is-active' : '' }}" href="{{ route('stock-movement-report.index') }}">{{ __('menu.stock-movement-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('product-movement-report.index') ? 'is-active' : '' }}" href="{{ route('product-movement-report.index') }}">{{ __('menu.product-movement-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('vat-return-report.index') ? 'is-active' : '' }}" href="{{ route('vat-return-report.index') }}">{{ __('menu.vat-return-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('expense-by-vehicle-report.index') ? 'is-active' : '' }}" href="{{ route('expense-by-vehicle-report.index') }}">{{ __('menu.expense-by-vehicle-report') }}</a></li>
-                    <li><a class="app-sidebar-sublink {{ request()->routeIs('expense-by-driver-report.index') ? 'is-active' : '' }}" href="{{ route('expense-by-driver-report.index') }}">{{ __('menu.expense-by-driver-report') }}</a></li>
+                <ul class="app-sidebar-sublist app-sidebar-sublist--grouped {{ $inReports ? 'is-open' : '' }}">
+                    @foreach ($reportGroups as $group => $reports)
+                        <li>
+                            <button type="button" class="app-sidebar-sublink app-sidebar-toggle app-sidebar-subtoggle {{ request()->routeIs(...array_map(fn ($report) => $report.'.index', $reports)) ? 'is-open' : '' }}" data-toggle="submenu" aria-expanded="{{ request()->routeIs(...array_map(fn ($report) => $report.'.index', $reports)) ? 'true' : 'false' }}">
+                                <span>{{ __('menu.report-groups.'.$group) }}</span>
+                                <i class="bi bi-chevron-down app-sidebar-caret"></i>
+                            </button>
+                            <ul class="app-sidebar-sublist {{ request()->routeIs(...array_map(fn ($report) => $report.'.index', $reports)) ? 'is-open' : '' }}">
+                                @foreach ($reports as $report)
+                                    <li><a class="app-sidebar-sublink {{ request()->routeIs($report.'.index') ? 'is-active' : '' }}" href="{{ route($report.'.index') }}">{{ __('menu.'.$report) }}</a></li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @endforeach
                 </ul>
             </li>
             @endcan
@@ -369,11 +366,5 @@
             </li>
         </ul>
     </nav>
-
-    <div class="app-sidebar-shift">
-        <p class="app-sidebar-shift-label">{{ __('dash.shift_open') }}</p>
-        <p class="app-sidebar-shift-time">08:12 — {{ __('dash.now') }}</p>
-        <p class="app-sidebar-shift-meta">{{ __('dash.register_role', ['register' => '01', 'role' => auth()->user()->role_label]) }}</p>
-    </div>
 </aside>
 <div class="app-sidebar-backdrop d-lg-none" data-toggle="collapse" data-target="#app-sidebar"></div>

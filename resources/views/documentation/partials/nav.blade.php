@@ -5,10 +5,10 @@
 --}}
 @php($current = $current ?? null)
 
-<nav aria-label="{{ __('documentation.in_this_guide') }}" class="space-y-6">
+<nav aria-label="{{ __('documentation.in_this_guide') }}" class="space-y-5">
     <a href="{{ route('documentation.index') }}"
        @class([
-           'flex items-center gap-2 text-sm font-medium',
+           'flex items-center gap-2.5 px-3 text-sm font-semibold no-underline',
            'text-accent' => is_null($current),
            'text-muted hover:text-accent' => ! is_null($current),
        ])>
@@ -18,16 +18,16 @@
 
     @foreach ($navGroups as $group)
         <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-3">
+            <p class="mb-2 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-micro text-body">
                 {{ $group['label'] }}
             </p>
-            <ul class="space-y-0.5">
+            <ul class="m-0 list-none space-y-0.5 p-0">
                 @foreach ($group['sections'] as $section)
                     @php($active = $current === $section['key'])
                     <li>
                         <a href="{{ route('documentation.show', $section['key']) }}"
                            @class([
-                               'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
+                               'flex items-center gap-2.5 rounded-ctl px-3 py-2 text-[13px] no-underline transition-colors',
                                'bg-accent-light font-semibold text-accent' => $active,
                                'text-ink hover:bg-canvas-2' => ! $active,
                            ])

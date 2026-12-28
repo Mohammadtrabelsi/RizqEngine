@@ -65,4 +65,10 @@ return [
     'vehicles' => 'المركبات',
     'expense-by-vehicle-report' => 'المصاريف حسب المركبة',
     'expense-by-driver-report' => 'المصاريف حسب السائق',
+    'report-groups' => [
+        'financial' => 'المالية',
+        'trade' => 'المبيعات والمشتريات',
+        'stock' => 'المخزون',
+        'expenses' => 'المصاريف',
+    ],
 ];

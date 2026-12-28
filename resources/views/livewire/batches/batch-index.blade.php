@@ -1,49 +1,50 @@
 {{-- Full-page Livewire component: single root, shell provides chrome. --}}
 <div>
     <div class="container-fluid">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-            <div class="min-w-0 flex-1 basis-56 max-w-xl">
-                <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="{{ __('app.search') }}">
-            </div>
-            <div class="flex flex-wrap items-center justify-end gap-2 ms-auto">
+        <x-ui.card :padding="false">
+            <x-slot:header>
+                <label class="relative !m-0 min-w-0 flex-1 basis-56">
+                    <span class="sr-only">{{ __('app.search') }}</span>
+                    <i class="bi bi-search absolute start-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+                    <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('app.search') }}"
+                           class="h-11 w-full rounded-control border border-line-2 bg-surface ps-9 pe-3 text-sm text-ink placeholder:text-muted">
+                </label>
                 @can('create_batches')
                     <a href="{{ route('batches.create') }}" class="btn btn-primary">
-                        {{ __('batches.add_batch') }} <i class="bi bi-plus"></i>
+                        <i class="bi bi-plus-lg"></i> {{ __('batches.add_batch') }}
                     </a>
                 @endcan
-            </div>
-        </div>
+            </x-slot:header>
 
-        <div class="card border-0 shadow-sm">
-            <div class="flex-auto p-2 block w-full overflow-x-auto">
-                <table class="w-full mb-4 text-slate-900 border-collapse [&_tbody_tr:hover]:bg-slate-50 align-middle">
-                    <thead>
+            <div class="block w-full overflow-x-auto">
+                <table class="w-full border-collapse text-sm text-ink [&_td]:px-5 [&_td]:py-3 [&_th]:px-5 [&_th]:py-3 align-middle">
+                    <thead class="border-b border-line text-xs font-semibold uppercase text-muted">
                         <tr>
-                            <th>{{ __('batches.batch_number') }}</th>
-                            <th>{{ __('batches.product') }}</th>
+                            <th class="text-start">{{ __('batches.batch_number') }}</th>
+                            <th class="text-start">{{ __('batches.product') }}</th>
                             <th class="text-end">{{ __('batches.quantity') }}</th>
-                            <th>{{ __('batches.manufactured_date') }}</th>
-                            <th>{{ __('batches.expiry_date') }}</th>
-                            <th></th>
+                            <th class="text-start">{{ __('batches.manufactured_date') }}</th>
+                            <th class="text-start">{{ __('batches.expiry_date') }}</th>
+                            <th class="text-end"></th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="divide-y divide-line">
                         @forelse($batches as $batch)
-                            <tr wire:key="batch-{{ $batch->id }}" class="{{ $batch->is_expired ? 'table-danger' : '' }}">
-                                <td>{{ $batch->batch_number }}</td>
-                                <td>{{ $batch->product?->product_name }} <small class="text-muted">{{ $batch->product?->product_code }}</small></td>
-                                <td class="text-end">{{ $batch->quantity }}</td>
-                                <td>{{ $batch->manufactured_date?->format('Y-m-d') ?: '—' }}</td>
-                                <td>
+                            <tr wire:key="batch-{{ $batch->id }}" class="{{ $batch->is_expired ? 'bg-tone-danger-soft' : 'hover:bg-surface-2' }}">
+                                <td class="font-mono font-semibold whitespace-nowrap">{{ $batch->batch_number }}</td>
+                                <td class="font-medium">{{ $batch->product?->product_name }} <span class="font-mono text-xs text-muted">{{ $batch->product?->product_code }}</span></td>
+                                <td class="text-end font-mono font-semibold">{{ $batch->quantity }}</td>
+                                <td class="whitespace-nowrap text-muted">{{ $batch->manufactured_date?->format('Y-m-d') ?: '—' }}</td>
+                                <td class="whitespace-nowrap">
                                     {{ $batch->expiry_date?->format('Y-m-d') ?: '—' }}
                                     @if($batch->is_expired)
-                                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-danger">{{ __('batches.expired') }}</span>
+                                        <x-ui.tone-badge tone="danger" class="!bg-surface">{{ __('batches.expired') }}</x-ui.tone-badge>
                                     @endif
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end whitespace-nowrap">
                                     <div class="btn-group">
                                         @can('edit_batches')
-                                            <a href="{{ route('batches.edit', $batch) }}" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i></a>
+                                            <a href="{{ route('batches.edit', $batch) }}" class="btn btn-outline btn-sm" aria-label="{{ __('batches.edit_batch') }}"><i class="bi bi-pencil"></i></a>
                                         @endcan
                                         @can('delete_batches')
                                             <button type="button" class="btn btn-outline-danger btn-sm" wire:click="delete({{ $batch->id }})" wire:confirm="{{ __('app.are_you_sure') }}"><i class="bi bi-trash"></i></button>
@@ -52,12 +53,17 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="text-center text-muted">{{ __('batches.no_batches_found') }}</td></tr>
+                            <tr>
+                                <td colspan="6" class="!py-12 text-center text-muted">
+                                    <i class="bi bi-box-seam block text-3xl mb-2" aria-hidden="true"></i>
+                                    {{ __('batches.no_batches_found') }}
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-ui.card>
 
         <div class="d-flex justify-content-center mt-3">{{ $batches->links('pagination::bootstrap-5') }}</div>
     </div>

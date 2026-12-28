@@ -38,43 +38,35 @@
     </div>
 
     <div class="d-flex justify-content-center mb-3">{{ $activities->links('pagination::bootstrap-5') }}</div>
-    <div class="row">
-        @forelse($activities as $activity)
-            <div class="col-xl-4 col-lg-6 mb-4" wire:key="activity-{{ $activity->id }}">
-                <div class="card h-100">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-semibold text-slate-900 rounded-t-xl d-flex justify-content-between align-items-center">
-                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $this->eventBadge($activity->event) }}">{{ $activity->event ?? 'n/a' }}</span>
-                        <small class="text-muted">{{ $activity->created_at->format('d M, Y H:i') }}</small>
-                    </div>
-                    <div class="flex-auto p-2">
-                        <p class="mb-2">{{ $activity->description }}</p>
-                        <ul class="list-group list-group-flush mb-3">
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>Module</span><span>{{ $activity->log_name }}</span></li>
-                            <li class="list-group-item d-flex justify-content-between px-0">
-                                <span>Subject</span>
-                                <span>
-                                    @if($activity->subject_type)
-                                        <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline bg-slate-100 text-slate-600">{{ \Illuminate\Support\Str::headline(class_basename($activity->subject_type)) }} #{{ $activity->subject_id }}</span>
-                                    @else
-                                        <span class="text-muted">&mdash;</span>
-                                    @endif
-                                </span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between px-0"><span>User</span><span>{{ $activity->causer->name ?? 'System' }}</span></li>
-                        </ul>
-                    </div>
-                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center">
-                        <div class="flex w-full gap-2">
-                            <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm flex-1"><i class="bi bi-eye"></i></a>
+    <div class="card border-0 shadow-sm mb-4">
+        <ul class="list-group list-group-flush">
+            @forelse($activities as $activity)
+                <li class="list-group-item py-3" wire:key="activity-{{ $activity->id }}">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <div class="mb-1">
+                                <span class="inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold leading-none text-center whitespace-nowrap align-baseline {{ $this->eventBadge($activity->event) }}">{{ $activity->event ?? 'n/a' }}</span>
+                                <span class="fw-bold">{{ $activity->description }}</span>
+                            </div>
+                            <div><span class="text-muted">{{ __('activitylog.module') }}:</span> {{ $activity->log_name }}</div>
+                            <div>
+                                <span class="text-muted">{{ __('activitylog.subject') }}:</span>
+                                @if($activity->subject_type)
+                                    {{ \Illuminate\Support\Str::headline(class_basename($activity->subject_type)) }} #{{ $activity->subject_id }}
+                                @else
+                                    &mdash;
+                                @endif
+                            </div>
+                            <div><span class="text-muted">{{ __('activitylog.performed_by') }}:</span> {{ $activity->causer->name ?? 'System' }}</div>
+                            <div><span class="text-muted">{{ __('activitylog.date_time') }}:</span> {{ $activity->created_at->format('d M, Y H:i') }}</div>
                         </div>
+                        <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm" title="{{ __('activitylog.activity_details') }}"><i class="bi bi-eye"></i></a>
                     </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-12">
-                <div class="card"><div class="flex-auto p-2 text-center text-muted">{{ __('activitylog.no_activity_logs') }}</div></div>
-            </div>
-        @endforelse
+                </li>
+            @empty
+                <li class="list-group-item text-center text-muted">{{ __('activitylog.no_activity_logs') }}</li>
+            @endforelse
+        </ul>
     </div>
 
     <div class="d-flex justify-content-center">

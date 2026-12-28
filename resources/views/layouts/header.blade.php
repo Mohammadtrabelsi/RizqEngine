@@ -146,6 +146,7 @@
                 <div class="border-b border-hairline px-4 py-3.5">
                     <p class="truncate text-sm font-bold">{{ auth()->user()->name }}</p>
                     <p class="truncate text-[12.5px] text-body">{{ auth()->user()->email }}</p>
+                    <p class="mt-1 truncate font-mono text-[11.5px] text-muted">{{ __('dash.register_role', ['register' => '01', 'role' => auth()->user()->role_label]) }}</p>
                 </div>
                 <div class="p-1.5">
                     <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 rounded-ctl px-3 py-2.5 text-[13.5px] font-medium text-ink-3 transition-colors hover:bg-canvas hover:text-ink">
