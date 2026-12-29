@@ -2,7 +2,7 @@
 <div class="grid min-h-screen grid-cols-1 lg:grid-cols-[1.1fr_1fr]">
     <div class="hidden flex-col justify-between overflow-hidden bg-ink px-16 py-14 text-white lg:flex">
         <div class="flex items-center gap-3">
-            <x-logo-mark tone="dark" />
+            <x-logo-mark />
             <span class="font-display text-lg font-bold">RizqEngine</span>
         </div>
 

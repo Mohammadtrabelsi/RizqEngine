@@ -27,7 +27,7 @@
     <nav class="lp-nav bg-white border-bottom border-slate-200">
         <div class="lp-wrap lp-nav__inner">
             <a class="lp-brand font-weight-bold text-slate-900" href="{{ route('welcome') }}">
-                <x-logo :size="22" :sw="8" stroke="#0f172a" accent="#4f46e5" />
+                <x-logo :size="22" />
                 RizqEngine
             </a>
             <div class="lp-nav__links">
@@ -54,7 +54,7 @@
         <div class="lp-hero__media">
             <div class="lp-shot bg-white border rounded-lg shadow-sm">
                 <div class="d-flex flex-column align-items-center gap-2 p-4 text-center">
-                    <x-logo :size="48" :sw="6" stroke="#0f172a" accent="#4f46e5" />
+                    <x-logo :size="48" />
                     <span class="fw-semibold text-indigo-600 fs-5 mt-2">RizqEngine Operations Control</span>
                     <span class="text-slate-500 small">Real-Time Till & Inventory Engine</span>
                 </div>
@@ -71,7 +71,7 @@
         <div class="lp-features">
             @foreach($features as $f)
                 <div class="card lp-feature bg-white border rounded-lg shadow-sm">
-                    <span class="lp-feature__icon rounded p-2"><x-logo :size="22" :sw="8" stroke="#0f172a" accent="#4f46e5" /></span>
+                    <span class="lp-feature__icon rounded p-2"><x-logo :size="22" /></span>
                     <h3 class="text-slate-900 mt-2">{{ $f['title'] }}</h3>
                     <p class="text-slate-600 mb-0 small">{{ $f['desc'] }}</p>
                 </div>

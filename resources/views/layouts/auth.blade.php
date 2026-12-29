@@ -31,7 +31,7 @@
             @if($clientLogo = client_logo_url())
                 <img src="{{ $clientLogo }}" alt="{{ settings()->client_name ?? 'Client logo' }}" class="h-[26px] w-auto object-contain">
             @endif
-            <x-logo-mark tone="dark" />
+            <x-logo-mark />
             <span class="font-display text-lg font-bold">{{ settings()->client_name ?? 'RizqEngine' }}</span>
         </a>
 
