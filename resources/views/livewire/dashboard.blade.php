@@ -154,5 +154,84 @@
                     @endif
                 </section>
             </div>
+
+            {{-- 5. Products --}}
+            @can('access_products')
+                <h2 class="mt-4 font-display text-lg font-bold">{{ __('dash.products.title') }}</h2>
+
+                <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+                    <x-kpi-card :label="__('dash.products.total')" :value="$this->formatInt($this->productSummary['total'])"
+                                :footer="__('dash.products.units', ['count' => $this->formatInt($this->productSummary['units'])])" />
+                    <x-kpi-card :label="__('dash.products.cost_value')" :value="$this->money($this->productSummary['cost_value'])"
+                                :footer="__('dash.products.cost_value_note')" />
+                    <x-kpi-card :label="__('dash.products.retail_value')" :value="$this->money($this->productSummary['retail_value'])"
+                                :footer="__('dash.products.potential_margin', ['amount' => $this->money($this->productSummary['retail_value'] - $this->productSummary['cost_value'])])" />
+                    <x-kpi-card :label="__('dash.products.expiring')" :value="$this->formatInt($this->productSummary['expiring'])"
+                                :footer="__('dash.products.expired', ['count' => $this->productSummary['expired']])" />
+                </div>
+
+                <div class="grid gap-4 xl:grid-cols-3">
+                    <section class="rounded-card border border-hairline bg-white p-5">
+                        <h3 class="font-display text-base font-bold">{{ __('dash.products.stock_health') }}</h3>
+                        @foreach (\App\Enums\StockStatus::cases() as $status)
+                            @php($count = $this->stockHealth[$status->value])
+                            @php($share = $this->productSummary['total'] > 0 ? round($count / $this->productSummary['total'] * 100) : 0)
+                            <div class="mt-4">
+                                <div class="flex items-baseline justify-between gap-3 text-sm">
+                                    <span class="font-semibold">{{ __('dash.products.status.'.$status->value) }}</span>
+                                    <span class="font-mono font-semibold">{{ $this->formatInt($count) }} <span class="text-muted">· {{ $share }}%</span></span>
+                                </div>
+                                <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-canvas-2">
+                                    <div @class([
+                                        'h-full rounded-full',
+                                        'bg-danger' => $status === \App\Enums\StockStatus::OutOfStock,
+                                        'bg-warn' => $status === \App\Enums\StockStatus::LowStock,
+                                        'bg-ok' => $status === \App\Enums\StockStatus::InStock,
+                                        'bg-accent' => $status === \App\Enums\StockStatus::HighStock,
+                                    ]) style="width: {{ $share }}%"></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </section>
+
+                    <x-dash.ranking :title="__('dash.products.top')" :rows="$this->topProducts" :money="$this->money(...)" note="dash.note.units_sold" />
+                    <x-dash.ranking :title="__('dash.products.by_category')" :rows="$this->categoryValue" :money="$this->money(...)" note="dash.note.products" />
+                </div>
+            @endcan
+
+            {{-- 6. Suppliers --}}
+            @can('access_suppliers')
+                <h2 class="mt-4 font-display text-lg font-bold">{{ __('dash.suppliers.title') }}</h2>
+
+                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <x-kpi-card :label="__('dash.suppliers.total')" :value="$this->formatInt($this->supplierSummary['total'])"
+                                :footer="__('dash.suppliers.active', ['count' => $this->supplierSummary['active']])" />
+                    <x-kpi-card :label="__('dash.suppliers.purchases')" :value="$this->money($this->supplierSummary['purchases_total'])"
+                                :footer="__('dash.note.purchases', ['count' => $this->supplierSummary['purchases_count']])" />
+                    <x-kpi-card :label="__('dash.supplier_debt')" :value="$this->money($this->supplierDebt)"
+                                :footer="__('dash.all_time')" />
+                </div>
+
+                <div class="grid gap-4 xl:grid-cols-2">
+                    <x-dash.ranking :title="__('dash.suppliers.top')" :rows="$this->topSuppliers" :money="$this->money(...)" note="dash.note.purchases" />
+                    <x-dash.ranking :title="__('dash.suppliers.balances')" :rows="$this->supplierBalances" :money="$this->money(...)" note="dash.note.unpaid" />
+                </div>
+            @endcan
+
+            {{-- 7. Customers --}}
+            @can('access_customers')
+                <h2 class="mt-4 font-display text-lg font-bold">{{ __('dash.customers.title') }}</h2>
+
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <x-kpi-card :label="__('dash.customers.total')" :value="$this->formatInt($this->customerSummary['total'])" />
+                    <x-kpi-card :label="__('dash.customers.new')" :value="$this->formatInt($this->customerSummary['new'])" />
+                    <x-kpi-card :label="__('dash.customers.active')" :value="$this->formatInt($this->customerSummary['active'])" />
+                </div>
+
+                <div class="grid gap-4 xl:grid-cols-2">
+                    <x-dash.ranking :title="__('dash.customers.top')" :rows="$this->topCustomers" :money="$this->money(...)" note="dash.note.sales" />
+                    <x-dash.ranking :title="__('dash.customers.balances')" :rows="$this->customerBalances" :money="$this->money(...)" note="dash.note.unpaid" />
+                </div>
+            @endcan
         </div>
 </div>

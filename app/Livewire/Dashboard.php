@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Services\CatalogStatsService;
 use App\Services\DashboardService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -265,6 +266,87 @@ class Dashboard extends Component
     public function restockQueue(): Collection
     {
         return $this->dashboard()->restockQueue();
+    }
+
+    /** @return array{total: int, units: int, cost_value: float, retail_value: float, expired: int, expiring: int} */
+    #[Computed]
+    public function productSummary(): array
+    {
+        return $this->catalog()->productSummary();
+    }
+
+    /** @return array<string, int> */
+    #[Computed]
+    public function stockHealth(): array
+    {
+        return $this->catalog()->stockHealth();
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function topProducts(): Collection
+    {
+        return $this->catalog()->topProducts($this->dates());
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function categoryValue(): Collection
+    {
+        return $this->catalog()->stockValueByCategory();
+    }
+
+    /** @return array{total: int, active: int, purchases_total: float, purchases_count: int} */
+    #[Computed]
+    public function supplierSummary(): array
+    {
+        return $this->catalog()->supplierSummary($this->dates());
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function topSuppliers(): Collection
+    {
+        return $this->catalog()->topSuppliers($this->dates());
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function supplierBalances(): Collection
+    {
+        return $this->catalog()->supplierBalances();
+    }
+
+    /** @return array{total: int, new: int, active: int} */
+    #[Computed]
+    public function customerSummary(): array
+    {
+        return $this->catalog()->customerSummary($this->dates());
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function topCustomers(): Collection
+    {
+        return $this->catalog()->topCustomers($this->dates());
+    }
+
+    /** @return Collection<int, array{name: string, amount: float, count: int}> */
+    #[Computed]
+    public function customerBalances(): Collection
+    {
+        return $this->catalog()->customerBalances();
+    }
+
+    /** @return array{0: string, 1: string} The selected dates, in order. */
+    protected function dates(): array
+    {
+        return $this->from > $this->to ? [$this->to, $this->from] : [$this->from, $this->to];
+    }
+
+    protected function catalog(): CatalogStatsService
+    {
+        return app(CatalogStatsService::class);
     }
 
     public function money(float|int $value): string
