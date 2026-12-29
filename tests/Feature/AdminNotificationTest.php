@@ -122,12 +122,12 @@ class AdminNotificationTest extends TestCase
 
         $this->get(route('notifications.index'))
             ->assertSee(__('app.all-clear'))
-            ->assertDontSee(__('app.all-good'));
+            ->assertDontSee(__('app.no-notifications'));
 
         $this->post(route('notifications.read-all'))->assertRedirect();
 
         $this->get(route('notifications.index'))
             ->assertDontSee(__('app.all-clear'))
-            ->assertSee(__('app.all-good'));
+            ->assertSee(__('app.no-notifications'));
     }
 }
