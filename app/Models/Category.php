@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\HasDefaultTranslations;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
@@ -22,8 +24,19 @@ use Spatie\Translatable\HasTranslations;
  * @property bool $is_active
  * @property-read string $image_url URL of the category image, or the configured fallback.
  */
-class Category extends Model implements HasMedia
+class Category extends Model implements Completable, HasMedia
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'category_code' => [],
+            'category_name' => [],
+        ];
+    }
+
     use HasDefaultTranslations, HasFactory, HasTranslations, InteractsWithMedia, RecordsActivity, TracksUserActions;
 
     protected $guarded = [];

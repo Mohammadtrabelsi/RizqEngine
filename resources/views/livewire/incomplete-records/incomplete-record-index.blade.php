@@ -1,10 +1,13 @@
-@php($singular = \Illuminate\Support\Str::singular($type))
+@php($definition = \App\Services\IncompleteRecordService::TYPES[$type])
 
 <div class="px-5 pb-12 pt-5 lg:px-8">
     <p class="mb-3 text-sm text-body">{{ __('completeness.hint') }}</p>
 
+    <livewire:incomplete-records.data-check />
+
     <div class="mb-4 flex flex-wrap items-center gap-1 rounded-ctl border border-hairline bg-white p-1">
-        @foreach ($counts as $key => $count)
+        {{-- Only types with something to complete, plus the open tab. --}}
+        @foreach (array_filter($counts, fn ($count, $key) => $count > 0 || $key === $type, ARRAY_FILTER_USE_BOTH) as $key => $count)
             <button type="button" wire:click="show('{{ $key }}')" aria-pressed="{{ $type === $key ? 'true' : 'false' }}"
                     @class([
                         'rounded-ctl px-4 py-2 text-sm font-semibold transition-colors',
@@ -20,15 +23,15 @@
         @forelse ($records as $record)
             <div wire:key="{{ $type }}-{{ $record->id }}" class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3">
                 <div class="min-w-0">
-                    <p class="truncate text-[13.5px] font-semibold">{{ $record->getAttribute($singular.'_name') }}</p>
+                    <p class="truncate text-[13.5px] font-semibold">{{ $record->getAttribute($definition['label']) ?: '#'.$record->id }}</p>
                     <div class="mt-1 flex flex-wrap gap-1">
                         @foreach ($record->missingFields() as $field)
                             <span class="rounded-full bg-warn-bg px-2 py-0.5 text-[11.5px] font-semibold text-warn">{{ __('completeness.fields.'.$field) }}</span>
                         @endforeach
                     </div>
                 </div>
-                @can('edit_'.$type)
-                    <a href="{{ route($type.'.edit', $record->id) }}" class="btn btn-primary btn-sm">
+                @can($definition['can'])
+                    <a href="{{ \App\Services\IncompleteRecordService::url($type, $record) }}" class="btn btn-primary btn-sm">
                         <i class="bi bi-pencil"></i> {{ __('completeness.complete') }}
                     </a>
                 @endcan

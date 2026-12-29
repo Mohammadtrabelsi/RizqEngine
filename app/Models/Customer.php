@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
 use App\Traits\ChecksCompleteness;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
@@ -23,7 +24,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property string|null $iban
  * @property string|null $note
  */
-class Customer extends Model implements HasMedia
+class Customer extends Model implements Completable, HasMedia
 {
     use ChecksCompleteness, HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
 

@@ -2,14 +2,20 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Drivers\DriverImport;
+use App\Livewire\IncompleteRecords\DataCheck;
 use App\Livewire\IncompleteRecords\IncompleteRecordIndex;
 use App\Livewire\Products\ProductIndex;
 use App\Models\Customer;
+use App\Models\Driver;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Services\DashboardService;
+use App\Services\IncompleteRecordService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -96,6 +102,59 @@ class LowStockAlertAndIncompleteRecordsTest extends TestCase
         $this->actingAs(User::factory()->create(['is_active' => 1]))
             ->get(route('incomplete-records.index'))
             ->assertForbidden();
+    }
+
+    public function test_a_csv_import_sends_one_summary_instead_of_one_warning_per_row(): void
+    {
+        Permission::findOrCreate('create_drivers', 'web');
+        $this->admin->givePermissionTo('create_drivers');
+
+        Livewire::test(DriverImport::class)
+            ->set('file', UploadedFile::fake()->createWithContent('drivers.csv', "name,phone,license_number\nSami,,\nAli,,\n"))
+            ->call('parse')
+            ->call('import');
+
+        $notice = $this->incompleteNotices()->sole();
+        $this->assertSame(['drivers' => 2], $notice->data['counts']);
+    }
+
+    public function test_the_command_reports_data_loaded_without_a_signed_in_user(): void
+    {
+        auth()->logout();
+        Driver::create(['name' => 'Seeded']);
+        $this->assertCount(0, $this->incompleteNotices());
+
+        $this->artisan('data:check')->assertSuccessful();
+        $this->artisan('data:check')->assertSuccessful();
+
+        $notice = $this->incompleteNotices()->sole();
+        $this->assertArrayHasKey('drivers', $notice->data['counts']);
+        $this->assertSame(__('completeness.system'), $notice->data['actor']);
+    }
+
+    public function test_the_check_can_be_run_on_demand(): void
+    {
+        Driver::create(['name' => 'Seeded']);
+
+        Livewire::test(DataCheck::class)
+            ->call('run')
+            ->assertDispatched('data-checked')
+            ->assertSee(__('completeness.types.drivers'));
+    }
+
+    public function test_every_checked_model_can_be_queried_and_opened(): void
+    {
+        foreach (IncompleteRecordService::TYPES as $type => $definition) {
+            $definition['model']::query()->incomplete()->count();
+            $this->assertTrue(Route::has($definition['route']), $definition['route']);
+            $this->assertNotSame('completeness.types.'.$type, __('completeness.types.'.$type));
+
+            foreach (array_keys($definition['model']::completenessRules()) as $column) {
+                $this->assertNotSame('completeness.fields.'.$column, __('completeness.fields.'.$column));
+            }
+
+            Livewire::withQueryParams(['type' => $type])->test(IncompleteRecordIndex::class)->assertOk();
+        }
     }
 
     private function incompleteNotices()

@@ -31,6 +31,7 @@ trait SeedsStoreSettings
             'notification_email' => 'test@example.com',
             'footer_text' => 'footer',
             'company_address' => 'address',
+            'company_tax_id' => 'TAX-000',
         ], $overrides));
 
         cache()->forget('settings');

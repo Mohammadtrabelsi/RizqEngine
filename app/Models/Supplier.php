@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
 use App\Traits\ChecksCompleteness;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
@@ -24,7 +25,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property string|null $legal_form
  * @property string|null $fiscal_category
  */
-class Supplier extends Model implements HasMedia
+class Supplier extends Model implements Completable, HasMedia
 {
     use ChecksCompleteness, HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
 

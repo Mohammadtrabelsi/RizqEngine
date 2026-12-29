@@ -38,6 +38,9 @@ Schedule::command('products:mark-expired-out-of-stock')->dailyAt('00:30');
 // E-mail managers a low-stock / near-expiry digest every morning.
 Schedule::command('stock:send-alerts')->dailyAt('07:00');
 
+// Daily completeness check, which also catches data loaded from the shell.
+Schedule::command('data:check')->dailyAt('07:15');
+
 // Health monitoring (spatie/laravel-health): refresh the stored results every
 // minute and e-mail failures (when HEALTH_TO_ADDRESS is set). The heartbeat
 // commands feed the optional schedule / queue checks.

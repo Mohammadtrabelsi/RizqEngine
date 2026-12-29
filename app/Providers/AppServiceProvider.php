@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
 
         Product::observe(ProductObserver::class);
 
-        foreach (IncompleteRecordService::TYPES as $model) {
+        foreach (array_column(IncompleteRecordService::TYPES, 'model') as $model) {
             $model::observe(IncompleteRecordObserver::class);
         }
 
@@ -68,7 +68,7 @@ class AppServiceProvider extends ServiceProvider
                 'admin_notifications' => $isAdmin ? $user->unreadNotifications()->limit(5)->get() : collect(),
                 'unread_notifications_count' => $isAdmin ? $user->unreadNotifications()->count() : 0,
                 'has_activity' => $isAdmin && $user->notifications()->exists(),
-                'incomplete_count' => $isAdmin ? array_sum(app(IncompleteRecordService::class)->counts()) : 0,
+                'incomplete_count' => $isAdmin ? app(IncompleteRecordService::class)->total() : 0,
             ]);
         });
 

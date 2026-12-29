@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\TracksUserActions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,8 +20,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $license_number
  * @property string|null $note
  */
-class Driver extends Model
+class Driver extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'phone' => [],
+            'license_number' => [],
+        ];
+    }
+
     use HasFactory, TracksUserActions;
 
     protected $guarded = [];

@@ -4,6 +4,7 @@ namespace App\Livewire\IncompleteRecords;
 
 use App\Services\AdminNotifier;
 use App\Services\IncompleteRecordService;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -26,6 +27,13 @@ class IncompleteRecordIndex extends Component
     public function mount(): void
     {
         $this->normaliseType();
+    }
+
+    /** Redraw after the on-demand check. */
+    #[On('data-checked')]
+    public function refreshList(): void
+    {
+        $this->resetPage();
     }
 
     public function show(string $type): void

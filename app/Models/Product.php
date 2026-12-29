@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
 use App\Enums\StockStatus;
 use App\Traits\ChecksCompleteness;
 use App\Traits\HasDefaultTranslations;
@@ -43,7 +44,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read StockStatus $stock_status Derived from quantity and alert threshold.
  * @property-read bool $is_expired Whether the product's expiry date has passed.
  */
-class Product extends Model implements HasMedia
+class Product extends Model implements Completable, HasMedia
 {
     use ChecksCompleteness, HasDefaultTranslations, HasFactory, HasTags, HasTranslations, InteractsWithMedia, RecordsActivity, TracksUserActions;
 
