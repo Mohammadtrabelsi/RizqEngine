@@ -43,6 +43,9 @@
                     <a href="{{ route('barcode.print') }}" class="btn btn-outline">
                         <i class="bi bi-upc"></i> {{ __('product.print_barcode') }}
                     </a>
+                    <a href="{{ route('barcode.print', ['product' => $product->id, 'type' => 'qr']) }}" class="btn btn-outline">
+                        <i class="bi bi-qr-code"></i> {{ __('product.generate_qr_code') }}
+                    </a>
                 @endcan
                 @can('edit_products')
                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary">

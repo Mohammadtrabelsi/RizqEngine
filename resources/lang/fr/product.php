@@ -90,6 +90,7 @@ return [
     'margin' => 'Marge souhaitée (%)',
     'margin_help' => 'Le prix de vente est calculé à partir du coût et de la marge : prix = coût × (1 + marge / 100).',
     'print_barcode' => 'Imprimer le code-barres',
+    'generate_qr_code' => 'Générer le code QR',
     'product-already-added-to-cart' => 'Le produit est déjà ajouté au panier',
     'product-category-created' => 'Catégorie de produit créée avec succès',
     'product-category-deleted' => 'Catégorie de produit supprimée avec succès',

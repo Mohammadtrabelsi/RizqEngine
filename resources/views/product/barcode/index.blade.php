@@ -8,6 +8,6 @@
             <livewire:search-product/>
         </div>
 
-        <livewire:barcode.product-table/>
+        <livewire:barcode.product-table :product-id="request()->integer('product') ?: null" :qr="request('type') === 'qr'"/>
     </x-report.page>
 @endsection
