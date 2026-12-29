@@ -58,16 +58,16 @@ class ActivityLogIndex extends Component
     }
 
     /**
-     * Bootstrap badge class for an activity event name.
+     * Badge tone for an activity event name.
      */
-    public function eventBadge(?string $event): string
+    public function eventTone(?string $event): string
     {
         return [
-            'created' => 'badge-success',
-            'updated' => 'badge-info',
-            'deleted' => 'badge-danger',
-            'restored' => 'badge-warning',
-        ][$event] ?? 'badge-secondary';
+            'created' => 'success',
+            'updated' => 'info',
+            'deleted' => 'danger',
+            'restored' => 'warning',
+        ][$event] ?? 'neutral';
     }
 
     public function render(ActivityLogService $activities)
