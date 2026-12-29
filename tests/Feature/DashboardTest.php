@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Dashboard;
 use App\Models\Category;
 use App\Models\Currency;
 use App\Models\Product;
@@ -13,6 +14,7 @@ use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
@@ -215,5 +217,57 @@ class DashboardTest extends TestCase
             ->assertOk()
             ->assertViewHas('receivables', 80.0)
             ->assertViewHas('payables', 25.0);
+    }
+
+    /** @test */
+    public function the_dashboard_shows_product_supplier_and_customer_statistics()
+    {
+        $product = $this->makeProduct(['product_name' => 'Widget', 'product_quantity' => 10]);
+        $this->makeProduct(['product_quantity' => 0]);
+        $this->makeCompletedSale($product, 2);
+
+        Purchase::create([
+            'date' => Carbon::today()->toDateString(),
+            'supplier_name' => 'Acme',
+            'tax_percentage' => 0,
+            'tax_amount' => 0,
+            'discount_percentage' => 0,
+            'discount_amount' => 0,
+            'shipping_amount' => 0,
+            'total_amount' => 5000,
+            'paid_amount' => 2500,
+            'due_amount' => 2500,
+            'status' => 'Completed',
+            'payment_status' => 'Partial',
+            'payment_method' => 'Cash',
+        ]);
+
+        $user = User::factory()->create();
+        foreach (['access_products', 'access_suppliers', 'access_customers'] as $permission) {
+            $user->givePermissionTo(Permission::findOrCreate($permission, 'web'));
+        }
+
+        Livewire::actingAs($user)
+            ->test(Dashboard::class)
+            ->assertSee('Stock health')
+            ->assertSee('Acme')
+            ->assertSet('productSummary.total', 2)
+            ->assertSet('productSummary.cost_value', 100.0)
+            ->assertSet('productSummary.retail_value', 150.0)
+            ->assertSet('stockHealth.out_of_stock', 1)
+            ->assertSet('topProducts', fn ($rows) => $rows->first() === ['name' => 'Widget', 'amount' => 30.0, 'count' => 2])
+            ->assertSet('topSuppliers', fn ($rows) => $rows->first() === ['name' => 'Acme', 'amount' => 50.0, 'count' => 1])
+            ->assertSet('supplierBalances', fn ($rows) => $rows->first()['amount'] === 25.0)
+            ->assertSet('customerBalances', fn ($rows) => $rows->first()['amount'] === 40.0);
+    }
+
+    /** @test */
+    public function dashboard_sections_are_hidden_without_the_matching_permission()
+    {
+        Livewire::actingAs(User::factory()->create())
+            ->test(Dashboard::class)
+            ->assertDontSee('Stock health')
+            ->assertDontSee('Top suppliers by purchases')
+            ->assertDontSee('Top customers');
     }
 }
