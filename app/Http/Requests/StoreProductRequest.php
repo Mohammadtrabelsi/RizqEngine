@@ -27,6 +27,7 @@ class StoreProductRequest extends FormRequest
             'product_price' => ['required', 'numeric', 'max:2147483647'],
             'product_stock_alert' => ['required', 'integer', 'min:10'],
             'product_stock_alert_max' => ['nullable', 'integer', 'gt:product_stock_alert'],
+            'low_stock_alert_enabled' => ['sometimes', 'boolean'],
             'product_order_tax' => ['nullable', 'integer', 'min:0', 'max:100'],
             'product_tax_type' => ['nullable', 'integer'],
             'product_taxes' => ['nullable', 'array'],

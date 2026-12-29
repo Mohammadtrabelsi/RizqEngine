@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Database\Seeders\LeBonPlan\ProductSeeder;
 use Database\Seeders\LeBonPlan\SupplierSeeder;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 class DatabaseSeeder extends Seeder
 {
@@ -43,5 +44,8 @@ class DatabaseSeeder extends Seeder
         // Bon de Livraison) covering every status, plus supplier purchase
         // orders. Depends on the catalogue and address book above.
         $this->call(OrdersWorkflowDatabaseSeeder::class);
+
+        // Alert the admins about anything loaded with missing information.
+        Artisan::call('data:check');
     }
 }

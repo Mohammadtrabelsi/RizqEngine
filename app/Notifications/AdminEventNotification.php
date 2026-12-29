@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notification;
 class AdminEventNotification extends Notification
 {
     /**
-     * @param  array{category: string, event: string, subject: string, name: string, actor: string, url: ?string}  $payload
+     * @param  array{category: string, event: string, subject: string, name: string, actor: string, url: ?string, record_id?: int, missing?: list<string>, counts?: array<string, int>}  $payload
      */
     public function __construct(public readonly array $payload) {}
 
@@ -38,6 +38,10 @@ class AdminEventNotification extends Notification
      */
     public static function title(array $data): string
     {
+        if ($data['subject'] === 'data_check') {
+            return __('completeness.summary', ['count' => $data['name']]);
+        }
+
         $name = $data['subject'] === 'report'
             ? __('notifications.reports.'.$data['name'])
             : $data['name'];

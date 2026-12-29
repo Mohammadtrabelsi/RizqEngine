@@ -155,4 +155,8 @@ return [
         'bon_commande' => 'Bon de commande',
         'commande' => 'Commande',
     ],
+    'low_stock_alert_enabled' => 'Alerte stock faible',
+    'low_stock_alert_help' => 'M’avertir quand ce produit atteint son seuil d’alerte.',
+    'alert_on' => 'Activée',
+    'alert_off' => 'Désactivée',
 ];

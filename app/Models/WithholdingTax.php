@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
 use App\Enums\WithholdingCalculationBase;
+use App\Traits\ChecksCompleteness;
 use App\Traits\TracksUserActions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -34,8 +36,19 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $start_date
  * @property Carbon|null $end_date
  */
-class WithholdingTax extends Model
+class WithholdingTax extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'code' => [],
+            'name' => [],
+        ];
+    }
+
     use HasFactory, TracksUserActions;
 
     protected $guarded = [];

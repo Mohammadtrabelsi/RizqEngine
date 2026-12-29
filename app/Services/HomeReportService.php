@@ -60,7 +60,7 @@ class HomeReportService
         $payables = Purchase::completed()->sum('due_amount') / 100;
 
         $low_stock_products = Product::select('id', 'product_name', 'product_code', 'product_quantity', 'product_stock_alert')
-            ->whereColumn('product_quantity', '<=', 'product_stock_alert')
+            ->needsStockAlert()
             ->orderBy('product_quantity')
             ->get();
 

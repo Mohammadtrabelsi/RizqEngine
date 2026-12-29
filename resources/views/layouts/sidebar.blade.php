@@ -289,6 +289,14 @@
             </li>
             @endcanany
 
+            @if(auth()->user()?->hasAnyRole(\App\Services\AdminNotifier::ROLES))
+            <li class="app-sidebar-item {{ request()->routeIs('incomplete-records.*') ? 'is-active' : '' }}">
+                <a class="app-sidebar-link {{ request()->routeIs('incomplete-records.*') ? 'is-active' : '' }}" href="{{ route('incomplete-records.index') }}">
+                    <span class="app-sidebar-link-group"><i class="bi bi-clipboard-check"></i> <span>{{ __('completeness.title') }}</span></span>
+                </a>
+            </li>
+            @endif
+
             {{-- INSIGHT --}}
             @canany(['access_reports', 'access_activity_logs', 'access_currencies', 'access_settings', 'access_units', 'access_taxes', 'access_system_monitoring'])
             <li class="app-sidebar-heading">{{ __('nav.group.insight') }}</li>

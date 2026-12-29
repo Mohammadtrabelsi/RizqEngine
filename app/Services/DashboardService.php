@@ -52,7 +52,7 @@ class DashboardService
 
     public function lowStockCount(): int
     {
-        return Product::whereColumn('product_quantity', '<=', 'product_stock_alert')->count();
+        return Product::needsStockAlert()->count();
     }
 
     /**
@@ -174,7 +174,7 @@ class DashboardService
      */
     public function restockQueue(): Collection
     {
-        return Product::whereColumn('product_quantity', '<=', 'product_stock_alert')
+        return Product::needsStockAlert()
             ->orderBy('product_quantity')
             ->limit(4)
             ->get(['id', 'product_name', 'product_quantity', 'product_stock_alert'])

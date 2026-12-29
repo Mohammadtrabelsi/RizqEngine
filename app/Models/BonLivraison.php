@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\GeneratesDocumentReference;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
@@ -26,8 +28,18 @@ use Illuminate\Support\Carbon;
  * @property int $customer_id
  * @property string $status pending|delivered|invoiced
  */
-class BonLivraison extends Model
+class BonLivraison extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'customer_id' => [],
+        ];
+    }
+
     use GeneratesDocumentReference, HasFactory, RecordsActivity, TracksUserActions;
 
     public const STATUS_PENDING = 'pending';

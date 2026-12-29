@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Imports;
 
+use App\Services\IncompleteRecordService;
 use App\Services\Spreadsheets\SpreadsheetReader;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -250,11 +251,15 @@ abstract class CsvImport extends Component
             return;
         }
 
-        DB::transaction(function () use ($valid) {
+        $incomplete = app(IncompleteRecordService::class)->batch(fn () => DB::transaction(function () use ($valid) {
             foreach ($valid as $row) {
                 $this->createRecord($row['attributes']);
             }
-        });
+        }));
+
+        if ($incomplete !== []) {
+            session()->flash('warning', __('completeness.imported', ['count' => array_sum($incomplete)]));
+        }
 
         session()->flash('success', __('import.success', ['count' => count($valid)]));
 
