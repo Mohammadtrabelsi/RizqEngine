@@ -29,5 +29,10 @@ return [
     'backup_count' => 'Backups',
     'newest_backup' => 'Newest',
     'used_storage' => 'Storage used',
-    'backups_cli_only' => 'Backups are created, cleaned up and restored from the server command line (see the README); they cannot be downloaded from the browser.',
+    'backups_cli_only' => 'Backups can be saved here; clean-up and restore are done from the server command line (see the README). They cannot be downloaded from the browser.',
+    'backup_database' => 'Back up database now',
+    'backing_up' => 'Backing up…',
+    'backup_saved' => 'The database backup has been saved.',
+    'backup_failed' => 'The database backup failed. See the application log.',
+    'backup_running' => 'A backup is already running. Try again when it finishes.',
 ];

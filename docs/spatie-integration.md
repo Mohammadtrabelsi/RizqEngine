@@ -109,7 +109,8 @@ disaster recovery: configure it in `config/filesystems.php` with credentials in
 
 **Who can do what**
 
-- Backups cannot be triggered, downloaded or deleted from the browser.
+- **Back up database now** on the System status screen saves a database-only backup (no uploaded files) to the backup disks. It requires `access_system_monitoring`.
+- Backups cannot be downloaded or deleted from the browser.
 - The **System status** screen shows only the status: reachable, healthy, number of backups, newest backup and storage used.
 
 **Requirements**

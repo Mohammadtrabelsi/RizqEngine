@@ -3,6 +3,8 @@
 namespace App\Services\Monitoring;
 
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
+use Spatie\Backup\Commands\BackupCommand;
 use Spatie\Backup\Config\Config as BackupConfig;
 use Spatie\Backup\Notifications\Notifications\BackupHasFailedNotification;
 use Spatie\Backup\Tasks\Monitor\BackupDestinationStatus;
@@ -12,8 +14,9 @@ use Spatie\Health\ResultStores\ResultStore;
 use Throwable;
 
 /**
- * Read-only view of application health (spatie/laravel-health) and backup
- * status (spatie/laravel-backup) for the admin System status screen.
+ * Application health (spatie/laravel-health) and backup status
+ * (spatie/laravel-backup) for the admin System status screen, plus the two
+ * actions it offers: re-running the checks and saving a database backup.
  *
  * Only summaries are returned: no file paths, credentials, environment
  * values or download links ever leave this service.
@@ -30,6 +33,34 @@ class SystemStatusService
     public function refreshHealth(): void
     {
         Artisan::call(RunHealthChecksCommand::class, ['--no-notification' => true]);
+    }
+
+    /**
+     * Save a database-only backup to the configured backup disks. Failures are
+     * logged by the package; only success or failure is reported back, so no
+     * dump output or credentials reach the screen.
+     *
+     * @return bool|null null when another backup started here is still running
+     */
+    public function backupDatabase(): ?bool
+    {
+        $lock = Cache::lock('system-status:database-backup', 600);
+
+        if (! $lock->get()) {
+            return null;
+        }
+
+        try {
+            set_time_limit(600);
+
+            return Artisan::call(BackupCommand::class, ['--only-db' => true, '--disable-notifications' => true]) === 0;
+        } catch (Throwable $e) {
+            report($e);
+
+            return false;
+        } finally {
+            $lock->release();
+        }
     }
 
     /**

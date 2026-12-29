@@ -9,8 +9,8 @@ use Livewire\Component;
 /**
  * Admin "System status" screen: application health checks and backup status.
  *
- * Read-only by design — backups are created, cleaned and restored from the
- * command line / scheduler, never from the browser.
+ * A database backup can be saved from here. Downloading, cleaning up and
+ * restoring backups stay on the command line / scheduler.
  */
 class SystemStatus extends Component
 {
@@ -29,6 +29,20 @@ class SystemStatus extends Component
         $status->refreshHealth();
 
         session()->flash('success', __('system.checks_refreshed'));
+    }
+
+    /**
+     * Save a database backup on the server now.
+     */
+    public function backupDatabase(SystemStatusService $status): void
+    {
+        abort_if(Gate::denies('access_system_monitoring'), 403);
+
+        match ($status->backupDatabase()) {
+            true => session()->flash('success', __('system.backup_saved')),
+            false => session()->flash('error', __('system.backup_failed')),
+            null => session()->flash('error', __('system.backup_running')),
+        };
     }
 
     public function render(SystemStatusService $status)

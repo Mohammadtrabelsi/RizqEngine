@@ -29,5 +29,10 @@ return [
     'backup_count' => 'Sauvegardes',
     'newest_backup' => 'Plus récente',
     'used_storage' => 'Espace utilisé',
-    'backups_cli_only' => 'Les sauvegardes sont créées, nettoyées et restaurées en ligne de commande sur le serveur (voir le README) ; elles ne peuvent pas être téléchargées depuis le navigateur.',
+    'backups_cli_only' => 'Les sauvegardes peuvent être créées ici ; le nettoyage et la restauration se font en ligne de commande sur le serveur (voir le README). Elles ne peuvent pas être téléchargées depuis le navigateur.',
+    'backup_database' => 'Sauvegarder la base maintenant',
+    'backing_up' => 'Sauvegarde en cours…',
+    'backup_saved' => 'La sauvegarde de la base de données a été enregistrée.',
+    'backup_failed' => 'La sauvegarde de la base de données a échoué. Consultez le journal de l’application.',
+    'backup_running' => 'Une sauvegarde est déjà en cours. Réessayez une fois terminée.',
 ];
