@@ -62,7 +62,7 @@ class CsvImportTest extends TestCase
             ->call('import');
 
         $this->assertDatabaseHas('products', [
-            'product_name' => 'Widget',
+            'product_name->en' => 'Widget',
             'product_code' => 1001,
             'category_id' => $category->id,
             'supplier_id' => $supplier->id,

@@ -1,73 +1,106 @@
 <?php
 
+namespace Tests\Feature\Components;
+
 use App\Support\UiStatus;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Blade;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
 
-it('maps statuses to tones with a neutral fallback', function () {
-    expect(UiStatus::tone('payment', 'paid'))->toBe('success')
-        ->and(UiStatus::tone('payment', 'partial'))->toBe('warning')
-        ->and(UiStatus::tone('payment', 'nope'))->toBe('neutral')
-        ->and(UiStatus::tone('unknown', 'paid'))->toBe('neutral');
-});
+class UiComponentsTest extends TestCase
+{
+    #[Test]
+    public function it_maps_statuses_to_tones_with_a_neutral_fallback(): void
+    {
+        $this->assertSame('success', UiStatus::tone('payment', 'paid'));
+        $this->assertSame('warning', UiStatus::tone('payment', 'partial'));
+        $this->assertSame('neutral', UiStatus::tone('payment', 'nope'));
+        $this->assertSame('neutral', UiStatus::tone('unknown', 'paid'));
+    }
 
-it('only uses known tones', function () {
-    foreach (UiStatus::MAP as $statuses) {
-        foreach ($statuses as $tone) {
-            expect(UiStatus::TONES)->toContain($tone);
+    #[Test]
+    public function it_only_uses_known_tones(): void
+    {
+        foreach (UiStatus::MAP as $statuses) {
+            foreach ($statuses as $tone) {
+                $this->assertContains($tone, UiStatus::TONES);
+            }
         }
     }
-});
 
-it('renders status-badge with dot, text and tone', function () {
-    $html = Blade::render('<x-ui.status-badge domain="payment" value="paid" />');
+    #[Test]
+    public function it_renders_status_badge_with_dot_text_and_tone(): void
+    {
+        $html = Blade::render('<x-ui.status-badge domain="payment" value="paid" />');
 
-    expect($html)->toContain('data-tone="success"')
-        ->toContain('aria-hidden="true"')
-        ->toContain(__('status.paid'));
-});
+        $this->assertStringContainsString('data-tone="success"', $html);
+        $this->assertStringContainsString('aria-hidden="true"', $html);
+        $this->assertStringContainsString(__('status.paid'), $html);
+    }
 
-it('renders card with title, footer and no physical direction classes', function () {
-    $html = Blade::render('<x-ui.card title="Hello"><p>Body</p><x-slot:footer>Foot</x-slot:footer></x-ui.card>');
+    #[Test]
+    public function it_renders_card_with_title_footer_and_no_physical_direction_classes(): void
+    {
+        $html = Blade::render('<x-ui.card title="Hello"><p>Body</p><x-slot:footer>Foot</x-slot:footer></x-ui.card>');
 
-    expect($html)->toContain('Hello')->toContain('Body')->toContain('Foot')
-        ->not->toMatch('/\b(ml|mr|pl|pr)-\d|text-(left|right)\b/');
-});
+        $this->assertStringContainsString('Hello', $html);
+        $this->assertStringContainsString('Body', $html);
+        $this->assertStringContainsString('Foot', $html);
+        $this->assertDoesNotMatchRegularExpression('/\b(ml|mr|pl|pr)-\d|text-(left|right)\b/', $html);
+    }
 
-it('renders filter-bar chips with accessible remove buttons', function () {
-    $html = Blade::render('<x-ui.filter-bar search="q" :chips="[[\'label\' => \'Paid\', \'remove\' => \'clear(1)\']]" />');
+    #[Test]
+    public function it_renders_filter_bar_chips_with_accessible_remove_buttons(): void
+    {
+        $html = Blade::render('<x-ui.filter-bar search="q" :chips="[[\'label\' => \'Paid\', \'remove\' => \'clear(1)\']]" />');
 
-    expect($html)->toContain('wire:model.live.debounce.300ms="q"')
-        ->toContain('wire:click="clear(1)"')
-        ->toContain('aria-label=');
-});
+        $this->assertStringContainsString('wire:model.live.debounce.300ms="q"', $html);
+        $this->assertStringContainsString('wire:click="clear(1)"', $html);
+        $this->assertStringContainsString('aria-label=', $html);
+    }
 
-it('renders form-section and timeline', function () {
-    $form = Blade::render('<x-ui.form-section title="Details" description="Desc">Fields</x-ui.form-section>');
-    $tl = Blade::render('<x-ui.timeline :items="[[\'title\' => \'A\', \'meta\' => \'m\', \'tone\' => \'success\'], [\'title\' => \'B\']]" />');
+    #[Test]
+    public function it_renders_form_section_and_timeline(): void
+    {
+        $form = Blade::render('<x-ui.form-section title="Details" description="Desc">Fields</x-ui.form-section>');
+        $timeline = Blade::render('<x-ui.timeline :items="[[\'title\' => \'A\', \'meta\' => \'m\', \'tone\' => \'success\'], [\'title\' => \'B\']]" />');
 
-    expect($form)->toContain('Details')->toContain('Desc')->toContain('Fields')
-        ->and($tl)->toContain('<ol')->toContain('bg-tone-success')->toContain('start-[5px]');
-});
+        $this->assertStringContainsString('Details', $form);
+        $this->assertStringContainsString('Desc', $form);
+        $this->assertStringContainsString('Fields', $form);
+        $this->assertStringContainsString('<ol', $timeline);
+        $this->assertStringContainsString('bg-tone-success', $timeline);
+        $this->assertStringContainsString('start-[5px]', $timeline);
+    }
 
-it('renders record-list as a grid with aria-sort and no table', function () {
-    $html = Blade::render(<<<'BLADE'
+    #[Test]
+    public function it_renders_record_list_as_a_grid_with_aria_sort_and_no_table(): void
+    {
+        $html = Blade::render(<<<'BLADE'
 <x-ui.record-list :columns="[['key' => 'name', 'label' => 'Name', 'sortable' => true], ['key' => 'total', 'label' => 'Total']]" sortBy="name" sortDir="desc" selectable>
     <x-ui.record-list.row :selected="true">Row</x-ui.record-list.row>
 </x-ui.record-list>
 BLADE);
 
-    expect($html)->toContain('role="table"')
-        ->toContain('aria-sort="descending"')
-        ->toContain('bg-brand-soft')
-        ->toContain('Row')
-        ->not->toContain('<table');
-});
+        $this->assertStringContainsString('role="table"', $html);
+        $this->assertStringContainsString('aria-sort="descending"', $html);
+        $this->assertStringContainsString('bg-brand-soft', $html);
+        $this->assertStringContainsString('Row', $html);
+        $this->assertStringNotContainsString('<table', $html);
+    }
 
-it('mirrors pagination arrows in RTL', function () {
-    $html = view('vendor.pagination.bootstrap-5', [
-        'paginator' => new Illuminate\Pagination\LengthAwarePaginator([], 40, 10, 2, ['path' => '/x']),
-        'elements' => [[1 => '/x?page=1', 2 => '/x?page=2']],
-    ])->render();
+    #[Test]
+    public function it_mirrors_pagination_arrows_in_rtl(): void
+    {
+        $html = view('vendor.pagination.bootstrap-5', [
+            'paginator' => new LengthAwarePaginator([], 40, 10, 2, ['path' => '/x']),
+            'elements' => [[1 => '/x?page=1', 2 => '/x?page=2']],
+        ])->render();
 
-    expect($html)->toContain('rtl:-scale-x-100')->not->toContain('indigo');
-});
+        // The stylesheet flips .page-link icons under [dir="rtl"].
+        $this->assertStringContainsString('bi-chevron-left', $html);
+        $this->assertStringContainsString('[dir="rtl"] .page-link .bi { transform: scaleX(-1); }', (string) file_get_contents(resource_path('css/app.css')));
+        $this->assertStringNotContainsString('indigo', $html);
+    }
+}

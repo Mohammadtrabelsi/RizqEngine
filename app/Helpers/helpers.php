@@ -144,9 +144,10 @@ if (! function_exists('format_currency')) {
 
         $settings = settings();
         $position = $settings->default_currency_position;
-        $symbol = $settings->currency->symbol;
-        $decimal_separator = $settings->currency->decimal_separator;
-        $thousand_separator = $settings->currency->thousand_separator;
+        // No settings row or currency yet (e.g. before seeding): show a plain amount.
+        $symbol = $settings->currency->symbol ?? '';
+        $decimal_separator = $settings->currency->decimal_separator ?? '.';
+        $thousand_separator = $settings->currency->thousand_separator ?? ',';
 
         if ($position == 'prefix') {
             $formatted_value = $symbol.number_format((float) $value, 2, $decimal_separator, $thousand_separator);

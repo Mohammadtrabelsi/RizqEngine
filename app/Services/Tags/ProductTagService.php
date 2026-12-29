@@ -81,7 +81,7 @@ class ProductTagService
      */
     public function all(): Collection
     {
-        return Tag::getWithType(Product::TAG_TYPE)->sortBy(fn (Tag $tag) => mb_strtolower((string) $tag->name))->values();
+        return Tag::query()->withType(Product::TAG_TYPE)->get()->sortBy(fn (Tag $tag) => mb_strtolower((string) $tag->name))->values();
     }
 
     /**
@@ -120,7 +120,7 @@ class ProductTagService
     {
         $index = [];
 
-        foreach (Tag::getWithType(Product::TAG_TYPE) as $tag) {
+        foreach (Tag::query()->withType(Product::TAG_TYPE)->get() as $tag) {
             foreach ($tag->getTranslations('name') as $translation) {
                 $index[mb_strtolower((string) $translation)] ??= $tag;
             }

@@ -15,6 +15,7 @@ use App\Models\PurchaseDetail;
 use App\Models\Supplier;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * Demo transactional data covering the full customer sales pipeline
@@ -89,8 +90,8 @@ class OrdersWorkflowDatabaseSeeder extends Seeder
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, Customer>  $customers
-     * @param  \Illuminate\Support\Collection<int, Product>  $products
+     * @param  Collection<int, Customer>  $customers
+     * @param  Collection<int, Product>  $products
      */
     private function seedCustomerPipeline($customers, $products): void
     {
@@ -303,8 +304,8 @@ class OrdersWorkflowDatabaseSeeder extends Seeder
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, Supplier>  $suppliers
-     * @param  \Illuminate\Support\Collection<int, Product>  $products
+     * @param  Collection<int, Supplier>  $suppliers
+     * @param  Collection<int, Product>  $products
      */
     private function seedSupplierPurchases($suppliers, $products): void
     {

@@ -11,7 +11,7 @@ class MenuVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_parties_menu_appears_when_user_has_customer_or_supplier_access(): void
+    public function test_people_menu_only_links_what_the_user_may_access(): void
     {
         Permission::findOrCreate('access_customers', 'web');
 
@@ -21,10 +21,9 @@ class MenuVisibilityTest extends TestCase
         $this->actingAs($user)
             ->get(route('home'))
             ->assertOk()
-            // The redesign groups these links under a "Customers & Suppliers"
-            // heading; the group and the Customers link must appear for a user
-            // who has customer access.
-            ->assertSee('Customers')
-            ->assertSee('Suppliers');
+            // Each link in the People group follows its own permission.
+            ->assertSee(__('nav.group.people'))
+            ->assertSee(route('customers.index'), false)
+            ->assertDontSee(route('suppliers.index'), false);
     }
 }

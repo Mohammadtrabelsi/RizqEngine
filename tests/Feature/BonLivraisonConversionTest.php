@@ -11,9 +11,9 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\BonLivraisonService;
-use Tests\Concerns\SeedsStoreSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Tests\Concerns\SeedsStoreSettings;
 use Tests\TestCase;
 
 class BonLivraisonConversionTest extends TestCase

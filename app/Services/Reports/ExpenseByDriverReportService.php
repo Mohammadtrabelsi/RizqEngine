@@ -16,7 +16,7 @@ class ExpenseByDriverReportService
      * One row per driver that has at least one expense in range, ordered by
      * total descending.
      *
-     * @return Collection<int, object{driver_id: int, name: string, phone: ?string, count: int, total_amount: float}>
+     * @return Collection<int, object{driver_id: int, name: string, phone: ?string, count: int, total_amount: float}&\stdClass>
      */
     public function rows(?string $startDate, ?string $endDate): Collection
     {
@@ -27,13 +27,14 @@ class ExpenseByDriverReportService
             ->selectRaw('drivers.id as driver_id, drivers.name, drivers.phone, COUNT(*) as count, COALESCE(SUM(expenses.amount), 0) as total_amount')
             ->groupBy('drivers.id', 'drivers.name', 'drivers.phone')
             ->orderByDesc('total_amount')
+            ->toBase()
             ->get()
             ->map(fn ($row) => (object) [
                 'driver_id' => (int) $row->driver_id,
-                'name' => $row->name,
-                'phone' => $row->phone,
+                'name' => (string) $row->name,
+                'phone' => $row->phone === null ? null : (string) $row->phone,
                 'count' => (int) $row->count,
-                'total_amount' => $row->total_amount / 100,
+                'total_amount' => (float) $row->total_amount / 100,
             ]);
     }
 
@@ -49,11 +50,12 @@ class ExpenseByDriverReportService
             ->when($startDate, fn ($q) => $q->whereDate('date', '>=', $startDate))
             ->when($endDate, fn ($q) => $q->whereDate('date', '<=', $endDate))
             ->selectRaw('COUNT(*) as count, COALESCE(SUM(amount), 0) as total_amount')
+            ->toBase()
             ->first();
 
         return [
             'count' => (int) $totals->count,
-            'total_amount' => $totals->total_amount / 100,
+            'total_amount' => (float) $totals->total_amount / 100,
         ];
     }
 }

@@ -41,13 +41,17 @@ class OldPaymentService
      */
     public function allocate(Collection $sales, int $amountCents): Collection
     {
-        return $sales->map(function (Sale $sale) use (&$amountCents) {
+        $rows = [];
+
+        foreach ($sales as $key => $sale) {
             $due = (int) round((float) $sale->getRawOriginal('due_amount'));
             $paid = max(0, min($due, $amountCents));
             $amountCents -= $paid;
 
-            return ['sale' => $sale, 'due' => $due, 'paid' => $paid, 'remaining' => $due - $paid];
-        });
+            $rows[$key] = ['sale' => $sale, 'due' => $due, 'paid' => $paid, 'remaining' => $due - $paid];
+        }
+
+        return collect($rows);
     }
 
     /**

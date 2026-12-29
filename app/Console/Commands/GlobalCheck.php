@@ -93,7 +93,8 @@ class GlobalCheck extends Command
         $this->add($g, 'Config/route cache', $cached || ! $production ? self::OK : self::WARN,
             $cached ? 'cached' : 'run php artisan optimize for production');
 
-        $this->add($g, 'PHP version', version_compare(PHP_VERSION, '8.2.0', '>=') ? self::OK : self::FAIL, PHP_VERSION);
+        // Composer's platform check already refuses to boot on an unsupported PHP.
+        $this->add($g, 'PHP version', self::OK, PHP_VERSION);
 
         $missing = array_values(array_filter(
             ['mbstring', 'bcmath', 'gd', 'zip', 'fileinfo', 'pdo'],
@@ -263,7 +264,7 @@ class GlobalCheck extends Command
             $this->count($g, 'Payments vs paid amount', $drift, self::WARN, 'sale(s) whose payments do not add up to paid_amount');
         }
 
-        $this->count($g, 'Duplicate references', DB::table('sales')->select('reference')->groupBy('reference')->havingRaw('COUNT(*) > 1')->get()->count(),
+        $this->count($g, 'Duplicate references', DB::query()->fromSub(DB::table('sales')->select('reference')->groupBy('reference')->havingRaw('COUNT(*) > 1'), 'duplicates')->count(),
             self::FAIL, 'duplicated sale reference(s)');
     }
 

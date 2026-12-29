@@ -3,6 +3,7 @@
 namespace App\Livewire\Customers;
 
 use App\Services\CustomerService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -76,7 +77,7 @@ class CustomerIndex extends Component
         ]);
 
         // Mini profile on each card (sums are raw cents).
-        $page->getCollection()
+        (new Collection($page->items()))
             ->loadCount('sales')
             ->loadSum('sales as sales_total_cents', 'total_amount')
             ->loadSum('sales as sales_due_cents', 'due_amount');
