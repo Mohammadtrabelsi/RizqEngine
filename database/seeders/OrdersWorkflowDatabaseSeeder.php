@@ -23,7 +23,8 @@ use Illuminate\Support\Carbon;
  * states — is represented so the workflow screens can be explored end to end.
  *
  * Depends on the catalogue and address book seeded by
- * ProductDatabaseSeeder, CustomerDatabaseSeeder and SupplierDatabaseSeeder.
+ * the Le Bon Plan product and supplier
+ * seeders and CustomerDatabaseSeeder.
  */
 class OrdersWorkflowDatabaseSeeder extends Seeder
 {
