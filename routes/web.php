@@ -26,6 +26,7 @@ use App\Livewire\Finance\MonthlyBudgetIndex;
 use App\Livewire\Finance\MonthlyBudgetShow;
 use App\Livewire\Finance\OutingForm;
 use App\Livewire\Finance\OutingIndex;
+use App\Livewire\IncompleteRecords\IncompleteRecordIndex;
 use App\Livewire\Inventories\InventoryForm;
 use App\Livewire\Inventories\InventoryIndex;
 use App\Livewire\Inventories\InventoryShow;
@@ -190,6 +191,10 @@ Route::group(['middleware' => 'auth'], function () {
     // Notification Settings
     Route::get('/settings/notifications', 'SettingController@notifications')->name('settings.notifications');
     Route::patch('/settings/notifications', 'SettingController@updateNotifications')->name('settings.notifications.update');
+    // Products, suppliers and customers with missing information (admins only)
+    Route::group(['namespace' => '\\'], function () {
+        Route::get('/incomplete-records', IncompleteRecordIndex::class)->name('incomplete-records.index');
+    });
     // The user's own notifications
     Route::get('/notifications', 'NotificationController@index')->name('notifications.index');
     Route::get('/notifications/{id}', 'NotificationController@open')->name('notifications.open');

@@ -13,6 +13,7 @@ return [
         'payments' => 'Payments',
         'reports' => 'Report generation',
         'suppliers' => 'Suppliers',
+        'incomplete' => 'Incomplete information',
     ],
     'hints' => [
         'products' => 'A product is created, edited or deleted.',
@@ -21,12 +22,14 @@ return [
         'payments' => 'A sale, purchase or return payment is recorded, changed or deleted.',
         'reports' => 'A report is generated.',
         'suppliers' => 'A supplier is created, edited or deleted.',
+        'incomplete' => 'A product, supplier or customer is saved with missing details.',
     ],
     'events' => [
         'created' => ':subject created',
         'updated' => ':subject updated',
         'deleted' => ':subject deleted',
         'generated' => ':subject generated',
+        'incomplete' => ':subject incomplete',
     ],
     'subjects' => [
         'product' => 'Product',
@@ -40,6 +43,7 @@ return [
         'purchase_return_payment' => 'Purchase return payment',
         'supplier' => 'Supplier',
         'report' => 'Report',
+        'customer' => 'Customer',
     ],
     'reports' => [
         'sales-report' => 'Sales',

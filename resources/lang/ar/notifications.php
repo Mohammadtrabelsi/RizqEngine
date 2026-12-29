@@ -13,6 +13,7 @@ return [
         'payments' => 'المدفوعات',
         'reports' => 'إنشاء التقارير',
         'suppliers' => 'الموردون',
+        'incomplete' => 'معلومات ناقصة',
     ],
     'hints' => [
         'products' => 'إنشاء منتج أو تعديله أو حذفه.',
@@ -21,12 +22,14 @@ return [
         'payments' => 'تسجيل دفعة بيع أو شراء أو مرتجع أو تعديلها أو حذفها.',
         'reports' => 'إنشاء تقرير.',
         'suppliers' => 'إنشاء مورد أو تعديله أو حذفه.',
+        'incomplete' => 'تم حفظ منتج أو مورد أو عميل بمعلومات ناقصة.',
     ],
     'events' => [
         'created' => 'إنشاء: :subject',
         'updated' => 'تعديل: :subject',
         'deleted' => 'حذف: :subject',
         'generated' => 'توليد: :subject',
+        'incomplete' => ':subject بمعلومات ناقصة',
     ],
     'subjects' => [
         'product' => 'منتج',
@@ -40,6 +43,7 @@ return [
         'purchase_return_payment' => 'دفعة مرتجع شراء',
         'supplier' => 'مورد',
         'report' => 'تقرير',
+        'customer' => 'عميل',
     ],
     'reports' => [
         'sales-report' => 'المبيعات',

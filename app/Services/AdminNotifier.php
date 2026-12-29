@@ -32,6 +32,7 @@ class AdminNotifier
         string $subject,
         string $name,
         ?string $url = null,
+        array $extra = [],
     ): void {
         $actor = auth()->user();
 
@@ -50,7 +51,7 @@ class AdminNotifier
             'name' => $name,
             'actor' => $actor->name,
             'url' => $url,
-        ]));
+        ] + $extra));
     }
 
     /**

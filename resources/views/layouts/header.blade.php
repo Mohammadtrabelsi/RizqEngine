@@ -68,6 +68,13 @@
                         </div>
                     @endif
 
+                    @if(($incomplete_count ?? 0) > 0)
+                        <a href="{{ route('incomplete-records.index') }}" class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3 text-[13px] font-semibold text-accent hover:bg-canvas">
+                            <span>{{ __('completeness.title') }}</span>
+                            <span class="rounded-full bg-warn-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-warn">{{ $incomplete_count }}</span>
+                        </a>
+                    @endif
+
                     @if(($low_quantity_products ?? collect())->isNotEmpty())
                         <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3.5">
                             <div>
@@ -109,7 +116,7 @@
                                 </a>
                             @endforeach
                         </div>
-                    @elseif(($admin_notifications ?? collect())->isEmpty())
+                    @elseif(($admin_notifications ?? collect())->isEmpty() && ($incomplete_count ?? 0) === 0)
                         <div class="px-4 py-8 text-center">
                             <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
                             <p class="mt-1 text-[12.5px] text-muted">{{ __('app.no-notifications') }}</p>

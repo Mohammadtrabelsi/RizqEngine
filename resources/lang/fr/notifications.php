@@ -13,6 +13,7 @@ return [
         'payments' => 'Paiements',
         'reports' => 'Génération de rapports',
         'suppliers' => 'Fournisseurs',
+        'incomplete' => 'Informations incomplètes',
     ],
     'hints' => [
         'products' => 'Un produit est créé, modifié ou supprimé.',
@@ -21,12 +22,14 @@ return [
         'payments' => 'Un paiement de vente, d’achat ou de retour est enregistré, modifié ou supprimé.',
         'reports' => 'Un rapport est généré.',
         'suppliers' => 'Un fournisseur est créé, modifié ou supprimé.',
+        'incomplete' => 'Un produit, fournisseur ou client est enregistré avec des informations manquantes.',
     ],
     'events' => [
         'created' => 'Création – :subject',
         'updated' => 'Modification – :subject',
         'deleted' => 'Suppression – :subject',
         'generated' => 'Génération – :subject',
+        'incomplete' => ':subject incomplet',
     ],
     'subjects' => [
         'product' => 'Produit',
@@ -40,6 +43,7 @@ return [
         'purchase_return_payment' => 'Paiement de retour d’achat',
         'supplier' => 'Fournisseur',
         'report' => 'Rapport',
+        'customer' => 'Client',
     ],
     'reports' => [
         'sales-report' => 'Ventes',

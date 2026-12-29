@@ -155,4 +155,8 @@ return [
         'bon_commande' => 'Bon de commande',
         'commande' => 'Commande',
     ],
+    'low_stock_alert_enabled' => 'Low-stock alert',
+    'low_stock_alert_help' => 'Warn me when this product reaches its alert level.',
+    'alert_on' => 'On',
+    'alert_off' => 'Off',
 ];

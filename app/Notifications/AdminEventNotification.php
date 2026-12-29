@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notification;
 class AdminEventNotification extends Notification
 {
     /**
-     * @param  array{category: string, event: string, subject: string, name: string, actor: string, url: ?string}  $payload
+     * @param  array{category: string, event: string, subject: string, name: string, actor: string, url: ?string, record_id?: int, missing?: list<string>}  $payload
      */
     public function __construct(public readonly array $payload) {}
 

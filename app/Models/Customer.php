@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\ChecksCompleteness;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
 use Database\Factories\CustomerFactory;
@@ -24,7 +25,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  */
 class Customer extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
+    use ChecksCompleteness, HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
 
     /**
      * Client classified as an individual (a physical person).
@@ -98,6 +99,19 @@ class Customer extends Model implements HasMedia
             ->value('price');
 
         return $price === null ? null : (int) $price;
+    }
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'customer_email' => [],
+            'customer_phone' => [],
+            'address' => [],
+            'city' => [],
+            'country' => [],
+            'tax_identification_number' => ['when' => ['client_type', self::TYPE_LEGAL_ENTITY]],
+        ];
     }
 
     public function registerMediaCollections(): void

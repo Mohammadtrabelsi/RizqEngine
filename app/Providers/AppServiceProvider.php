@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Models\Product;
 use App\Observers\AdminNotificationObserver;
+use App\Observers\IncompleteRecordObserver;
 use App\Observers\ProductObserver;
 use App\Services\AdminNotifier;
+use App\Services\IncompleteRecordService;
 use App\View\Composers\NavigationComposer;
 use App\View\Composers\WelcomeComposer;
 use Illuminate\Database\Eloquent\Model;
@@ -38,6 +40,10 @@ class AppServiceProvider extends ServiceProvider
 
         Product::observe(ProductObserver::class);
 
+        foreach (IncompleteRecordService::TYPES as $model) {
+            $model::observe(IncompleteRecordObserver::class);
+        }
+
         foreach (array_keys(AdminNotificationObserver::MODELS) as $model) {
             $model::observe(AdminNotificationObserver::class);
         }
@@ -48,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with(
                 'low_quantity_products',
                 Product::select('id', 'product_name', 'product_unit', 'product_quantity', 'product_stock_alert', 'product_code')
-                    ->whereColumn('product_quantity', '<=', 'product_stock_alert')
+                    ->needsStockAlert()
                     ->get()
             );
         });
@@ -62,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
                 'admin_notifications' => $isAdmin ? $user->unreadNotifications()->limit(5)->get() : collect(),
                 'unread_notifications_count' => $isAdmin ? $user->unreadNotifications()->count() : 0,
                 'has_activity' => $isAdmin && $user->notifications()->exists(),
+                'incomplete_count' => $isAdmin ? array_sum(app(IncompleteRecordService::class)->counts()) : 0,
             ]);
         });
 

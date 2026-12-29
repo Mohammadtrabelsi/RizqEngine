@@ -46,7 +46,7 @@ class SendStockAlerts extends Command
 
         $lowStock = Product::query()
             ->with('category')
-            ->whereColumn('product_quantity', '<=', 'product_stock_alert')
+            ->needsStockAlert()
             ->orderBy('product_quantity')
             ->get();
 

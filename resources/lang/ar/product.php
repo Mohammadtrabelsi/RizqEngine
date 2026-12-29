@@ -147,4 +147,8 @@ return [
         'commande' => 'طلبية',
     ],
     'stock_worth' => 'قيمة المخزون',
+    'low_stock_alert_enabled' => 'تنبيه المخزون المنخفض',
+    'low_stock_alert_help' => 'نبّهني عندما يبلغ هذا المنتج حد التنبيه.',
+    'alert_on' => 'مفعّل',
+    'alert_off' => 'معطّل',
 ];

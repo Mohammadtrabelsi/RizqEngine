@@ -3,6 +3,7 @@
 namespace App\Livewire\Products;
 
 use App\Enums\StockStatus;
+use App\Models\Product;
 use App\Services\CategoryService;
 use App\Services\ProductCatalogService;
 use App\Services\Spreadsheets\ProductExportService;
@@ -102,6 +103,17 @@ class ProductIndex extends Component
     {
         $this->reset(['search', 'stockStatus', 'categoryId', 'supplierId', 'minPrice', 'maxPrice', 'expiry', 'tag']);
         $this->resetPage();
+    }
+
+    /**
+     * Switch the low-stock alert of one product on or off.
+     */
+    public function toggleStockAlert(int $id): void
+    {
+        abort_if(Gate::denies('edit_products'), 403);
+
+        $product = Product::findOrFail($id);
+        $product->update(['low_stock_alert_enabled' => ! $product->low_stock_alert_enabled]);
     }
 
     /**

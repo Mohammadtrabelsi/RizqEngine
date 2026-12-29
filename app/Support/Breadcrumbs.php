@@ -24,6 +24,7 @@ class Breadcrumbs
         'suppliers' => ['nav.suppliers', 'suppliers.index'],
         'currencies' => ['menu.currencies', 'currencies.index'],
         'settings' => ['nav.settings', 'settings.index'],
+        'incomplete-records' => ['completeness.title', 'incomplete-records.index'],
         'notifications' => ['app.notifications', 'notifications.index'],
         'units' => ['menu.units', 'units.index'],
         'taxes' => ['menu.taxes', 'taxes.index'],
