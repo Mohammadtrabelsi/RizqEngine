@@ -15,8 +15,8 @@ class SettingDatabaseSeeder extends Seeder
     public function run()
     {
         Setting::create([
-            'company_name' => 'RizqEngine',
-            'client_name' => 'RizqEngine',
+            'company_name' => 'Le Bon Plan',
+            'client_name' => 'Le Bon Plan',
             'company_email' => 'company@test.com',
             'company_phone' => '012345678901',
             'notification_email' => 'notification@test.com',
@@ -25,7 +25,7 @@ class SettingDatabaseSeeder extends Seeder
             'purchase_tax_mode' => 'included',
             'sale_tax_mode' => 'included',
             'footer_text' => 'Triangle Pos © 2021 || Developed by <strong><a target="_blank" href="https://fahimanzam.me">Fahim Anzam</a></strong>',
-            'company_address' => 'Tangail, Bangladesh',
+            'company_address' => 'Route Lafrane Km 5',
         ]);
     }
 }
