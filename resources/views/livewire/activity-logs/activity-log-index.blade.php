@@ -42,26 +42,33 @@
         <x-ui.view-toggle />
         <ul class="data-grid list-group list-group-flush">
             @forelse($activities as $activity)
-                <li class="list-group-item py-3" wire:key="activity-{{ $activity->id }}">
-                    <div class="d-flex justify-content-between align-items-start gap-2">
-                        <div>
-                            <div class="mb-1">
-                                <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $this->eventBadge($activity->event) }}">{{ $activity->event ?? 'n/a' }}</span>
-                                <span class="fw-bold">{{ $activity->description }}</span>
+                <li class="list-group-item px-5 py-4" wire:key="activity-{{ $activity->id }}">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div class="min-w-0">
+                            <div class="mb-3 flex flex-wrap items-center gap-2">
+                                <x-ui.tone-badge :tone="$this->eventTone($activity->event)">
+                                    {{ \Illuminate\Support\Facades\Lang::has('activitylog.event_'.$activity->event) ? __('activitylog.event_'.$activity->event) : ($activity->event ?? 'n/a') }}
+                                </x-ui.tone-badge>
+                                <span class="fw-bold text-ink">{{ $activity->description }}</span>
                             </div>
-                            <div><span class="text-muted">{{ __('activitylog.module') }}:</span> {{ $activity->log_name }}</div>
-                            <div>
-                                <span class="text-muted">{{ __('activitylog.subject') }}:</span>
-                                @if($activity->subject_type)
-                                    {{ \Illuminate\Support\Str::headline(class_basename($activity->subject_type)) }} #{{ $activity->subject_id }}
-                                @else
-                                    &mdash;
-                                @endif
-                            </div>
-                            <div><span class="text-muted">{{ __('activitylog.performed_by') }}:</span> {{ $activity->causer->name ?? 'System' }}</div>
-                            <div><span class="text-muted">{{ __('activitylog.date_time') }}:</span> {{ $activity->created_at->format('d M, Y H:i') }}</div>
+                            <dl class="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1.5 text-sm">
+                                <dt class="font-normal text-muted">{{ __('activitylog.module') }}</dt>
+                                <dd class="m-0 break-words text-ink">{{ $activity->log_name }}</dd>
+                                <dt class="font-normal text-muted">{{ __('activitylog.subject') }}</dt>
+                                <dd class="m-0 break-words text-ink">
+                                    @if($activity->subject_type)
+                                        {{ \Illuminate\Support\Str::headline(class_basename($activity->subject_type)) }} #{{ $activity->subject_id }}
+                                    @else
+                                        &mdash;
+                                    @endif
+                                </dd>
+                                <dt class="font-normal text-muted">{{ __('activitylog.performed_by') }}</dt>
+                                <dd class="m-0 break-words text-ink">{{ $activity->causer->name ?? 'System' }}</dd>
+                                <dt class="font-normal text-muted">{{ __('activitylog.date_time') }}</dt>
+                                <dd class="m-0 text-ink">{{ $activity->created_at->format('d M, Y H:i') }}</dd>
+                            </dl>
                         </div>
-                        <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm" title="{{ __('activitylog.activity_details') }}"><i class="bi bi-eye"></i></a>
+                        <a href="{{ route('activity-logs.show', $activity->id) }}" class="btn btn-outline btn-sm shrink-0" title="{{ __('activitylog.activity_details') }}"><i class="bi bi-eye"></i></a>
                     </div>
                 </li>
             @empty
