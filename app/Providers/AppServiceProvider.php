@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
             $model::observe(AdminNotificationObserver::class);
         }
 
-        // Provide low-stock products to the header notifications dropdown so the
+        // Provide low-stock products to the header alerts dropdown so the
         // query lives here instead of an inline @php block in the view.
         View::composer('layouts.header', function ($view) {
             $view->with(
@@ -59,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        // The admin's event notifications, shown in the same header dropdown.
+        // The admin's event notifications, shown in the header's activity dropdown.
         View::composer('layouts.header', function ($view) {
             $user = auth()->user();
             $isAdmin = $user !== null && $user->hasAnyRole(AdminNotifier::ROLES);
@@ -67,7 +67,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'admin_notifications' => $isAdmin ? $user->unreadNotifications()->limit(5)->get() : collect(),
                 'unread_notifications_count' => $isAdmin ? $user->unreadNotifications()->count() : 0,
-                'has_activity' => $isAdmin && $user->notifications()->exists(),
+                'sees_activity' => $isAdmin,
                 'incomplete_count' => $isAdmin ? app(IncompleteRecordService::class)->total() : 0,
             ]);
         });

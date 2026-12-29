@@ -1,7 +1,7 @@
 {{--
     RizqEngine — shared admin header.
     Redesign shell look (unified with the dashboard): page title + date subline,
-    language switcher, POS shortcut, admin and low-stock notifications and a user menu.
+    language switcher, POS shortcut, separate recent-activity and low-stock alert dropdowns and a user menu.
     The `low_quantity_products` collection is injected by a view composer in
     AppServiceProvider. `title` / `subtitle` are passed in by the layout shell.
 --}}
@@ -34,58 +34,86 @@
         @endcan
 
         @can('show_notifications')
-            <div class="relative" x-data="{ open: false }">
-                <button type="button" @click="open = !open" @click.outside="open = false"
+            {{-- Recent activity (admins only) --}}
+            @if($sees_activity ?? false)
+                <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                    <button type="button" @click="open = !open" aria-label="{{ __('notifications.activity') }}" title="{{ __('notifications.activity') }}" :aria-expanded="open"
+                            class="relative grid h-[38px] w-[38px] place-items-center rounded-ctl border border-hairline bg-white text-ink-3 transition-colors hover:text-accent">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        @if($unread_notifications_count > 0)
+                            <span class="absolute -right-1.5 -top-1.5 rounded-full bg-danger px-1.5 font-mono text-[10px] font-semibold text-white">
+                                {{ $unread_notifications_count > 9 ? '9+' : $unread_notifications_count }}
+                            </span>
+                        @endif
+                    </button>
+
+                    <div x-show="open" x-cloak x-transition
+                         class="fixed inset-x-4 z-40 mt-2 overflow-hidden rounded-card border border-hairline bg-white shadow-xl sm:absolute sm:inset-x-auto sm:end-0 sm:w-[340px]">
+                        <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
+                            <p class="font-display text-sm font-bold">{{ __('notifications.activity') }}</p>
+                            @if($admin_notifications->isNotEmpty())
+                                <form action="{{ route('notifications.read-all') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="rounded-full bg-ok-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-ok">{{ __('app.all-clear') }}</button>
+                                </form>
+                            @endif
+                        </div>
+
+                        @if(($incomplete_count ?? 0) > 0)
+                            <a href="{{ route('incomplete-records.index') }}" class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3 text-[13px] font-semibold text-accent hover:bg-canvas">
+                                <span>{{ __('completeness.title') }}</span>
+                                <span class="rounded-full bg-warn-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-warn">{{ $incomplete_count }}</span>
+                            </a>
+                        @endif
+
+                        <div class="max-h-[320px] overflow-y-auto">
+                            @forelse($admin_notifications as $notification)
+                                @include('notifications._item')
+                            @empty
+                                @if(($incomplete_count ?? 0) === 0)
+                                    <div class="px-4 py-8 text-center">
+                                        <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
+                                        <p class="mt-1 text-[12.5px] text-muted">{{ __('app.no-notifications') }}</p>
+                                    </div>
+                                @endif
+                            @endforelse
+                        </div>
+
+                        <a href="{{ route('notifications.index') }}" class="block border-t border-hairline px-4 py-3 text-center text-[13px] font-semibold text-accent hover:text-accent-hover">
+                            {{ __('notifications.view_all') }}
+                        </a>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Low-stock alerts --}}
+            @php($alerts_count = ($low_quantity_products ?? collect())->count())
+            <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                <button type="button" @click="open = !open" aria-label="{{ __('app.alerts') }}" title="{{ __('app.alerts') }}" :aria-expanded="open"
                         class="relative grid h-[38px] w-[38px] place-items-center rounded-ctl border border-hairline bg-white text-ink-3 transition-colors hover:text-accent">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    @php($bell_count = ($low_quantity_products ?? collect())->count() + ($unread_notifications_count ?? 0))
-                    @if($bell_count > 0)
-                        <span class="absolute -right-1.5 -top-1.5 rounded-full bg-danger px-1.5 font-mono text-[10px] font-semibold text-white">
-                            {{ $bell_count > 9 ? '9+' : $bell_count }}
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    @if($alerts_count > 0)
+                        <span class="absolute -right-1.5 -top-1.5 rounded-full bg-warn px-1.5 font-mono text-[10px] font-semibold text-white">
+                            {{ $alerts_count > 9 ? '9+' : $alerts_count }}
                         </span>
                     @endif
                 </button>
 
                 <div x-show="open" x-cloak x-transition
-                     class="absolute end-0 z-40 mt-2 w-[340px] overflow-hidden rounded-card border border-hairline bg-white shadow-xl">
-                    @if($has_activity ?? false)
-                        <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
-                            <p class="font-display text-sm font-bold">{{ __('notifications.activity') }}</p>
-                            <div class="flex items-center gap-3">
-                                @if($admin_notifications->isNotEmpty())
-                                    <form action="{{ route('notifications.read-all') }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="rounded-full bg-ok-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-ok">{{ __('app.all-clear') }}</button>
-                                    </form>
-                                @endif
-                                <a href="{{ route('notifications.index') }}" class="text-[12.5px] font-semibold text-accent hover:text-accent-hover">{{ __('notifications.view_all') }}</a>
-                            </div>
+                     class="fixed inset-x-4 z-40 mt-2 overflow-hidden rounded-card border border-hairline bg-white shadow-xl sm:absolute sm:inset-x-auto sm:end-0 sm:w-[340px]">
+                    <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
+                        <div>
+                            <p class="font-display text-sm font-bold">{{ __('app.alerts') }}</p>
+                            <p class="text-[12px] text-body">{{ __('app.low-stock-alerts') }}</p>
                         </div>
-                        <div class="max-h-[260px] overflow-y-auto">
-                            @foreach($admin_notifications as $notification)
-                                @include('notifications._item')
-                            @endforeach
-                        </div>
-                    @endif
-
-                    @if(($incomplete_count ?? 0) > 0)
-                        <a href="{{ route('incomplete-records.index') }}" class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3 text-[13px] font-semibold text-accent hover:bg-canvas">
-                            <span>{{ __('completeness.title') }}</span>
-                            <span class="rounded-full bg-warn-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-warn">{{ $incomplete_count }}</span>
-                        </a>
-                    @endif
-
-                    @if(($low_quantity_products ?? collect())->isNotEmpty())
-                        <div class="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3.5">
-                            <div>
-                                <p class="font-display text-sm font-bold">{{ __('app.notifications') }}</p>
-                                <p class="text-[12px] text-body">{{ __('app.low-stock-alerts') }}</p>
-                            </div>
+                        @if($alerts_count > 0)
                             <span class="rounded-full bg-warn-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-warn">
-                                {{ $low_quantity_products->count() }} {{ __('app.alerts') }}
+                                {{ $alerts_count }} {{ __('app.alerts') }}
                             </span>
-                        </div>
+                        @endif
+                    </div>
 
+                    @if($alerts_count > 0)
                         <div class="max-h-[320px] overflow-y-auto">
                             @foreach($low_quantity_products as $product)
                                 <a href="{{ route('products.show', $product->id) }}"
@@ -116,17 +144,14 @@
                                 </a>
                             @endforeach
                         </div>
-                    @elseif(($admin_notifications ?? collect())->isEmpty() && ($incomplete_count ?? 0) === 0)
-                        <div class="px-4 py-8 text-center">
-                            <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
-                            <p class="mt-1 text-[12.5px] text-muted">{{ __('app.no-notifications') }}</p>
-                        </div>
-                    @endif
 
-                    @if(($low_quantity_products ?? collect())->count() > 0)
                         <a href="{{ route('products.index') }}" class="block border-t border-hairline px-4 py-3 text-center text-[13px] font-semibold text-accent hover:text-accent-hover">
                             {{ __('app.view-all-products') }}
                         </a>
+                    @else
+                        <div class="px-4 py-8 text-center">
+                            <p class="text-[13.5px] font-semibold">{{ __('app.all-good') }}</p>
+                        </div>
                     @endif
                 </div>
             </div>
