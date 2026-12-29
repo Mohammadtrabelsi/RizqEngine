@@ -2,9 +2,9 @@
 
 namespace Database\Seeders\LeBonPlan;
 
-use App\Models\Category;
 use App\Models\Product;
 use App\Models\Supplier;
+use App\Support\Catalogue\ProductCategories;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -19,10 +19,7 @@ class ProductSeeder extends Seeder
 {
     public function run(): void
     {
-        $category = Category::firstOrCreate(
-            ['category_code' => 'CA_LBP'],
-            ['category_name' => 'Le Bon Plan']
-        );
+        $categories = ProductCategories::ensureExist();
 
         $suppliers = Supplier::all()->pluck('id', 'supplier_name');
 
@@ -34,7 +31,7 @@ class ProductSeeder extends Seeder
             $product = Product::firstOrCreate(
                 ['product_code' => sprintf('19%05d', $row['ligne'])],
                 [
-                    'category_id' => $category->id,
+                    'category_id' => $categories[ProductCategories::codeFor($row['designation']) ?? ProductCategories::TOOLS],
                     'supplier_id' => $suppliers[$row['fournisseur']] ?? null,
                     'product_name' => $row['designation'],
                     'product_barcode_symbology' => 'C128',
