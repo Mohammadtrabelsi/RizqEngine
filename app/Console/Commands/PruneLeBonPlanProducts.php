@@ -3,13 +3,13 @@
 namespace App\Console\Commands;
 
 use App\Models\Product;
-use Database\Seeders\LeBonPlanSeeder;
+use Database\Seeders\LeBonPlan\ProductSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Deletes every product whose name is not part of the canonical "Le Bon Plan"
- * catalogue defined in {@see LeBonPlanSeeder}.
+ * catalogue defined in {@see ProductSeeder}.
  *
  * A product is kept when any of its stored translations matches one of the
  * seeder's product names, so seeded products that later received a translation
@@ -28,12 +28,12 @@ class PruneLeBonPlanProducts extends Command
     /**
      * @var string
      */
-    protected $description = 'Delete all products that do not exist in the LeBonPlanSeeder catalogue.';
+    protected $description = 'Delete all products that do not exist in the Le Bon Plan catalogue.';
 
     public function handle(): int
     {
-        $canonical = collect(LeBonPlanSeeder::productRows())
-            ->map(fn (array $row): string => $this->normalise($row[0]))
+        $canonical = collect(ProductSeeder::rows())
+            ->map(fn (array $row): string => $this->normalise($row['designation']))
             ->unique()
             ->flip();
 
@@ -55,12 +55,12 @@ class PruneLeBonPlanProducts extends Command
         });
 
         if ($toDelete->isEmpty()) {
-            $this->info('No products to prune — every product exists in the LeBonPlanSeeder catalogue.');
+            $this->info('No products to prune — every product exists in the Le Bon Plan catalogue.');
 
             return self::SUCCESS;
         }
 
-        $this->warn(sprintf('%d product(s) are not in the LeBonPlanSeeder catalogue:', $toDelete->count()));
+        $this->warn(sprintf('%d product(s) are not in the Le Bon Plan catalogue:', $toDelete->count()));
         foreach ($toDelete as $product) {
             $this->line(sprintf('  - [#%d] %s', $product->id, (string) $product->product_name));
         }

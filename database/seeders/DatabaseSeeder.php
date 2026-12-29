@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\LeBonPlan\ProductSeeder;
+use Database\Seeders\LeBonPlan\SupplierSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -28,11 +30,11 @@ class DatabaseSeeder extends Seeder
         $this->call(WarehouseDatabaseSeeder::class);
         $this->call(ExpenseCategoryDatabaseSeeder::class);
 
-        // Demo catalogue and address book. Categories and suppliers are
+        // Catalogue and address book (Le Bon Plan suppliers and products). Categories and suppliers are
         // seeded before products, which reference them by foreign key.
         $this->call(CategoryDatabaseSeeder::class);
-        $this->call(SupplierDatabaseSeeder::class);
-        $this->call(ProductDatabaseSeeder::class);
+        $this->call(SupplierSeeder::class);
+        $this->call(ProductSeeder::class);
         $this->call(CustomerDatabaseSeeder::class);
         $this->call(DriverDatabaseSeeder::class);
         $this->call(VehicleDatabaseSeeder::class);
