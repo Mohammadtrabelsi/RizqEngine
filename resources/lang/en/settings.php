@@ -39,4 +39,8 @@ return [
     'sale_tax_mode_hint' => 'Default mode for sale-side documents (quotes, orders, invoices).',
     'fiscal_stamp_amount' => 'Fiscal stamp (timbre fiscal)',
     'invoice_legal_mention' => 'Invoice legal mentions',
+    'client_description' => 'Client description',
+    'platform_description' => 'Platform description',
+    'client_promotion' => 'Client promotion',
+    'platform_promotion' => 'Platform promotion',
 ];

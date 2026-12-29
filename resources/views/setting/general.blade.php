@@ -69,6 +69,33 @@
                         </div>
 
                         <div class="form-row">
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="client_description">{{ __('settings.client_description') }}</label>
+                                    <textarea class="form-control" name="client_description" id="client_description" rows="3" maxlength="500">{{ old('client_description', $settings->client_description) }}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="platform_description">{{ __('settings.platform_description') }}</label>
+                                    <textarea class="form-control" name="platform_description" id="platform_description" rows="3" maxlength="500">{{ old('platform_description', $settings->platform_description) }}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="client_promotion">{{ __('settings.client_promotion') }}</label>
+                                    <textarea class="form-control" name="client_promotion" id="client_promotion" rows="3" maxlength="500">{{ old('client_promotion', $settings->client_promotion) }}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label for="platform_promotion">{{ __('settings.platform_promotion') }}</label>
+                                    <textarea class="form-control" name="platform_promotion" id="platform_promotion" rows="3" maxlength="500">{{ old('platform_promotion', $settings->platform_promotion) }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
                             <div class="col-lg-4">
                                 <div class="mb-4">
                                     <label for="default_currency_id">Default Currency <span class="text-danger">*</span></label>

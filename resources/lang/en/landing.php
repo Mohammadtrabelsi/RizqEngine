@@ -16,4 +16,6 @@ return [
     'stat.skus' => 'Stat.skus',
     'stat.till' => 'Stat.till',
     'stock_synced' => 'Stock synced',
+    'platform_description' => 'RizqEngine is a point of sale and inventory management system for sales, stock, purchases and reporting.',
+    'promotion_from' => 'Offer from :name',
 ];

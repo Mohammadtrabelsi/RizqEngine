@@ -16,4 +16,6 @@ return [
     'stat.skus' => 'وحدات حفظ المخزون (SKU)',
     'stat.till' => 'صندوق النقدية (Till)',
     'stock_synced' => 'المخزون متزامن',
+    'platform_description' => 'RizqEngine نظام نقاط بيع وإدارة مخزون للمبيعات والمخزون والمشتريات والتقارير.',
+    'promotion_from' => 'عرض من :name',
 ];

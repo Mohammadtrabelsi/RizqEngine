@@ -39,4 +39,8 @@ return [
     'sale_tax_mode_hint' => 'Mode par défaut pour les documents de vente (devis, commandes, factures).',
     'fiscal_stamp_amount' => 'Timbre fiscal',
     'invoice_legal_mention' => 'Mentions légales de la facture',
+    'client_description' => 'Description du client',
+    'platform_description' => 'Description de la plateforme',
+    'client_promotion' => 'Promotion du client',
+    'platform_promotion' => 'Promotion de la plateforme',
 ];

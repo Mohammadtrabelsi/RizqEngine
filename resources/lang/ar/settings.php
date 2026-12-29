@@ -39,4 +39,8 @@ return [
     'sale_tax_mode_hint' => 'الوضع الافتراضي لمستندات البيع (عروض الأسعار، الطلبات، الفواتير).',
     'fiscal_stamp_amount' => 'الطابع الجبائي',
     'invoice_legal_mention' => 'البيانات القانونية للفاتورة',
+    'client_description' => 'وصف العميل',
+    'platform_description' => 'وصف المنصة',
+    'client_promotion' => 'عرض العميل الترويجي',
+    'platform_promotion' => 'عرض المنصة الترويجي',
 ];
