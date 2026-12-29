@@ -6,8 +6,8 @@ use App\Models\Supplier;
 use Illuminate\Database\Seeder;
 
 /**
- * Suppliers listed in columns L–O of the "Etat de Stock Le Bon Plan" sheet.
- * The sheet only gives their names; payment variants such as "(Esp)" or
+ * Suppliers of the "Etat de Stock Le Bon Plan" sheet: those listed in columns
+ * L–O, plus those only named in an article. The sheet only gives names; payment variants such as "(Esp)" or
  * "(Cheq)" are merged into one supplier.
  */
 class SupplierSeeder extends Seeder
@@ -33,6 +33,7 @@ class SupplierSeeder extends Seeder
         'Samir Gwiaa',
         'Amal',
         'luxplat',
+        'Nader Makni',
     ];
 
     public function run(): void

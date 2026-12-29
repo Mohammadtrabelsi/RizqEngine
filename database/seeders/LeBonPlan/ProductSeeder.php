@@ -31,7 +31,7 @@ class ProductSeeder extends Seeder
 
             // The code is derived from the sheet line, so re-running the seeder
             // does not duplicate products.
-            Product::firstOrCreate(
+            $product = Product::firstOrCreate(
                 ['product_code' => sprintf('19%05d', $row['ligne'])],
                 [
                     'category_id' => $category->id,
@@ -47,6 +47,15 @@ class ProductSeeder extends Seeder
                     'product_tax_type' => 1,
                 ]
             );
+
+            // Existing products only get the name and supplier refreshed, so
+            // their stock and prices are left as they are.
+            if (! $product->wasRecentlyCreated) {
+                $product->update([
+                    'product_name' => $row['designation'],
+                    'supplier_id' => $suppliers[$row['fournisseur']] ?? $product->supplier_id,
+                ]);
+            }
         }
     }
 
