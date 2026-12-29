@@ -19,7 +19,7 @@ use Throwable;
  * actions it offers: re-running the checks and saving a database backup.
  *
  * Only summaries are returned: no file paths, credentials, environment
- * values or download links ever leave this service.
+ * values ever leave this service.
  */
 class SystemStatusService
 {

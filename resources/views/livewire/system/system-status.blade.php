@@ -102,7 +102,14 @@
                                         @endif
                                     </div>
                                     <div class="dl-td text-end font-mono" data-label="{{ __('system.backup_count') }}" role="cell">{{ $backup['count'] }}</div>
-                                    <div class="dl-td font-mono" data-label="{{ __('system.newest_backup') }}" role="cell">{{ $backup['newest'] ?? '—' }}</div>
+                                    <div class="dl-td font-mono" data-label="{{ __('system.newest_backup') }}" role="cell">
+                                        {{ $backup['newest'] ?? '—' }}
+                                        @if ($backup['newest'])
+                                            <a href="{{ route('system-status.backups.download', $backup['disk']) }}" class="btn btn-sm btn-primary ms-2 font-sans">
+                                                <i class="bi bi-download"></i> {{ __('system.download') }}
+                                            </a>
+                                        @endif
+                                    </div>
                                     <div class="dl-td text-end font-mono" data-label="{{ __('system.used_storage') }}" role="cell">{{ number_format($backup['used_storage_mb'], 2) }} MB</div>
                                 </div>
                             @endforeach

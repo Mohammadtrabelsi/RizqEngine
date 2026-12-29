@@ -9,8 +9,8 @@ use Livewire\Component;
 /**
  * Admin "System status" screen: application health checks and backup status.
  *
- * A database backup can be saved from here. Downloading, cleaning up and
- * restoring backups stay on the command line / scheduler.
+ * A database backup can be saved from here, and the newest archive downloaded
+ * (BackupDownloadController). Clean-up and restore stay on the command line.
  */
 class SystemStatus extends Component
 {

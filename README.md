@@ -172,7 +172,7 @@ space, plus optional queue, schedule and backup checks, every minute through
 the scheduler.
 
 - `GET /health` returns only `{"healthy": true|false}` (200 / 503), for uptime monitors.
-- **System status** (`/system-status`) shows the detailed results and backup status, and has a **Back up database now** button. It requires the `access_system_monitoring` permission (Owner, Admin, Super Admin).
+- **System status** (`/system-status`) shows the detailed results and backup status, and has buttons to back up the database and to download the newest backup. It requires the `access_system_monitoring` permission (Owner, Admin, Super Admin).
 - Set `HEALTH_TO_ADDRESS` to receive failure e-mails.
 
 ```
