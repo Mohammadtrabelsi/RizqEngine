@@ -71,4 +71,24 @@ class BarcodeGenerationTest extends TestCase
             ->set('showPrice', false)
             ->assertCount('labels', 0);
     }
+
+    public function test_qr_codes_are_generated_for_a_non_numeric_product_code(): void
+    {
+        $product = Product::factory()->create(['product_code' => 'ABC-0001']);
+
+        Livewire::test(ProductTable::class)
+            ->call('productSelected', $product)
+            ->set("items.{$product->id}.quantity", 2)
+            ->call('generateQrCodes')
+            ->assertCount('labels', 2);
+    }
+
+    public function test_a_product_can_be_preloaded_with_its_qr_code(): void
+    {
+        $product = Product::factory()->create(['product_code' => 'ABC-0001']);
+
+        Livewire::test(ProductTable::class, ['productId' => $product->id, 'qr' => true])
+            ->assertCount('items', 1)
+            ->assertCount('labels', 1);
+    }
 }

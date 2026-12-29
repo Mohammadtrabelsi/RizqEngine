@@ -90,6 +90,7 @@ return [
     'margin' => 'Desired margin (%)',
     'margin_help' => 'The sale price is calculated from the cost and margin: price = cost × (1 + margin / 100).',
     'print_barcode' => 'Print barcode',
+    'generate_qr_code' => 'Generate QR code',
     'product-already-added-to-cart' => 'Product already added to cart',
     'product-category-created' => 'Product category created',
     'product-category-deleted' => 'Product category deleted',

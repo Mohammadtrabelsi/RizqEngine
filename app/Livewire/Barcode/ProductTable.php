@@ -5,6 +5,7 @@ namespace App\Livewire\Barcode;
 use App\Models\Product;
 use Livewire\Component;
 use Milon\Barcode\Facades\DNS1DFacade;
+use Milon\Barcode\Facades\DNS2DFacade;
 
 class ProductTable extends Component
 {
@@ -31,10 +32,25 @@ class ProductTable extends Component
 
     protected $listeners = ['productSelected'];
 
-    public function mount()
+    /**
+     * Optionally preload one product and its QR label (product page shortcut).
+     */
+    public function mount(?int $productId = null, bool $qr = false)
     {
         $this->items = [];
         $this->labels = [];
+
+        $product = $productId ? Product::find($productId) : null;
+
+        if (! $product) {
+            return;
+        }
+
+        $this->productSelected($product);
+
+        if ($qr) {
+            $this->generateQrCodes();
+        }
     }
 
     public function render()
@@ -82,6 +98,41 @@ class ProductTable extends Component
      */
     public function generateBarcodes()
     {
+        $this->generateLabels(function (Product $product) {
+            if (! is_numeric($product->product_code)) {
+                session()->flash('error', trans('product.invalid-product-code').': '.$product->product_name);
+
+                return null;
+            }
+
+            return DNS1DFacade::getBarCodeSVG(
+                $product->product_code,
+                $product->product_barcode_symbology,
+                2,
+                60,
+                'black',
+                false
+            );
+        });
+    }
+
+    /**
+     * Generate the QR code labels for every queued product.
+     * Unlike 1D barcodes, any product code can be encoded.
+     */
+    public function generateQrCodes()
+    {
+        $this->generateLabels(
+            fn (Product $product) => DNS2DFacade::getBarcodeSVG($product->product_code, 'QRCODE', 4, 4)
+        );
+    }
+
+    /**
+     * Build one label per queued unit. $render returns the SVG for a
+     * product, or null to abort the whole generation.
+     */
+    private function generateLabels(callable $render)
+    {
         if (empty($this->items)) {
             session()->flash('error', trans('product.no-products-found'));
 
@@ -102,20 +153,13 @@ class ProductTable extends Component
             $product = $item['product'];
             $quantity = max(1, (int) $item['quantity']);
 
-            if (! is_numeric($product->product_code)) {
-                session()->flash('error', trans('product.invalid-product-code').': '.$product->product_name);
+            $svg = $render($product);
+
+            if ($svg === null) {
+                $this->labels = [];
 
                 return;
             }
-
-            $svg = DNS1DFacade::getBarCodeSVG(
-                $product->product_code,
-                $product->product_barcode_symbology,
-                2,
-                60,
-                'black',
-                false
-            );
 
             for ($i = 1; $i <= $quantity; $i++) {
                 $this->labels[] = [
