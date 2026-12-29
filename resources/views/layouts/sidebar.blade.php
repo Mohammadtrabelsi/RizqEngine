@@ -175,7 +175,7 @@
             <li class="app-sidebar-heading">{{ __('finance.monthly_budgets') }}</li>
             <li class="app-sidebar-item {{ $inFinance ? 'is-active' : '' }}">
                 <button type="button" class="app-sidebar-link app-sidebar-toggle {{ $inFinance ? 'is-open' : '' }}" data-toggle="submenu" aria-expanded="{{ $inFinance ? 'true' : 'false' }}">
-                    <span class="app-sidebar-link-group"><i class="bi bi-piggy-bank"></i> <span>{{ __('finance.monthly_budgets') }}</span></span>
+                    <span class="app-sidebar-link-group"><i class="bi bi-calendar2-month"></i> <span>{{ __('finance.monthly_budgets') }}</span></span>
                     <i class="bi bi-chevron-down app-sidebar-caret"></i>
                 </button>
                 <ul class="app-sidebar-sublist {{ $inFinance ? 'is-open' : '' }}">
