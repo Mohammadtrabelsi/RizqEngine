@@ -43,6 +43,9 @@
                     <a href="{{ route('barcode.print') }}" class="btn btn-outline">
                         <i class="bi bi-upc"></i> {{ __('product.print_barcode') }}
                     </a>
+                    <a href="{{ route('barcode.print', ['product' => $product->id, 'type' => 'qr']) }}" class="btn btn-outline">
+                        <i class="bi bi-qr-code"></i> {{ __('product.generate_qr_code') }}
+                    </a>
                 @endcan
                 @can('edit_products')
                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary">
@@ -111,6 +114,7 @@
                 <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
                     <x-report.panel :title="__('product.stock_information')">
                         <dl class="m-0 space-y-2 px-5 py-4 text-sm">
+                            <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.low_stock_alert_enabled') }}</dt><dd class="m-0 text-end font-mono">{{ $product->low_stock_alert_enabled ? __('product.alert_on') : __('product.alert_off') }}</dd></div>
                             <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.alert_threshold') }}</dt><dd class="m-0 text-end font-mono">{{ $product->product_stock_alert }} {{ $unit }}</dd></div>
                             <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.stock_alert_max') }}</dt><dd class="m-0 text-end font-mono">{{ $product->product_stock_alert_max ? $product->product_stock_alert_max.' '.$unit : '—' }}</dd></div>
                             <div class="flex justify-between gap-3"><dt class="font-normal text-body">{{ __('product.stock_worth') }} · {{ __('product.by_cost') }}</dt><dd class="m-0 text-end font-mono font-semibold">{{ format_currency($cost * $quantity) }}</dd></div>

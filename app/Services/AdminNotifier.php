@@ -32,6 +32,7 @@ class AdminNotifier
         string $subject,
         string $name,
         ?string $url = null,
+        array $extra = [],
     ): void {
         $actor = auth()->user();
 
@@ -39,18 +40,38 @@ class AdminNotifier
             return;
         }
 
-        $admins = User::isActive()
-            ->whereHas('roles', fn ($query) => $query->whereIn('name', self::ROLES))
-            ->get();
-
-        Notification::send($admins, new AdminEventNotification([
-            'category' => $type->value,
+        $this->send($type, [
             'event' => $event,
             'subject' => $subject,
             'name' => $name,
             'actor' => $actor->name,
             'url' => $url,
-        ]));
+        ] + $extra);
+    }
+
+    /**
+     * Notify the admins even when nobody is signed in (shell and scheduled
+     * work). The signed-in user is named as the actor when there is one.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    public function broadcast(NotificationType $type, array $payload): void
+    {
+        if ($this->isEnabled($type)) {
+            $this->send($type, $payload + ['actor' => auth()->user()->name ?? __('completeness.system')]);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    private function send(NotificationType $type, array $payload): void
+    {
+        $admins = User::isActive()
+            ->whereHas('roles', fn ($query) => $query->whereIn('name', self::ROLES))
+            ->get();
+
+        Notification::send($admins, new AdminEventNotification(['category' => $type->value] + $payload));
     }
 
     /**

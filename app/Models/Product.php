@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
 use App\Enums\StockStatus;
+use App\Traits\ChecksCompleteness;
 use App\Traits\HasDefaultTranslations;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
@@ -33,6 +35,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $product_unit
  * @property int $product_stock_alert
  * @property int|null $product_stock_alert_max
+ * @property bool $low_stock_alert_enabled
  * @property int $product_order_tax
  * @property int $product_tax_type
  * @property string|null $product_note
@@ -41,9 +44,9 @@ use Spatie\Translatable\HasTranslations;
  * @property-read StockStatus $stock_status Derived from quantity and alert threshold.
  * @property-read bool $is_expired Whether the product's expiry date has passed.
  */
-class Product extends Model implements HasMedia
+class Product extends Model implements Completable, HasMedia
 {
-    use HasDefaultTranslations, HasFactory, HasTags, HasTranslations, InteractsWithMedia, RecordsActivity, TracksUserActions;
+    use ChecksCompleteness, HasDefaultTranslations, HasFactory, HasTags, HasTranslations, InteractsWithMedia, RecordsActivity, TracksUserActions;
 
     /** Tag "type" used to scope product tags (spatie/laravel-tags). */
     public const TAG_TYPE = 'product';
@@ -52,13 +55,31 @@ class Product extends Model implements HasMedia
 
     protected $with = ['media'];
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'low_stock_alert_enabled' => true,
+    ];
+
     /** @var array<string, string> */
     protected $casts = [
         'expiry_date' => 'date',
+        'low_stock_alert_enabled' => 'boolean',
     ];
 
     /** @var array<int, string> */
     public array $translatable = ['product_name', 'product_note'];
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'product_code' => [],
+            'product_unit' => [],
+            'supplier_id' => [],
+            'product_cost' => ['positive' => true],
+            'product_price' => ['positive' => true],
+        ];
+    }
 
     protected static function newFactory()
     {
@@ -237,6 +258,18 @@ class Product extends Model implements HasMedia
                         ->orWhereColumn('product_quantity', '<=', 'product_stock_alert_max');
                 }),
         };
+    }
+
+    /**
+     * Products at or below their alert level whose low-stock alert is switched on.
+     *
+     * @param  Builder<Product>  $query
+     * @return Builder<Product>
+     */
+    public function scopeNeedsStockAlert(Builder $query): Builder
+    {
+        return $query->where('low_stock_alert_enabled', true)
+            ->whereColumn('product_quantity', '<=', 'product_stock_alert');
     }
 
     /**

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
 use Database\Factories\SupplierFactory;
@@ -23,15 +25,28 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property string|null $legal_form
  * @property string|null $fiscal_category
  */
-class Supplier extends Model implements HasMedia
+class Supplier extends Model implements Completable, HasMedia
 {
-    use HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
+    use ChecksCompleteness, HasFactory, InteractsWithMedia, RecordsActivity, TracksUserActions;
 
     protected $casts = [
         'subject_to_withholding' => 'boolean',
     ];
 
     protected $guarded = [];
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'supplier_email' => [],
+            'supplier_phone' => [],
+            'tax_identification_number' => [],
+            'address' => [],
+            'city' => [],
+            'country' => [],
+        ];
+    }
 
     public function registerMediaCollections(): void
     {

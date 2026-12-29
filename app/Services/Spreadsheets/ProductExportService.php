@@ -56,6 +56,7 @@ class ProductExportService
                 'product_cost' => $product->product_cost,
                 'product_price' => $product->product_price,
                 'product_stock_alert' => $product->product_stock_alert,
+                'low_stock_alert_enabled' => (int) $product->low_stock_alert_enabled,
                 'product_order_tax' => $product->product_order_tax,
                 'product_tax_type' => $product->product_tax_type,
                 'product_note' => $product->product_note,

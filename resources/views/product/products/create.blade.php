@@ -134,6 +134,17 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="mb-4">
+                                <input type="hidden" name="low_stock_alert_enabled" value="0">
+                                <label class="m-0 flex cursor-pointer items-start gap-3 rounded-ctl border border-hairline px-4 py-3">
+                                    <input type="checkbox" class="mt-1" name="low_stock_alert_enabled" value="1" @checked(old('low_stock_alert_enabled', 1))>
+                                    <span>
+                                        <span class="block text-sm font-semibold">{{ __('product.low_stock_alert_enabled') }}</span>
+                                        <span class="block text-xs text-muted">{{ __('product.low_stock_alert_help') }}</span>
+                                    </span>
+                                </label>
+                            </div>
                     </x-form-card>
                     <x-form-card :title="__('product.additional_details')" icon="bi-card-text">
                             <div class="form-row">

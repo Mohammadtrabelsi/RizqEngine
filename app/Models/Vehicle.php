@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\TracksUserActions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,8 +18,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $model
  * @property string|null $note
  */
-class Vehicle extends Model
+class Vehicle extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'brand' => [],
+            'model' => [],
+        ];
+    }
+
     use HasFactory, TracksUserActions;
 
     protected $guarded = [];

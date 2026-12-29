@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
 use Database\Factories\WarehouseFactory;
@@ -24,8 +26,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $is_active
  * @property string|null $note
  */
-class Warehouse extends Model
+class Warehouse extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'phone' => [],
+            'city' => [],
+            'address' => [],
+        ];
+    }
+
     use HasFactory, RecordsActivity, TracksUserActions;
 
     protected $guarded = [];

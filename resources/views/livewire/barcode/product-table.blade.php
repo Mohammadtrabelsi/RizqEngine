@@ -75,6 +75,12 @@
                     {{ __('product.generate-barcodes') }}
                 </button>
 
+                <button wire:click="generateQrCodes" wire:loading.attr="disabled" type="button" class="btn btn-outline w-full justify-center" @disabled(empty($items))>
+                    <span wire:loading wire:target="generateQrCodes" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <i wire:loading.remove wire:target="generateQrCodes" class="bi bi-qr-code"></i>
+                    {{ __('product.generate_qr_code') }}
+                </button>
+
                 <p class="m-0 text-xs font-semibold text-warn">{{ __('product.note') }}: {{ __('product.product_code_must_be_number') }}</p>
                 <p class="m-0 text-xs leading-relaxed text-body">{{ __('product.barcode_generation_explanation') }}</p>
             </div>

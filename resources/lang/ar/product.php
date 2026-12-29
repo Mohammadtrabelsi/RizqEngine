@@ -87,6 +87,7 @@ return [
     'margin' => 'الهامش المطلوب (٪)',
     'margin_help' => 'يُحسب سعر البيع من التكلفة والهامش: السعر = التكلفة × (1 + الهامش / 100).',
     'print_barcode' => 'طباعة الباركود',
+    'generate_qr_code' => 'إنشاء رمز QR',
     'product-already-added-to-cart' => 'المنتج مضاف بالفعل إلى السلة',
     'product-category-created' => 'تم إنشاء فئة المنتج',
     'product-category-deleted' => 'تم حذف فئة المنتج',
@@ -147,4 +148,8 @@ return [
         'commande' => 'طلبية',
     ],
     'stock_worth' => 'قيمة المخزون',
+    'low_stock_alert_enabled' => 'تنبيه المخزون المنخفض',
+    'low_stock_alert_help' => 'نبّهني عندما يبلغ هذا المنتج حد التنبيه.',
+    'alert_on' => 'مفعّل',
+    'alert_off' => 'معطّل',
 ];

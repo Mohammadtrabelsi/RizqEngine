@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Contracts\Completable;
+use App\Traits\ChecksCompleteness;
 use App\Traits\TracksUserActions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,8 +20,18 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $apply_to Where the tax may be selected: "product", "purchase", "sale" or the legacy "order" (both sides)
  * @property int $order Position taxes are applied/listed in when combined
  */
-class Tax extends Model
+class Tax extends Model implements Completable
 {
+    use ChecksCompleteness;
+
+    /** Details every record needs before it counts as complete. */
+    public static function completenessRules(): array
+    {
+        return [
+            'name' => [],
+        ];
+    }
+
     use HasFactory, TracksUserActions;
 
     const TYPE_PERCENTAGE = 'percentage';

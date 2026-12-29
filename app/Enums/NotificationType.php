@@ -14,6 +14,7 @@ enum NotificationType: string
     case Payments = 'payments';
     case Reports = 'reports';
     case Suppliers = 'suppliers';
+    case Incomplete = 'incomplete';
 
     public function label(): string
     {

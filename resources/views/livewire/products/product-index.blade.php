@@ -184,6 +184,17 @@
                                 <small class="text-muted">{{ __('product.quantity') }}</small>
                                 <small class="fw-bold">{{ $product->product_quantity }} {{ $product->product_unit }}</small>
                             </div>
+                            @can('edit_products')
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <small class="text-muted">{{ __('product.low_stock_alert_enabled') }}</small>
+                                    <button type="button" wire:click="toggleStockAlert({{ $product->id }})" wire:loading.attr="disabled"
+                                            aria-pressed="{{ $product->low_stock_alert_enabled ? 'true' : 'false' }}"
+                                            @class(['btn btn-sm', 'btn-primary' => $product->low_stock_alert_enabled, 'btn-outline' => ! $product->low_stock_alert_enabled])>
+                                        <i class="bi {{ $product->low_stock_alert_enabled ? 'bi-bell-fill' : 'bi-bell-slash' }}"></i>
+                                        {{ $product->low_stock_alert_enabled ? __('product.alert_on') : __('product.alert_off') }}
+                                    </button>
+                                </div>
+                            @endcan
                             @if($product->expiry_date)
                                 <div class="d-flex justify-content-between mt-1">
                                     <small class="text-muted">{{ __('product.expiry_date') }}</small>
