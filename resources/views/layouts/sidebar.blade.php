@@ -14,7 +14,7 @@
             @if($sidebarSettings->client_logo)
                 <img src="{{ \Illuminate\Support\Facades\Storage::url($sidebarSettings->client_logo) }}" alt="{{ $sidebarSettings->client_name ?? 'Client logo' }}" class="app-sidebar-logo-img">
             @endif
-            <x-logo-mark tone="dark" />
+            <x-logo-mark />
             <span class="app-sidebar-brand-name">{{ $sidebarSettings->client_name ?? 'RizqEngine' }}</span>
         </a>
         <button class="app-sidebar-close d-lg-none" type="button"

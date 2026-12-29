@@ -28,12 +28,7 @@
             @if($clientLogo = client_logo_url())
                 <img src="{{ $clientLogo }}" alt="{{ settings()->client_name ?? 'Client logo' }}" class="login-brand__client-logo" style="height:26px;width:auto;object-fit:contain;">
             @endif
-            <svg width="26" height="23" viewBox="0 0 100 90" aria-hidden="true">
-                <polygon points="50,5 27.5,47.5 72.5,47.5" fill="none" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"></polygon>
-                <polygon points="5,90 27.5,47.5 50,90" fill="none" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"></polygon>
-                <polygon points="95,90 72.5,47.5 50,90" fill="none" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"></polygon>
-                <polygon points="27.5,47.5 72.5,47.5 50,90" fill="#4f46e5" stroke="#4f46e5" stroke-width="7" stroke-linejoin="round"></polygon>
-            </svg>
+            <x-logo :size="26" />
             <span class="login-brand__name text-ink font-weight-bold">RizqEngine</span>
         </div>
 
