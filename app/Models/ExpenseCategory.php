@@ -7,6 +7,7 @@ use App\Traits\RecordsActivity;
 use App\Traits\TracksUserActions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Translatable\HasTranslations;
 
 class ExpenseCategory extends Model
@@ -18,7 +19,8 @@ class ExpenseCategory extends Model
     /** @var array<int, string> */
     public array $translatable = ['category_name', 'category_description'];
 
-    public function expenses()
+    /** @return HasMany<Expense, $this> */
+    public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class, 'category_id', 'id');
     }

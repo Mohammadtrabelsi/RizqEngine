@@ -68,7 +68,8 @@ class DriverVehicleTest extends TestCase
     public function test_a_stock_exit_stores_the_selected_driver_and_vehicle(): void
     {
         $user = $this->userWith(['create_stock_exits']);
-        $product = Product::factory()->create(['product_quantity' => 10]);
+        // Stock may not drop below StockService::MINIMUM_STOCK.
+        $product = Product::factory()->create(['product_quantity' => 20]);
         $driver = Driver::factory()->create();
         $vehicle = Vehicle::factory()->create();
 

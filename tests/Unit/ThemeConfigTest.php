@@ -1,21 +1,34 @@
 <?php
 
+namespace Tests\Unit;
+
 use App\Support\ThemeConfig;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
-it('picks dark text on light fills and white text on dark fills', function () {
-    expect(ThemeConfig::onColor('#F5B800'))->toBe(ThemeConfig::DARK_INK)
-        ->and(ThemeConfig::onColor('#ffff00'))->toBe(ThemeConfig::DARK_INK)
-        ->and(ThemeConfig::onColor('#1D4ED8'))->toBe(ThemeConfig::LIGHT_INK)
-        ->and(ThemeConfig::onColor('#4f39e0'))->toBe(ThemeConfig::LIGHT_INK);
-});
+class ThemeConfigTest extends TestCase
+{
+    #[Test]
+    public function it_picks_dark_text_on_light_fills_and_white_text_on_dark_fills(): void
+    {
+        $this->assertSame(ThemeConfig::DARK_INK, ThemeConfig::onColor('#F5B800'));
+        $this->assertSame(ThemeConfig::DARK_INK, ThemeConfig::onColor('#ffff00'));
+        $this->assertSame(ThemeConfig::LIGHT_INK, ThemeConfig::onColor('#1D4ED8'));
+        $this->assertSame(ThemeConfig::LIGHT_INK, ThemeConfig::onColor('#4f39e0'));
+    }
 
-it('normalizes hex values and falls back when invalid', function () {
-    expect(ThemeConfig::normalize('#ABC', '#000000'))->toBe('#aabbcc')
-        ->and(ThemeConfig::normalize(' #1D4ED8 ', '#000000'))->toBe('#1d4ed8')
-        ->and(ThemeConfig::normalize('red; } body{', '#123456'))->toBe('#123456');
-});
+    #[Test]
+    public function it_normalizes_hex_values_and_falls_back_when_invalid(): void
+    {
+        $this->assertSame('#aabbcc', ThemeConfig::normalize('#ABC', '#000000'));
+        $this->assertSame('#1d4ed8', ThemeConfig::normalize(' #1D4ED8 ', '#000000'));
+        $this->assertSame('#123456', ThemeConfig::normalize('red; } body{', '#123456'));
+    }
 
-it('computes WCAG luminance bounds', function () {
-    expect(ThemeConfig::luminance('#000000'))->toBe(0.0)
-        ->and(ThemeConfig::luminance('#ffffff'))->toEqualWithDelta(1.0, 0.001);
-});
+    #[Test]
+    public function it_computes_wcag_luminance_bounds(): void
+    {
+        $this->assertSame(0.0, ThemeConfig::luminance('#000000'));
+        $this->assertEqualsWithDelta(1.0, ThemeConfig::luminance('#ffffff'), 0.001);
+    }
+}

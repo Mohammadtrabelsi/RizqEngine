@@ -16,7 +16,7 @@ class ExpenseByVehicleReportService
      * One row per vehicle that has at least one expense in range, ordered by
      * total descending.
      *
-     * @return Collection<int, object{vehicle_id: int, label: string, count: int, total_amount: float}>
+     * @return Collection<int, object{vehicle_id: int, label: string, count: int, total_amount: float}&\stdClass>
      */
     public function rows(?string $startDate, ?string $endDate): Collection
     {
@@ -27,16 +27,17 @@ class ExpenseByVehicleReportService
             ->selectRaw('vehicles.id as vehicle_id, vehicles.registration, vehicles.brand, vehicles.model, COUNT(*) as count, COALESCE(SUM(expenses.amount), 0) as total_amount')
             ->groupBy('vehicles.id', 'vehicles.registration', 'vehicles.brand', 'vehicles.model')
             ->orderByDesc('total_amount')
+            ->toBase()
             ->get()
             ->map(function ($row) {
                 $name = trim(($row->brand ?? '').' '.($row->model ?? ''));
-                $label = $name !== '' ? $name.' — '.$row->registration : $row->registration;
+                $label = $name !== '' ? $name.' — '.$row->registration : (string) $row->registration;
 
                 return (object) [
                     'vehicle_id' => (int) $row->vehicle_id,
                     'label' => $label,
                     'count' => (int) $row->count,
-                    'total_amount' => $row->total_amount / 100,
+                    'total_amount' => (float) $row->total_amount / 100,
                 ];
             });
     }
@@ -53,11 +54,12 @@ class ExpenseByVehicleReportService
             ->when($startDate, fn ($q) => $q->whereDate('date', '>=', $startDate))
             ->when($endDate, fn ($q) => $q->whereDate('date', '<=', $endDate))
             ->selectRaw('COUNT(*) as count, COALESCE(SUM(amount), 0) as total_amount')
+            ->toBase()
             ->first();
 
         return [
             'count' => (int) $totals->count,
-            'total_amount' => $totals->total_amount / 100,
+            'total_amount' => (float) $totals->total_amount / 100,
         ];
     }
 }

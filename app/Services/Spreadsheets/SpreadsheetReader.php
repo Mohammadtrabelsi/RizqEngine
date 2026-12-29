@@ -50,8 +50,17 @@ class SpreadsheetReader
     {
         return $this->open($path, $extension)
             ->getRows()
-            ->map(fn (array $row) => array_map(fn ($value) => $this->cell($value), $row))
-            ->reject(fn (array $row) => count(array_filter($row, fn ($value) => $value !== null)) === 0);
+            ->map(function (array $row): array {
+                $cells = [];
+
+                foreach ($row as $header => $value) {
+                    $cells[(string) $header] = $this->cell($value);
+                }
+
+                return $cells;
+            })
+            ->reject(fn (array $row) => count(array_filter($row, fn ($value) => $value !== null)) === 0)
+            ->values();
     }
 
     /**

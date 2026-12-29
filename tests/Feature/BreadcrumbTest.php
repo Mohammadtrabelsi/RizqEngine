@@ -18,6 +18,7 @@ class BreadcrumbTest extends TestCase
         'welcome', 'health', 'language.switch', 'redesign.landing', 'redesign.login', 'login', 'login.redirect',
         'password.request', 'password.reset', 'password.confirm', 'dashboard', 'home',
         'sales-purchases.chart', 'current-month.chart', 'payment-flow.chart', 'quotation.email',
+        'system-status.backups.download',
     ];
 
     /** A page added without a Breadcrumbs::SECTIONS entry fails here. */
