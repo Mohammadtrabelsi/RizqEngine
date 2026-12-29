@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BackupDownloadController;
 use App\Http\Middleware\SetLocale;
 use App\Livewire\Auth\Login as RedesignLogin;
 use App\Livewire\Batches\BatchForm;
@@ -451,6 +452,7 @@ Route::group(['middleware' => 'auth'], function () {
 Route::group(['middleware' => 'auth', 'namespace' => '\\'], function () {
     // System status — health checks & backup status (access_system_monitoring).
     Route::get('/system-status', SystemStatus::class)->name('system-status.index');
+    Route::get('/system-status/backups/{disk}/download', BackupDownloadController::class)->name('system-status.backups.download');
 });
 
 Route::group(['middleware' => 'auth'], function () {

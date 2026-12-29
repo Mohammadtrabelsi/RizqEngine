@@ -7,8 +7,10 @@ use App\Livewire\System\SystemStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\Backup\Commands\BackupCommand;
 use Spatie\Health\Checks\Checks\CacheCheck;
 use Spatie\Health\Checks\Checks\DatabaseCheck;
 use Spatie\Health\Checks\Checks\DebugModeCheck;
@@ -140,6 +142,89 @@ class SystemMonitoringTest extends TestCase
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $component->call('refreshChecks')->assertForbidden();
+    }
+
+    public function test_an_authorised_admin_can_save_a_database_backup(): void
+    {
+        Artisan::shouldReceive('call')
+            ->once()
+            ->with(BackupCommand::class, ['--only-db' => true, '--disable-notifications' => true])
+            ->andReturn(0);
+        $this->actingAs($this->userWith(['access_system_monitoring']));
+
+        Livewire::test(SystemStatus::class)
+            ->call('backupDatabase')
+            ->assertSee(__('system.backup_saved'));
+    }
+
+    public function test_a_failed_database_backup_is_reported(): void
+    {
+        Artisan::shouldReceive('call')->once()->andReturn(1);
+        $this->actingAs($this->userWith(['access_system_monitoring']));
+
+        Livewire::test(SystemStatus::class)
+            ->call('backupDatabase')
+            ->assertSee(__('system.backup_failed'))
+            ->assertDontSee(__('system.backup_saved'));
+    }
+
+    public function test_a_second_database_backup_does_not_start_while_one_is_running(): void
+    {
+        Artisan::shouldReceive('call')->never();
+        Cache::lock('system-status:database-backup', 60)->get();
+        $this->actingAs($this->userWith(['access_system_monitoring']));
+
+        Livewire::test(SystemStatus::class)
+            ->call('backupDatabase')
+            ->assertSee(__('system.backup_running'));
+    }
+
+    public function test_saving_a_backup_requires_the_permission(): void
+    {
+        Artisan::shouldReceive('call')->never();
+        $user = $this->userWith(['access_system_monitoring']);
+        $this->actingAs($user);
+
+        $component = Livewire::test(SystemStatus::class);
+
+        $user->revokePermissionTo('access_system_monitoring');
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        $component->call('backupDatabase')->assertForbidden();
+    }
+
+    public function test_an_authorised_admin_can_download_the_newest_backup(): void
+    {
+        Storage::fake('backups');
+        config(['backup.backup.destination.disks' => ['backups'], 'backup.backup.name' => 'app']);
+        Storage::disk('backups')->put('app/2026-01-01-00-00-00.zip', 'old');
+        Storage::disk('backups')->put('app/2026-02-01-00-00-00.zip', 'new');
+
+        $response = $this->actingAs($this->userWith(['access_system_monitoring']))
+            ->get(route('system-status.backups.download', 'backups'))
+            ->assertOk()
+            ->assertDownload('2026-02-01-00-00-00.zip');
+
+        $this->assertSame('new', $response->streamedContent());
+    }
+
+    public function test_downloading_a_backup_requires_the_permission(): void
+    {
+        $this->get(route('system-status.backups.download', 'backups'))->assertRedirect();
+
+        $this->actingAs($this->userWith(['access_products']))
+            ->get(route('system-status.backups.download', 'backups'))
+            ->assertForbidden();
+    }
+
+    public function test_only_a_backup_disk_with_a_backup_can_be_downloaded(): void
+    {
+        Storage::fake('backups');
+        config(['backup.backup.destination.disks' => ['backups']]);
+        $this->actingAs($this->userWith(['access_system_monitoring']));
+
+        $this->get(route('system-status.backups.download', 'local'))->assertNotFound();
+        $this->get(route('system-status.backups.download', 'backups'))->assertNotFound();
     }
 
     public function test_the_permission_migration_grants_monitoring_to_owner_and_admin_only(): void

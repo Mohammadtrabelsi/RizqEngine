@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y \
   zip \
   git \
   curl \
+  default-mysql-client \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install php extensions (gd + exif are needed by medialibrary/barcode).

@@ -7,6 +7,12 @@
             </div>
         @endif
 
+        @if (Livewire::isLivewireRequest() && session()->has('error'))
+            <div class="rounded-card border border-hairline bg-danger-bg px-5 py-3 text-[13px] font-semibold text-danger" role="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
         {{-- Health checks --}}
         <x-report.panel>
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-[18px]">
@@ -53,15 +59,21 @@
 
         {{-- Backups --}}
         <x-report.panel>
-            <div class="border-b border-hairline px-5 py-[18px]">
-                <h2 class="m-0 flex items-center gap-2 font-display !text-base font-bold">
-                    <i class="bi bi-archive text-accent"></i> {{ __('system.backups') }}
-                </h2>
-                <p class="mb-0 mt-1 text-[12.5px] text-body">
-                    {{ $backupSettings['scheduled'] ? __('system.backups_scheduled', ['time' => $backupSettings['run_at']]) : __('system.backups_not_scheduled') }}
-                    · {{ $backupSettings['notifications'] ? __('system.notifications_on') : __('system.notifications_off') }}
-                    · {{ $backupSettings['encrypted'] ? __('system.encrypted') : __('system.not_encrypted') }}
-                </p>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-[18px]">
+                <div>
+                    <h2 class="m-0 flex items-center gap-2 font-display !text-base font-bold">
+                        <i class="bi bi-archive text-accent"></i> {{ __('system.backups') }}
+                    </h2>
+                    <p class="mb-0 mt-1 text-[12.5px] text-body">
+                        {{ $backupSettings['scheduled'] ? __('system.backups_scheduled', ['time' => $backupSettings['run_at']]) : __('system.backups_not_scheduled') }}
+                        · {{ $backupSettings['notifications'] ? __('system.notifications_on') : __('system.notifications_off') }}
+                        · {{ $backupSettings['encrypted'] ? __('system.encrypted') : __('system.not_encrypted') }}
+                    </p>
+                </div>
+                <button type="button" wire:click="backupDatabase" wire:loading.attr="disabled" wire:target="backupDatabase" class="btn btn-primary">
+                    <span wire:loading.remove wire:target="backupDatabase"><i class="bi bi-database-down"></i> {{ __('system.backup_database') }}</span>
+                    <span wire:loading wire:target="backupDatabase">{{ __('system.backing_up') }}</span>
+                </button>
             </div>
 
             @if (count($backups) === 0)
@@ -90,7 +102,14 @@
                                         @endif
                                     </div>
                                     <div class="dl-td text-end font-mono" data-label="{{ __('system.backup_count') }}" role="cell">{{ $backup['count'] }}</div>
-                                    <div class="dl-td font-mono" data-label="{{ __('system.newest_backup') }}" role="cell">{{ $backup['newest'] ?? '—' }}</div>
+                                    <div class="dl-td font-mono" data-label="{{ __('system.newest_backup') }}" role="cell">
+                                        {{ $backup['newest'] ?? '—' }}
+                                        @if ($backup['newest'])
+                                            <a href="{{ route('system-status.backups.download', $backup['disk']) }}" class="btn btn-sm btn-primary ms-2 font-sans">
+                                                <i class="bi bi-download"></i> {{ __('system.download') }}
+                                            </a>
+                                        @endif
+                                    </div>
                                     <div class="dl-td text-end font-mono" data-label="{{ __('system.used_storage') }}" role="cell">{{ number_format($backup['used_storage_mb'], 2) }} MB</div>
                                 </div>
                             @endforeach
