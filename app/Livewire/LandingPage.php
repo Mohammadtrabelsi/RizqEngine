@@ -5,9 +5,46 @@ namespace App\Livewire;
 use App\Services\Seo\StructuredDataService;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Throwable;
 
 class LandingPage extends Component
 {
+    /**
+     * The platform and the client running it, each with its description and promotion.
+     * The client entry is absent until a client name is set.
+     *
+     * @return array<string, array{name: string, logo: ?string, description: ?string, promotion: ?string}>
+     */
+    #[Computed]
+    public function brands(): array
+    {
+        try {
+            $settings = settings();
+        } catch (Throwable) {
+            $settings = null;
+        }
+
+        $brands = [
+            'platform' => [
+                'name' => 'RizqEngine',
+                'logo' => null,
+                'description' => $settings?->platform_description ?: __('landing.platform_description'),
+                'promotion' => $settings?->platform_promotion,
+            ],
+        ];
+
+        if ($settings?->client_name) {
+            $brands['client'] = [
+                'name' => $settings->client_name,
+                'logo' => client_logo_url(),
+                'description' => $settings->client_description,
+                'promotion' => $settings->client_promotion,
+            ];
+        }
+
+        return $brands;
+    }
+
     #[Computed]
     public function stats(): array
     {

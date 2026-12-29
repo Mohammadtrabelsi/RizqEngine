@@ -16,4 +16,6 @@ return [
     'stat.skus' => 'SKU (Unités de stock)',
     'stat.till' => 'Caisse',
     'stock_synced' => 'Stock synchronisé',
+    'platform_description' => 'RizqEngine est un système de point de vente et de gestion de stock pour les ventes, le stock, les achats et les rapports.',
+    'promotion_from' => 'Offre de :name',
 ];

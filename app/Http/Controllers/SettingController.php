@@ -43,6 +43,10 @@ class SettingController extends Controller
         $data = [
             'company_name' => $request->company_name,
             'client_name' => $request->client_name,
+            'client_description' => $request->client_description,
+            'client_promotion' => $request->client_promotion,
+            'platform_description' => $request->platform_description,
+            'platform_promotion' => $request->platform_promotion,
             'company_email' => $request->company_email,
             'company_phone' => $request->company_phone,
             'notification_email' => $request->notification_email,

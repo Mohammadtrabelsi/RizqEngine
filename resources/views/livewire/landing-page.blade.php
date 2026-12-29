@@ -1,9 +1,15 @@
 {{-- resources/views/livewire/landing-page.blade.php --}}
 <div>
-    <header class="sticky top-0 z-40 flex items-center justify-between gap-8 border-b border-hairline bg-canvas/85 px-6 py-[18px] backdrop-blur-md lg:px-12">
-        <a href="{{ route('redesign.landing') }}" class="flex items-center gap-3">
+    <header class="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-hairline bg-canvas/85 px-4 sm:gap-8 sm:px-6 py-[18px] backdrop-blur-md lg:px-12">
+        <a href="{{ route('redesign.landing') }}" class="flex min-w-0 items-center gap-3">
             <x-logo-mark />
-            <span class="font-display text-lg font-bold tracking-[-0.01em]">RizqEngine</span>
+            <span class="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3">
+                <span class="font-display text-lg font-bold tracking-[-0.01em]">RizqEngine</span>
+                @isset($this->brands['client'])
+                    <span class="hidden h-5 w-px bg-hairline sm:block" aria-hidden="true"></span>
+                    <span class="truncate font-display text-sm font-bold tracking-[-0.01em] text-accent sm:text-lg">{{ $this->brands['client']['name'] }}</span>
+                @endisset
+            </span>
         </a>
 
         <nav class="hidden items-center gap-[30px] text-sm font-medium text-ink-3 md:flex">
@@ -20,6 +26,46 @@
             </a>
         </div>
     </header>
+
+    <section class="mx-auto max-w-[1440px] px-6 pt-10 lg:px-12">
+        <div @class(['grid gap-4', 'md:grid-cols-2' => count($this->brands) > 1])>
+            @foreach ($this->brands as $key => $brand)
+                <article data-brand="{{ $key }}" class="rounded-card border border-hairline bg-white px-7 py-6">
+                    <div class="flex items-center gap-3">
+                        @if ($key === 'platform')
+                            <x-logo-mark />
+                        @elseif ($brand['logo'])
+                            <img src="{{ $brand['logo'] }}" alt="" class="h-[30px] w-auto object-contain">
+                        @endif
+                        <h2 class="font-display text-xl font-bold tracking-[-0.01em]">{{ $brand['name'] }}</h2>
+                    </div>
+                    @if ($brand['description'])
+                        <p class="mt-3 whitespace-pre-line text-[14.5px] leading-relaxed text-body">{{ $brand['description'] }}</p>
+                    @endif
+                </article>
+            @endforeach
+        </div>
+
+        @php($promotions = array_filter($this->brands, fn ($brand) => filled($brand['promotion'])))
+        @if ($promotions)
+            <div @class(['mt-4 grid gap-4', 'md:grid-cols-2' => count($promotions) > 1])>
+                @foreach (['client', 'platform'] as $key)
+                    @isset($promotions[$key])
+                        <aside data-promotion="{{ $key }}" @class([
+                            'rounded-card px-7 py-6',
+                            'border border-accent-soft bg-accent-light' => $key === 'client',
+                            'bg-ink text-white' => $key === 'platform',
+                        ])>
+                            <p class="font-mono text-[11px] font-semibold uppercase tracking-micro">
+                                {{ __('landing.promotion_from', ['name' => $promotions[$key]['name']]) }}
+                            </p>
+                            <p class="mt-2 whitespace-pre-line text-lg font-semibold leading-snug">{{ $promotions[$key]['promotion'] }}</p>
+                        </aside>
+                    @endisset
+                @endforeach
+            </div>
+        @endif
+    </section>
 
     <section class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-16 px-6 pb-[88px] pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pt-24">
         <div>
